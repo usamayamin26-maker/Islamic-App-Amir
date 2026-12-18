@@ -13,7 +13,7 @@ well before it, so Play review time has to be counted in.
 | 6 | Backup for the API | later | One free service carries everything. Room covers users who already have the data; new users depend on it. A copy on the company server is the safe answer if the app grows. |
 | 7 | Privacy policy URL | company | Location (prayer times, Qibla) is sent to ummahapi.com as coordinates: round to 2 decimals and say so. |
 | 8 | Translations review | native speakers | 11 languages; Urdu first. |
-| 9 | Firebase Analytics + Crashlytics | owner | F1b waits for `app/google-services.json` for the package `com.jhw.noorquran` (Firebase console, Android app with that package name). Until it is there: no Firebase plugin, dependency or code. Needed before QA. |
+| 9 | Firebase Analytics + Crashlytics | owner | `app/google-services.json` for the application id `com.nooreislam.quran` (Firebase project noor-e-quran-d5e6c) is in the repository since F1b. The namespace stays `com.jhw.noorquran`. |
 | 9b | Ads, in-app update, in-app purchase | after QA | No ads on the screens listed in CLAUDE.md. |
 | 10 | Play Console | owner | Data safety (location). Exact alarm, in the app since N5: only `SCHEDULE_EXACT_ALARM`, never `USE_EXACT_ALARM`; if the console asks: "Tells the person the minute a prayer begins, for the prayers they switched on. Allowed by hand in Android's settings; without it the alerts come inexactly." The foreground service `mediaPlayback` is in the app since N4 and has to be declared: "Plays Quran recitation that the person started, with the screen off; notification with pause and stop", plus a short video (start a surah, lock the phone, pause from the notification). |
 | 11 | Keystore | owner | `keystore.properties`, never committed. |

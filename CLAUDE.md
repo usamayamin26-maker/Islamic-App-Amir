@@ -18,7 +18,10 @@ docs/last-prompt-result.md is local only (.gitignore). Never stage or commit it.
 
 ## Project
 
-**Noor Quran** (JointHashWorks), Android only, package `com.jhw.noorquran`. Quran reader with
+**Noor Quran** (JointHashWorks), Android only. Application id `com.nooreislam.quran` (the company's, on Play and in
+Firebase); namespace and every source package `com.jhw.noorquran`, as in the other JH apps. They differ on purpose:
+the id is what Play, Firebase and the phone know, the namespace is only where the code and R live. Code never writes
+the id: it uses `packageName` or `${applicationId}`. Quran reader with
 audio, prayer times and alerts, Qibla, duas, hadith, 99 Names, tasbeeh, Islamic calendar, Ramadan
 timetable and zakat calculator. No account, no backend of our own.
 

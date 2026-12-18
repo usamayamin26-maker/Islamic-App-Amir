@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "387546903213",
+    "project_id": "noor-e-quran-d5e6c",
+    "storage_bucket": "noor-e-quran-d5e6c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:387546903213:android:35fe5b5849fb02a8324c24",
+        "android_client_info": {
+          "package_name": "com.nooreislam.quran"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClgPotMNQ1C8PgJMlT7C8BQlvOBMBhgoI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

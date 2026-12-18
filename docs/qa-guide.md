@@ -20,9 +20,12 @@ Spanish, Malay and Bosnian.
 
 1. Android 7.0 or newer. Portrait only.
 2. Allow "Install unknown apps" for the app you open the file with (Files, Chrome or WhatsApp).
-3. Open `NoorQuran-N8-release.apk` and tap Install. If an older test version is on the phone, uninstall it first:
-   this version starts a new database.
-4. For a clean start later: Android Settings, Apps, Noor Quran, Storage, Clear storage.
+3. Open the APK file you were sent and tap Install.
+4. **Uninstall the older test build.** Builds before F1b had another application id (`com.jhw.noorquran`), so the
+   phone keeps it next to the new app, also called Noor Quran, with its own prayer alerts: you would get every alert
+   twice. In Android Settings, Apps, find both "Noor Quran" entries; the old one shows `com.jhw.noorquran` under App
+   details (or is the one installed earlier): uninstall it.
+5. For a clean start later: Android Settings, Apps, Noor Quran, Storage, Clear storage.
 
 ## 3. Every screen: steps and what should happen
 

@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.jhw.noorquran"
+        applicationId = "com.nooreislam.quran"
 
         minSdk = 24
         targetSdk = 37

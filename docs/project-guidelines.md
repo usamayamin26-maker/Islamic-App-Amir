@@ -1,6 +1,7 @@
 # Noor Quran: overview
 
-Android app of JointHashWorks, package `com.jhw.noorquran`. Kotlin, XML Views + ViewBinding, Koin, Ktor,
+Android app of JointHashWorks. Application id `com.nooreislam.quran` (the company's: Play and Firebase); namespace
+and source packages `com.jhw.noorquran`, as in the other JH apps (the code never names the id). Kotlin, XML Views + ViewBinding, Koin, Ktor,
 Room, Media3. One `:app` module, layer-first. 11 languages. Light only; the reader has its own Light, Sepia
 and Dark pages. The house rules are in CLAUDE.md; this file is only the short overview.
 
