@@ -7,6 +7,8 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import com.jhw.noorquran.BuildConfig
+import com.jhw.noorquran.analytics.AnalyticsProblem
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.data.worker.PrayerRefreshWorker
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
@@ -35,6 +37,7 @@ class BootReceiver : BroadcastReceiver(), KoinComponent {
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Planning failed", e)
+                AppAnalytics.handledError(AnalyticsProblem.ALARM_PLANNING, e)
             } finally {
                 result.finish()
             }

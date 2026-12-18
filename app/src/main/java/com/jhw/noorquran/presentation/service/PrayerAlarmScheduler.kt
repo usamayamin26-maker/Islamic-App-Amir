@@ -8,6 +8,8 @@ import android.os.Build
 import android.util.Log
 import androidx.core.content.getSystemService
 import com.jhw.noorquran.BuildConfig
+import com.jhw.noorquran.analytics.AnalyticsProblem
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.data.worker.PrayerRefreshWorker
 import com.jhw.noorquran.domain.entities.PrayerQuery
 import com.jhw.noorquran.domain.repository.PlaceRepository
@@ -51,6 +53,7 @@ class PrayerAlarmScheduler(
         } catch (e: Exception) {
             // Some phones refuse an alarm or a channel: the app itself goes on.
             Log.e(TAG, "Planning failed", e)
+            AppAnalytics.handledError(AnalyticsProblem.ALARM_PLANNING, e)
         }
     }
 

@@ -11,6 +11,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkRequest
 import androidx.work.WorkerParameters
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.data.remote.ApiError
 import com.jhw.noorquran.domain.repository.AudioDownloadRepository
 import java.util.concurrent.TimeUnit
@@ -26,6 +27,7 @@ class AudioDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
     override suspend fun doWork(): Result {
         withContext(Dispatchers.Main) { } // after Application.onCreate: see SurahDownloadWorker
         val answer = get<AudioDownloadRepository>().loadQueue(isLastAttempt = runAttemptCount >= MAX_ATTEMPTS)
+        if (answer.message == null) AppAnalytics.downloadDone()
         return if (answer.message == null || answer.message == ApiError.UNKNOWN) Result.success() else Result.retry()
     }
 

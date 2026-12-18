@@ -14,6 +14,8 @@ import androidx.media3.common.util.Util
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
+import com.jhw.noorquran.analytics.AnalyticsProblem
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.data.remote.ApiError
 import com.jhw.noorquran.data.remote.ApiResult
 import com.jhw.noorquran.domain.entities.AyahId
@@ -114,6 +116,7 @@ class PlayerConnection(
                     future.get()
                 } catch (e: Exception) {
                     Log.w(TAG, "No connection to the player", e)
+                    AppAnalytics.handledError(AnalyticsProblem.PLAYER, e)
                     null
                 }
                 if (waiting.isActive) waiting.resume(result)
@@ -245,7 +248,10 @@ class PlayerConnection(
             player.repeatMode = Player.REPEAT_MODE_OFF
             player.setPlaybackSpeed(sharedPref.playbackSpeed)
             player.prepare()
-            if (plays) player.play()
+            if (plays) {
+                player.play()
+                AppAnalytics.audioStarted(track.reciterId)
+            }
             publish()
         }
         if (job.isActive) starting = job

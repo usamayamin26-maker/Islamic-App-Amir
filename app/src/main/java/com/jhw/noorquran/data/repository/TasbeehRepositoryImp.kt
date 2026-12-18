@@ -1,6 +1,8 @@
 package com.jhw.noorquran.data.repository
 
 import android.util.Log
+import com.jhw.noorquran.analytics.AnalyticsProblem
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.data.local.dao.TasbeehDao
 import com.jhw.noorquran.data.local.entities.DhikrEntity
 import com.jhw.noorquran.data.mapper.toDomain
@@ -71,6 +73,7 @@ class TasbeehRepositoryImp(
                 writeWaiting()
             } catch (e: Exception) {
                 Log.e(TAG, "A count was not written; the next one tries again", e)
+                AppAnalytics.handledError(AnalyticsProblem.DATABASE, e)
             }
         }
     }

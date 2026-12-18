@@ -7,3 +7,7 @@
 # Ktor refers to an SLF4J binder and JVM management classes that Android does not have.
 -dontwarn org.slf4j.impl.StaticLoggerBinder
 -dontwarn java.lang.management.**
+
+# Crashlytics: line numbers for the uploaded mapping.txt.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

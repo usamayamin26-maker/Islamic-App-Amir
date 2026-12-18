@@ -18,6 +18,11 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Firebase Analytics would add these. The app has no ads and uses no advertising ID. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
+
     <!-- The app also works with a city from the list. -->
     <uses-feature
         android:name="android.hardware.location"
@@ -239,6 +244,16 @@
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
         </receiver>
+        <!-- Analytics and Crashlytics: on in release builds only (build.gradle.kts); no advertising or device id, no
+             ad use; screens are named by AppAnalytics, not automatically. -->
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="${FIREBASE_COLLECTION}" />
+        <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="${FIREBASE_COLLECTION}" />
+        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
+        <meta-data android:name="google_analytics_ssaid_collection_enabled" android:value="false" />
+        <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_storage" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_user_data" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
     </application>
 
 </manifest>

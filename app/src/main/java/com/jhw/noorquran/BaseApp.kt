@@ -9,6 +9,7 @@ import android.os.StrictMode
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.di.SharedModule
 import com.jhw.noorquran.presentation.service.PrayerAlarmScheduler
 import com.jhw.noorquran.utils.SharedPref
@@ -38,6 +39,7 @@ class BaseApp : Application() {
     override fun onCreate() {
         super.onCreate()
         if (BuildConfig.DEBUG) watchMainThread()
+        AppAnalytics.init(this)
 
         startKoin {
             androidContext(this@BaseApp)

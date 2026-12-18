@@ -2,6 +2,7 @@ package com.jhw.noorquran.domain.view_models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.data.remote.ApiError
 import com.jhw.noorquran.domain.entities.HijriDate
 import com.jhw.noorquran.domain.entities.Place
@@ -130,6 +131,7 @@ class PrayerViewModel(
 
     fun onAlertChanged(prayer: Prayer, isOn: Boolean) {
         sharedPref.setAlertOn(prayer, isOn)
+        AppAnalytics.prayerAlertsChanged(isOn)
         _state.update { it.copy(alertsOn = Prayer.entries.filter(sharedPref::isAlertOn).toSet()) }
     }
 

@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.jhw.noorquran.R
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.databinding.ActivityShareCardBinding
 import com.jhw.noorquran.databinding.ItemSharePageBinding
 import com.jhw.noorquran.domain.entities.ShareBackground
@@ -167,6 +168,7 @@ class ShareCardActivity : BaseActivity<ActivityShareCardBinding>() {
 
     private fun sendPictures(done: Rendered) {
         if (done.files.isEmpty()) return
+        reportPicture()
         val uris = ArrayList<Uri>(done.files.map { FileProvider.getUriForFile(this, "$packageName.files", it) })
         val send = if (uris.size == 1) {
             Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uris.first())
@@ -186,6 +188,7 @@ class ShareCardActivity : BaseActivity<ActivityShareCardBinding>() {
         if (!canSave) return
         val files = rendered?.files.orEmpty()
         if (files.isEmpty()) return
+        reportPicture()
         lifecycleScope.launch {
             val saved = withContext(Dispatchers.IO) { files.count(::saveOne) }
             toast(
@@ -194,6 +197,11 @@ class ShareCardActivity : BaseActivity<ActivityShareCardBinding>() {
                 } else getString(R.string.share_save_failed)
             )
         }
+    }
+
+    private fun reportPicture() {
+        val state = viewModel.state.value
+        state.text?.let { AppAnalytics.sharePicture(it.kind, state.format) }
     }
 
     private fun saveOne(file: File): Boolean {

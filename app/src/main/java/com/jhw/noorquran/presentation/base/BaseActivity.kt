@@ -16,6 +16,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewbinding.ViewBinding
+import com.jhw.noorquran.analytics.AnalyticsScreen
+import com.jhw.noorquran.analytics.AnalyticsTool
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.utils.applySystemBarInsets
 import com.jhw.noorquran.utils.toast
 import com.jhw.noorquran.utils.withFixedFontScale
@@ -72,6 +75,15 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         if (applyDefaultInsets) binding.root.applySystemBarInsets()
         setupViews()
         observeState()
+        if (savedInstanceState == null) AnalyticsTool.of(javaClass)?.let(AppAnalytics::toolOpened)
+    }
+
+    /** The name this screen is counted under (`screen_view`) and shown with in a crash report. */
+    protected open val analyticsScreen: AnalyticsScreen? get() = AnalyticsScreen.of(javaClass)
+
+    override fun onResume() {
+        super.onResume()
+        analyticsScreen?.let(AppAnalytics::screen)
     }
 
     /** Wire listeners, adapters and static text here. */

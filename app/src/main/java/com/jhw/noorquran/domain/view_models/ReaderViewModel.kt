@@ -3,6 +3,7 @@ package com.jhw.noorquran.domain.view_models
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.data.remote.ApiError
 import com.jhw.noorquran.domain.entities.Ayah
 import com.jhw.noorquran.domain.entities.AyahId
@@ -129,6 +130,7 @@ class ReaderViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), QuranDownloadUiState())
 
     init {
+        reportOpened()
         load()
         savePlaces()
         observeSaved()
@@ -206,8 +208,11 @@ class ReaderViewModel(
         savedState[KEY_AYAH] = if (target.juz == null) 1 else 0
         place = savedPlace()
         _state.update { it.copy(target = target, surah = null) }
+        reportOpened()
         load()
     }
+
+    private fun reportOpened() = _state.value.target.takeIf { it.juz == null }?.let { AppAnalytics.surahOpened(it.surah) }
 
     fun onPlaceChanged(id: AyahId) {
         if (id == place) return

@@ -34,6 +34,8 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
 import com.jhw.noorquran.BuildConfig
 import com.jhw.noorquran.R
+import com.jhw.noorquran.analytics.AnalyticsProblem
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.data.remote.ApiError
 import com.jhw.noorquran.domain.entities.Track
 import com.jhw.noorquran.domain.repository.Sleep
@@ -233,6 +235,8 @@ class PlayerService : MediaSessionService() {
             else -> ApiError.NO_INTERNET
         }
         logIt("$code at ${track?.key} (${error.errorCodeName})")
+        // Not the network's doing: a file or decoder problem worth a report.
+        if (code == ApiError.UNKNOWN) AppAnalytics.handledError(AnalyticsProblem.PLAYER, error)
         shared.error.value = code
     }
 

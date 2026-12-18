@@ -12,6 +12,8 @@ import androidx.fragment.app.commitNow
 import androidx.lifecycle.Lifecycle
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.jhw.noorquran.R
+import com.jhw.noorquran.analytics.AnalyticsScreen
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.databinding.ActivityMainBinding
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.MiniPlayer
@@ -54,6 +56,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // From now on every start goes from the splash straight to Home.
+        if (!sharedPref.onboardingSeen) AppAnalytics.onboardingDone()
         sharedPref.onboardingSeen = true
         val tab = savedInstanceState?.getString(KEY_TAB)
             ?.let { saved -> MainTab.entries.find { it.name == saved } } ?: intent.tab() ?: MainTab.HOME
@@ -132,8 +135,19 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         }
     }
 
+    /** The tab in front, not the activity. */
+    override val analyticsScreen: AnalyticsScreen
+        get() = when (currentTab) {
+            MainTab.HOME -> AnalyticsScreen.HOME
+            MainTab.QURAN -> AnalyticsScreen.QURAN
+            MainTab.PRAYER -> AnalyticsScreen.PRAYER
+            MainTab.LISTEN -> AnalyticsScreen.LISTEN
+            MainTab.MORE -> AnalyticsScreen.MORE
+        }
+
     private fun showTab(tab: MainTab) {
         currentTab = tab
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) AppAnalytics.screen(analyticsScreen)
         supportFragmentManager.commitNow {
             MainTab.entries.forEach { each ->
                 val fragment = supportFragmentManager.findFragmentByTag(each.tag) ?: return@forEach

@@ -155,7 +155,8 @@ The developers tested on Android emulators. Please test these on real phones:
 - The IndoPak script is not offered yet.
 - Arabic search finds words only when typed with the Quran's own vowel marks.
 - No ads, no purchases, no in-app updates in this version.
-- No analytics and no crash reports yet: please report every crash by hand (below).
+- Crashes are reported to us by themselves (no personal data in them). Please still report every crash by hand (below),
+  with what you were doing: that tells us more than the report.
 - The privacy policy and terms of use have no address yet, so they are not in Settings.
 - The app's text does not grow with Android's font size setting; the Arabic size is set in the reader.
 - Light design only; the reader has its own dark page.

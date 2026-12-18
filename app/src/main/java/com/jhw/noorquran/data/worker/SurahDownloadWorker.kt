@@ -6,6 +6,7 @@ import androidx.work.CoroutineWorker
 import androidx.work.Data
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.data.remote.ApiError
 import com.jhw.noorquran.domain.entities.QuranScript
 import com.jhw.noorquran.domain.entities.QuranTranslation
@@ -29,7 +30,10 @@ class SurahDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
         // is free only after Application.onCreate, and with it Koin, is done.
         withContext(Dispatchers.Main) { }
         val answer = get<QuranRepository>().saveWholeQuran(script, translations)
-        if (answer.data != null) return Result.success()
+        if (answer.data != null) {
+            AppAnalytics.downloadDone()
+            return Result.success()
+        }
         Log.w(TAG, "Stopped: ${answer.message}, attempt $runAttemptCount")
         // Without internet the constraint holds it back until there is one: that is no failed attempt of ours.
         val canTryAgain = answer.message == ApiError.NO_INTERNET || runAttemptCount < MAX_ATTEMPTS

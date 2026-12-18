@@ -70,6 +70,7 @@ One `:app` module. Layer-first, never feature-first:
 
 ```
 BaseApp.kt                  the only file in the root package: Koin, font scale 1.0, stored language
+analytics/                  AppAnalytics (the only door to Firebase), AnalyticsEvent (events, params, tools, screens), CrashMessages
 di/SharedModule.kt          the one Koin module
 utils/                      SharedPref, SerializingHelper, Extensions, Constants,
                             QiblaMath, CompassMath, SunMath, GoalMath, HijriDates, DesiCalendar, ZakatMath,
@@ -206,9 +207,11 @@ short and plain, no mention of Claude or AI, no trailers.
 
 ### Firebase, ads, in-app update, in-app purchase
 
-- **Version for QA:** complete app, with Firebase Analytics and Crashlytics only (added when the owner gives
-  google-services.json; collection on in release builds only; never send location, city, searches, zakat
-  figures or what someone reads).
+- **Version for QA:** complete app, with Firebase Analytics and Crashlytics only (since F1b, project noor-e-quran-d5e6c;
+  collection on in release builds only through the `FIREBASE_COLLECTION` placeholder). Only `analytics/AppAnalytics`
+  imports Firebase. Events, parameters and screens are fixed enums in `analytics/AnalyticsEvent`; values are numbers or
+  from fixed lists. Never send location, city, searches, zakat figures, own dhikr texts or what someone saved;
+  AppAnalyticsTest checks it. A new event or parameter goes into that test and into release-checklist items 9 and 10.
 - **Not now:** ads, Remote Config, in-app update, in-app purchase. No dependency, no placeholder view, no flag for them
   until the owner asks, after QA.
 - When ads come: never in the reader, tafsir, dua, hadith, names, tasbeeh, Qibla or player screens, and no full-screen ad

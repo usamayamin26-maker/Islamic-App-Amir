@@ -1,6 +1,7 @@
 package com.jhw.noorquran.domain.view_models
 
 import androidx.lifecycle.ViewModel
+import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.domain.entities.AppLanguage
 import com.jhw.noorquran.utils.SharedPref
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,6 +31,7 @@ class LanguageViewModel(private val sharedPref: SharedPref) : ViewModel() {
      */
     fun store(): String {
         val language = _selected.value ?: AppLanguage.ENGLISH
+        if (language.tag != sharedPref.languageTag) AppAnalytics.languageChanged(language)
         sharedPref.languageTag = language.tag
         return language.tag
     }

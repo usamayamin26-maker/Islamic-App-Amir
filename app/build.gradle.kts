@@ -5,6 +5,8 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.room)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -24,6 +26,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Firebase Analytics and Crashlytics: release builds only.
+        manifestPlaceholders["FIREBASE_COLLECTION"] = "false"
     }
 
     buildFeatures {
@@ -33,8 +38,16 @@ android {
 
     buildTypes {
         release {
+            manifestPlaceholders["FIREBASE_COLLECTION"] = "true"
+
             isMinifyEnabled = true
             isShrinkResources = true
+            // Readable stack traces in Crashlytics: each release build uploads its mapping.txt. That needs
+            // internet; without it, build with `./gradlew --offline ...` (that build's crashes then show
+            // obfuscated names in Crashlytics, so a build for QA or Play is made online).
+            configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
+                mappingFileUploadEnabled = !gradle.startParameter.isOffline
+            }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -80,6 +93,17 @@ base {
     archivesName.set("Noor_Quran_VC_${android.defaultConfig.versionCode}_(${android.defaultConfig.versionName})")
 }
 
+// A refused or failed upload fails the release build (the plugin throws). This line says in the build log
+// which mapping went up: the id is also in the APK, as the string com.google.firebase.crashlytics.mapping_file_id.
+tasks.withType<com.google.firebase.crashlytics.buildtools.gradle.tasks.UploadMappingFileTask>().configureEach {
+    val idFile = mappingFileIdFile
+    val mapping = mergedMappingFile
+    doLast {
+        val r8Id = mapping.get().asFile.useLines { lines -> lines.take(20).firstOrNull { "pg_map_id" in it } }?.substringAfter(": ")
+        logger.lifecycle("Crashlytics mapping uploaded: mapping_file_id ${idFile.get().asFile.readText()}, R8 map id $r8Id")
+    }
+}
+
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.core.ktx)
@@ -118,10 +142,14 @@ dependencies {
     // The phone's position, for prayer times and Qibla
     implementation(libs.play.services.location)
 
-
     // Scalable sizes (sdp) and scalable text sizes (ssp)
     implementation(libs.intuit.sdp)
     implementation(libs.intuit.ssp)
+
+    // Firebase Analytics and Crashlytics
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
