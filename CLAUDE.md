@@ -212,7 +212,7 @@ short and plain, no mention of Claude or AI, no trailers.
 
 Repository: https://github.com/usamayamin26-maker/Islamic-App-Amir.git (origin), branch `main`, since F1a. Commit and
 push only when a prompt asks; never force-push. Never commit keystores, keystore.properties, local.properties, APK/AAB,
-build folders, "Claude outputs/", docs/last-prompt-result.md, .claude/ or app/google-services.json.
+build folders, "Claude outputs/", docs/last-prompt-result.md or .claude/.
 
 ---
 

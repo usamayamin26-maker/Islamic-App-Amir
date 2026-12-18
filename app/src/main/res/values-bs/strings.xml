@@ -565,7 +565,8 @@
 
     <!-- Share as picture -->
     <string name="share_picture">Podijeli kao sliku</string>
-    <string name="share_save">Sačuvaj u galeriju</string>
+    <string name="share_button_save">Sačuvaj</string>
+    <string name="share_button_send">Podijeli</string>
     <string name="share_save_failed">Slika nije sačuvana.</string>
     <string name="share_square">Kvadrat</string>
     <string name="share_status">Status</string>
@@ -673,7 +674,7 @@
     <string name="credits_quran">Tekst Kur\'ana</string>
     <string name="credits_quran_body">Sa Tanzil.net, pod licencom Creative Commons Imenovanje 3.0. Prikazuje se tačno onako kako je dat: nijedno slovo se ne mijenja.</string>
     <string name="credits_translations">Prijevodi</string>
-    <string name="credits_translations_body">Putem UmmahAPI-ja, koji kao izvor navodi quran.com. API ih ovako naziva; za većinu navodi samo jezik. Urdu prijevod je Maududijev, utvrđeno poređenjem s quran.com.</string>
+    <string name="credits_translations_body">Putem UmmahAPI-ja, koji kao izvor navodi quran.com. Za većinu API navodi samo jezik, ne i prevodioca. Urdu prijevod je Maududijev, utvrđeno poređenjem s quran.com.</string>
     <string name="credits_tafsir">Tefsir</string>
     <string name="credits_through_api">Putem UmmahAPI-ja, pod ovim nazivima:</string>
     <string name="credits_recitations">Učenja</string>

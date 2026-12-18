@@ -44,7 +44,7 @@ class SearchViewModel(
     sharedPref: SharedPref,
 ) : ViewModel() {
 
-    private val chosen = listOfNotNull(sharedPref.translation, sharedPref.secondTranslation)
+    private val chosen = listOfNotNull(sharedPref.translation, sharedPref.secondTranslation).distinct()
         .mapNotNull { key -> QuranTranslation.entries.find { it.key == key } }
     private val _state = MutableStateFlow(
         SearchUiState(

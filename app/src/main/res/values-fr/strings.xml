@@ -565,7 +565,8 @@
 
     <!-- Share as picture -->
     <string name="share_picture">Partager en image</string>
-    <string name="share_save">Enregistrer dans la galerie</string>
+    <string name="share_button_save">Enregistrer</string>
+    <string name="share_button_send">Partager</string>
     <string name="share_save_failed">L\'image n\'a pas pu être enregistrée.</string>
     <string name="share_square">Carré</string>
     <string name="share_status">Statut</string>
@@ -673,7 +674,7 @@
     <string name="credits_quran">Texte du Coran</string>
     <string name="credits_quran_body">De Tanzil.net, sous licence Creative Commons Attribution 3.0. Il est affiché tel quel : aucune lettre n\'est changée.</string>
     <string name="credits_translations">Traductions</string>
-    <string name="credits_translations_body">Par UmmahAPI, qui indique quran.com comme source. L\'API les nomme ainsi ; pour la plupart, elle ne donne que la langue. La traduction ourdoue est celle de Maududi, identifiée en la comparant à quran.com.</string>
+    <string name="credits_translations_body">Par UmmahAPI, qui indique quran.com comme source. Pour la plupart, l\'API ne donne que la langue, pas le traducteur. La traduction ourdoue est celle de Maududi, identifiée en la comparant à quran.com.</string>
     <string name="credits_tafsir">Tafsir</string>
     <string name="credits_through_api">Par UmmahAPI, sous ces noms :</string>
     <string name="credits_recitations">Récitations</string>

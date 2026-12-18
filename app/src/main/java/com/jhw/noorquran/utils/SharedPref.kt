@@ -2,6 +2,7 @@ package com.jhw.noorquran.utils
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.jhw.noorquran.domain.entities.AppLanguage
 import com.jhw.noorquran.domain.entities.HighLatitudeRule
 import com.jhw.noorquran.domain.entities.Prayer
 import com.jhw.noorquran.domain.entities.QuranScript
@@ -192,10 +193,18 @@ class SharedPref(context: Context) {
         get() = sharedPref.getString("script", null) ?: QuranScript.UTHMANI.key
         set(value) = prefEdit.putString("script", value).apply()
 
-    /** A [QuranTranslation] key. */
+    /**
+     * A [QuranTranslation] key. Stored only when the person picks it by hand (and by the first run before F1a, so
+     * those count as picked by hand); until then it is the app language's own and follows a change of language.
+     */
     var translation: String
-        get() = sharedPref.getString("translation", null) ?: QuranTranslation.SAHIH_INTERNATIONAL.key
+        get() = sharedPref.getString("translation", null)
+            ?: (AppLanguage.of(languageTag) ?: AppLanguage.ENGLISH).firstTranslation.key
         set(value) = prefEdit.putString("translation", value).apply()
+
+    /** True once a translation has been picked by hand: a change of the app language then leaves it. */
+    val isTranslationChosen: Boolean
+        get() = sharedPref.contains("translation")
 
     /** The second translation under each ayah; null: none. */
     var secondTranslation: String?

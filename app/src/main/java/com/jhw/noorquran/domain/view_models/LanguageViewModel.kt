@@ -25,13 +25,12 @@ class LanguageViewModel(private val sharedPref: SharedPref) : ViewModel() {
     }
 
     /**
-     * Stores the choice and answers its tag. On the first run it also sets the first Quran translation;
-     * from Settings the translation is the person's own choice and stays.
+     * Stores the choice and answers its tag. The Quran translation follows by itself (SharedPref.translation) until
+     * the person picks one by hand; a translation picked by hand stays.
      */
-    fun store(isFirstRun: Boolean): String {
+    fun store(): String {
         val language = _selected.value ?: AppLanguage.ENGLISH
         sharedPref.languageTag = language.tag
-        if (isFirstRun) sharedPref.translation = language.firstTranslation.key
         return language.tag
     }
 }

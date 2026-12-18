@@ -561,7 +561,8 @@
 
     <!-- Share as picture -->
     <string name="share_picture">Bagikan sebagai gambar</string>
-    <string name="share_save">Simpan ke galeri</string>
+    <string name="share_button_save">Simpan</string>
+    <string name="share_button_send">Bagikan</string>
     <string name="share_save_failed">Gambar tidak dapat disimpan.</string>
     <string name="share_square">Persegi</string>
     <string name="share_status">Status</string>
@@ -663,7 +664,7 @@
     <string name="credits_quran">Teks Al-Qur\'an</string>
     <string name="credits_quran_body">Dari Tanzil.net, dengan lisensi Creative Commons Atribusi 3.0. Ditampilkan persis seperti aslinya: tidak satu huruf pun diubah.</string>
     <string name="credits_translations">Terjemahan</string>
-    <string name="credits_translations_body">Melalui UmmahAPI, yang menyebut quran.com sebagai sumbernya. API menyebutnya dengan nama berikut; untuk sebagian besar hanya bahasanya. Terjemahan Urdu adalah karya Maududi, diketahui dengan membandingkannya dengan quran.com.</string>
+    <string name="credits_translations_body">Melalui UmmahAPI, yang menyebut quran.com sebagai sumbernya. Untuk sebagian besar, API hanya menyebut bahasanya, bukan penerjemahnya. Terjemahan Urdu adalah karya Maududi, diketahui dengan membandingkannya dengan quran.com.</string>
     <string name="credits_tafsir">Tafsir</string>
     <string name="credits_through_api">Melalui UmmahAPI, dengan nama berikut:</string>
     <string name="credits_recitations">Bacaan</string>

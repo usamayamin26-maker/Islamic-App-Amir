@@ -61,7 +61,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
         header.headerAction.visible()
         header.headerAction.setText(R.string.action_done)
         header.headerAction.expandTouchTarget()
-        header.headerAction.onClick { apply(viewModel.store(isFirstRun = !isFromSettings)) }
+        header.headerAction.onClick { apply(viewModel.store()) }
         // On the first run there is nothing to go back to: Back leaves the app as it is.
         if (!isFromSettings) onBackPressedDispatcher.addCallback(this@LanguageActivity) { moveTaskToBack(true) }
         languages.itemAnimator = null

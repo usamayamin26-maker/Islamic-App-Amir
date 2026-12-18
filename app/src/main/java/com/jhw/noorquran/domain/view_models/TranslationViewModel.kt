@@ -41,7 +41,8 @@ class TranslationViewModel(private val sharedPref: SharedPref) : ViewModel() {
                 else -> state.copy(first = translation)
             }
         }
-        sharedPref.translation = _state.value.first.key
+        // Only a new first translation is a choice by hand; adding a second one leaves the first following the language.
+        if (_state.value.first.key != sharedPref.translation) sharedPref.translation = _state.value.first.key
         sharedPref.secondTranslation = _state.value.second?.key
     }
 

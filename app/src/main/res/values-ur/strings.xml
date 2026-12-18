@@ -563,7 +563,8 @@
 
     <!-- Share as picture -->
     <string name="share_picture">تصویر کے طور پر شیئر کریں</string>
-    <string name="share_save">گیلری میں محفوظ کریں</string>
+    <string name="share_button_save">محفوظ کریں</string>
+    <string name="share_button_send">شیئر کریں</string>
     <string name="share_save_failed">تصویر محفوظ نہیں ہو سکی۔</string>
     <string name="share_square">مربع</string>
     <string name="share_status">اسٹیٹس</string>
@@ -668,7 +669,7 @@
     <string name="credits_quran">قرآن کا متن</string>
     <string name="credits_quran_body">Tanzil.net سے، کریئیٹو کامنز ایٹریبیوشن 3.0 لائسنس کے تحت۔ یہ بالکل ویسا ہی دکھایا جاتا ہے: ایک حرف بھی نہیں بدلا جاتا۔</string>
     <string name="credits_translations">ترجمے</string>
-    <string name="credits_translations_body">UmmahAPI کے ذریعے، جو quran.com کو ان کا ماخذ بتاتا ہے۔ API انہیں انہی ناموں سے پکارتا ہے؛ زیادہ تر کے لیے صرف زبان کا نام دیتا ہے۔ اردو ترجمہ مودودی صاحب کا ہے، یہ quran.com سے ملا کر معلوم ہوا۔</string>
+    <string name="credits_translations_body">UmmahAPI کے ذریعے، جو quran.com کو ان کا ماخذ بتاتا ہے۔ زیادہ تر کے لیے API صرف زبان بتاتا ہے، مترجم کا نام نہیں۔ اردو ترجمہ مودودی صاحب کا ہے، یہ quran.com سے ملا کر معلوم ہوا۔</string>
     <string name="credits_tafsir">تفسیر</string>
     <string name="credits_through_api">UmmahAPI کے ذریعے، ان ناموں سے:</string>
     <string name="credits_recitations">تلاوتیں</string>

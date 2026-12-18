@@ -36,7 +36,7 @@ Status: `todo`, or the stage that built it (`N2` ...).
 |---|---|---|---|---|---|---|
 | Quran library | QuranFragment; SurahAdapter, JuzAdapter, SavedAyahAdapter | In Flutter, improved | GET /api/quran/surahs | Room: surahs, last_read, bookmarks | N3 | N3 |
 | Reader | ReaderActivity; ReaderAdapter, ReaderPlaces, AyahSheet, ReaderSettingsSheet; SurahDownloadWorker | In Flutter, improved | GET /api/quran/surah/{n}?script=&translation= (a juz is built from its surahs) | Room: ayahs, ayah_translations, last_read, daily_goals, read_ayahs, bookmarks | N3 | N3 |
-| Translations | TranslationActivity | Was in Flutter | GET /api/quran (translations_available) | SharedPref.translation, secondTranslation | N3 | N3 |
+| Translations | TranslationActivity | Was in Flutter | GET /api/quran (translations_available) | SharedPref.translation (stored only when picked by hand; until then the app language's own, following a change of language, F1a), secondTranslation | N3 | N3 |
 | Word by word | WordByWordActivity | Was in Flutter | GET /api/quran/words/{surah}; GET /api/quran/words/{surah}/{ayah} | Room: ayah_words | N3 | N3 |
 | Tafsir | TafsirActivity; TafsirText (headings and paragraphs the API glued together are split, N8) | New feature | GET /api/tafsir; GET /api/tafsir/{key}/surah/{s}/ayah/{a} | Room: tafsirs | N3 | N3 |
 | Search | SearchActivity | In Flutter, improved | GET /api/quran/search?q=&translation=&limit=50; GET /api/hadith/search?q=&collection=&limit= | Room: recent_searches | N3 | N3 |

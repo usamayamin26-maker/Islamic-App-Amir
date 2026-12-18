@@ -617,7 +617,8 @@
 
     <!-- Share as picture -->
     <string name="share_picture">Share as picture</string>
-    <string name="share_save">Save to gallery</string>
+    <string name="share_button_save">Save</string>
+    <string name="share_button_send">Share</string>
     <string name="share_save_failed">The picture could not be saved.</string>
     <string name="share_square">Square</string>
     <string name="share_status">Status</string>
@@ -722,7 +723,7 @@
     <string name="credits_quran">Quran text</string>
     <string name="credits_quran_body">From Tanzil.net, under the Creative Commons Attribution 3.0 licence. It is shown exactly as given: not one letter is changed.</string>
     <string name="credits_translations">Translations</string>
-    <string name="credits_translations_body">Through UmmahAPI, which names quran.com as their source. The API calls them by these names; for most it names only the language. The Urdu one is Maududi\'s, found by comparing it with quran.com.</string>
+    <string name="credits_translations_body">Through UmmahAPI, which names quran.com as their source. For most, the API gives only the language, not the translator. The Urdu one is Maududi\'s, found by comparing it with quran.com.</string>
     <string name="credits_tafsir">Tafsir</string>
     <string name="credits_through_api">Through UmmahAPI, by these names:</string>
     <string name="credits_recitations">Recitations</string>

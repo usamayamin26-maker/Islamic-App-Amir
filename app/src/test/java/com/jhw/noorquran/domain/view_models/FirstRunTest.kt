@@ -9,6 +9,7 @@ import com.jhw.noorquran.data.repository.CityRepositoryImp
 import com.jhw.noorquran.data.repository.PlaceRepositoryImp
 import com.jhw.noorquran.domain.entities.AppLanguage
 import com.jhw.noorquran.domain.entities.PrayerMethods
+import com.jhw.noorquran.domain.entities.QuranTranslation
 import com.jhw.noorquran.utils.PrayerDefaults
 import com.jhw.noorquran.utils.PrayerRule
 import com.jhw.noorquran.utils.SharedPref
@@ -17,6 +18,7 @@ import java.util.TimeZone
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -40,12 +42,13 @@ class FirstRunTest {
     // ---- language ----
 
     @Test
-    fun `the first run suggests the phone's language and sets the translation`() {
+    fun `the first run suggests the phone's language and its translation follows`() {
         val viewModel = LanguageViewModel(sharedPref)
         viewModel.start(listOf("sv-SE", "ur-PK", "en-US"))
         assertEquals(AppLanguage.URDU, viewModel.selected.value)
-        assertEquals("ur", viewModel.store(isFirstRun = true))
+        assertEquals("ur", viewModel.store())
         assertEquals("urdu", sharedPref.translation)
+        assertFalse(sharedPref.isTranslationChosen)
     }
 
     @Test
@@ -56,13 +59,47 @@ class FirstRunTest {
     }
 
     @Test
-    fun `from Settings the translation stays`() {
-        sharedPref.translation = "pickthall"
-        val viewModel = LanguageViewModel(sharedPref)
-        viewModel.start(emptyList())
-        viewModel.onLanguageSelected(AppLanguage.TURKISH)
-        assertEquals("tr", viewModel.store(isFirstRun = false))
+    fun `a translation never picked by hand follows a later change of the app language`() {
+        chooseLanguage(AppLanguage.ENGLISH)
+        assertEquals("sahih_international", sharedPref.translation)
+        chooseLanguage(AppLanguage.TURKISH)
+        assertEquals("turkish", sharedPref.translation)
+        chooseLanguage(AppLanguage.ARABIC)
+        assertEquals("sahih_international", sharedPref.translation)
+    }
+
+    @Test
+    fun `a translation picked by hand stays when the app language changes`() {
+        chooseLanguage(AppLanguage.URDU)
+        TranslationViewModel(sharedPref).choose(QuranTranslation.PICKTHALL)
+        assertTrue(sharedPref.isTranslationChosen)
+        chooseLanguage(AppLanguage.TURKISH)
         assertEquals("pickthall", sharedPref.translation)
+    }
+
+    @Test
+    fun `a choice stored by an earlier version counts as made by hand`() {
+        // Before F1a the first run stored the language's translation itself.
+        sharedPref.languageTag = "ur"
+        sharedPref.translation = "urdu"
+        chooseLanguage(AppLanguage.GERMAN)
+        assertEquals("urdu", sharedPref.translation)
+    }
+
+    @Test
+    fun `adding only a second translation leaves the first following the language`() {
+        chooseLanguage(AppLanguage.ENGLISH)
+        TranslationViewModel(sharedPref).apply { showSecond(true); choose(QuranTranslation.URDU) }
+        assertFalse(sharedPref.isTranslationChosen)
+        assertEquals("urdu", sharedPref.secondTranslation)
+        chooseLanguage(AppLanguage.FRENCH)
+        assertEquals("french", sharedPref.translation)
+    }
+
+    private fun chooseLanguage(language: AppLanguage) = LanguageViewModel(sharedPref).run {
+        start(emptyList())
+        onLanguageSelected(language)
+        store()
     }
 
     @Test

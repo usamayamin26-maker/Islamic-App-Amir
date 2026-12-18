@@ -6,7 +6,9 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.text.LineBreaker
 import android.text.Layout
@@ -266,7 +268,7 @@ class ShareCardRenderer(private val context: Context) {
 
     private fun skylineHeight(format: ShareFormat) = SkyPainter.SKYLINE_UNITS * skylineUnit(format)
 
-    private fun drawBackground(canvas: Canvas, background: ShareBackground, format: ShareFormat, scene: Scene) {
+    internal fun drawBackground(canvas: Canvas, background: ShareBackground, format: ShareFormat, scene: Scene) {
         val width = format.width.toFloat()
         val height = format.height.toFloat()
         if (background == ShareBackground.PLAIN) {
@@ -282,11 +284,46 @@ class ShareCardRenderer(private val context: Context) {
         scene.sun?.let { painter.drawSun(canvas, it.x, it.y, unit * SUN_SCALE) }
         // A veil over the sky, so white text reads on its lightest part too.
         canvas.drawColor(ColorUtils.setAlphaComponent(color(R.color.sky_text_shadow), VEIL_ALPHA))
+        drawTextShade(canvas, painter.palette, format, background)
         val skylineUnit = skylineUnit(format)
         canvas.withTranslation((width - SkyPainter.DESIGN_WIDTH * skylineUnit) / 2f, height - SkyPainter.SCENE_HEIGHT * skylineUnit) {
             scale(skylineUnit, skylineUnit)
             painter.drawSkyline(this)
         }
+        if (painter.palette.hasTextShade) drawAppNameShade(canvas, format)
+    }
+
+    /** The app's name stands on the far skyline, which is light on the daylight skies: a soft band darkens it there. */
+    private fun drawAppNameShade(canvas: Canvas, format: ShareFormat) {
+        val height = format.height.toFloat()
+        val top = height - format.height * APP_NAME_BOTTOM - APP_NAME_SIZE * APP_NAME_SHADE_ROOM
+        val shade = color(R.color.sky_text_shade)
+        val paint = Paint().apply {
+            shader = LinearGradient(
+                0f, top, 0f, height,
+                ColorUtils.setAlphaComponent(shade, 0), ColorUtils.setAlphaComponent(shade, APP_NAME_SHADE),
+                Shader.TileMode.CLAMP,
+            )
+        }
+        canvas.drawRect(0f, top, format.width.toFloat(), height, paint)
+    }
+
+    /**
+     * As SkyView's shade: the sky grows lighter downwards, so a shade darkening towards the text's bottom keeps every
+     * line at 4.5:1 or more (SkyTextContrastTest). Strong on the two daylight skies, light on the others for the
+     * reference's softer colour.
+     */
+    private fun drawTextShade(canvas: Canvas, palette: SkyPalette, format: ShareFormat, background: ShareBackground) {
+        val (top, bottom) = if (palette.hasTextShade) SHADE_DAY_TOP to SHADE_DAY_BOTTOM else 0 to SHADE_NIGHT_BOTTOM
+        val shade = color(R.color.sky_text_shade)
+        val paint = Paint().apply {
+            shader = LinearGradient(
+                0f, 0f, 0f, textBox(format, background).bottom.toFloat(),
+                ColorUtils.setAlphaComponent(shade, top), ColorUtils.setAlphaComponent(shade, bottom),
+                Shader.TileMode.CLAMP,
+            )
+        }
+        canvas.drawRect(0f, 0f, format.width.toFloat(), format.height.toFloat(), paint)
     }
 
     /** Where the app's name stands: a wide band, its exact width does not matter. */
@@ -320,6 +357,11 @@ class ShareCardRenderer(private val context: Context) {
         const val APP_NAME_BOTTOM = 0.028f
         const val PLAIN_BAND = 84f
         const val VEIL_ALPHA = 46
+        const val SHADE_DAY_TOP = 40
+        const val SHADE_DAY_BOTTOM = 130
+        const val SHADE_NIGHT_BOTTOM = 40
+        const val APP_NAME_SHADE = 200
+        const val APP_NAME_SHADE_ROOM = 4f
         const val SUN_X = 0.83f
         const val SUN_Y = 0.055f
         const val SUN_SCALE = 1.2f

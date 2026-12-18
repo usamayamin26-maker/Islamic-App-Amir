@@ -2,6 +2,7 @@ package com.jhw.noorquran.presentation.components
 
 import android.app.Activity
 import android.app.Application
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -12,8 +13,15 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
+import androidx.test.core.app.ApplicationProvider
 import com.jhw.noorquran.R
 import com.jhw.noorquran.domain.entities.Prayer
+import com.jhw.noorquran.domain.entities.ShareBackground
+import com.jhw.noorquran.domain.entities.ShareContent
+import com.jhw.noorquran.domain.entities.ShareFormat
+import com.jhw.noorquran.domain.entities.ShareKind
+import com.jhw.noorquran.domain.entities.ShareText
+import com.jhw.noorquran.utils.SkyStars
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,6 +39,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [35], application = Application::class, qualifiers = "w360dp-h800dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class SkyTextContrastTest {
+    private val context: Context = ApplicationProvider.getApplicationContext()
 
     @Test
     fun `white text on the home sky is readable on every sky`() {
@@ -66,6 +75,62 @@ class SkyTextContrastTest {
             }
         }
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test
+    fun `text on a share picture is readable on every sky, in both formats`() {
+        val renderer = ShareCardRenderer(context)
+        val texts = listOf(
+            ShareText(ShareKind.AYAH, "قُلْ هُوَ ٱللَّهُ أَحَدٌ", "Say, He is Allah, One.", reference = "Al-Ikhlas 112:1"),
+            ShareText(ShareKind.NAME, "ٱلْمُهَيْمِنُ", "The Guardian, the Witness", reference = "7 / 99", title = "Al-Muhaymin"),
+        )
+        val appName = ColorUtils.setAlphaComponent(context.getColor(R.color.on_brand), APP_NAME_ALPHA)
+        val failures = mutableListOf<String>()
+        var measured = 0
+        for (text in texts) for (sky in ShareBackground.entries - ShareBackground.PLAIN) for (format in ShareFormat.entries) {
+            val scene = renderer.scenes(text, sky, format, ShareContent.BOTH).first()
+            val bitmap = createBitmap(format.width, format.height)
+            renderer.drawBackground(Canvas(bitmap), sky, format, scene)
+            val left = (format.width * SHARE_MARGIN).toInt()
+            for ((block, top) in scene.blocks) {
+                val layout = block.layout
+                for (line in 0 until layout.lineCount) {
+                    val area = SkyStars.Area(
+                        left + layout.getLineLeft(line), top + layout.getLineTop(line),
+                        left + layout.getLineRight(line), top + layout.getLineBottom(line),
+                    )
+                    val ratio = contrast(layout.paint.color, brightestIn(area, bitmap))
+                    measured++
+                    if (ratio < NORMAL_RATIO) failures += "$sky $format \"${layout.text.subSequence(layout.getLineStart(line), layout.getLineEnd(line))}\": %.2f".format(ratio)
+                }
+            }
+            val ratio = contrast(appName, brightestIn(scene.textAreas.last(), bitmap))
+            measured++
+            if (ratio < NORMAL_RATIO) failures += "$sky $format app name: %.2f".format(ratio)
+        }
+        assertTrue(measured >= 5 * 2 * 2 * 3)
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    private fun contrast(color: Int, ground: Int) = ColorUtils.calculateContrast(ColorUtils.compositeColors(color, ground), ground)
+
+    /** The lightest pixel inside [area]: the worst case for light letters. */
+    private fun brightestIn(area: SkyStars.Area, bitmap: Bitmap): Int {
+        var best = Color.BLACK
+        var bestLuminance = -1.0
+        val x0 = area.left.toInt().coerceIn(0, bitmap.width - 1)
+        val x1 = area.right.toInt().coerceIn(0, bitmap.width - 1)
+        val y0 = area.top.toInt().coerceIn(0, bitmap.height - 1)
+        val y1 = area.bottom.toInt().coerceIn(0, bitmap.height - 1)
+        for (y in y0..y1 step 3) for (x in x0..x1 step 3) {
+            val pixel = bitmap.getPixel(x, y)
+            val luminance = ColorUtils.calculateLuminance(pixel)
+            if (luminance > bestLuminance) {
+                bestLuminance = luminance
+                best = pixel
+            }
+        }
+        return best
     }
 
     private fun layOut(root: View) {
@@ -110,6 +175,9 @@ class SkyTextContrastTest {
     }
 
     private companion object {
+        /** ShareCardRenderer's MARGIN and the app name's alpha there. */
+        const val SHARE_MARGIN = 0.085f
+        const val APP_NAME_ALPHA = 200
         const val NORMAL_RATIO = 4.5
         const val LARGE_RATIO = 3.0
         const val LARGE_SP = 18f

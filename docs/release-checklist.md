@@ -13,7 +13,7 @@ well before it, so Play review time has to be counted in.
 | 6 | Backup for the API | later | One free service carries everything. Room covers users who already have the data; new users depend on it. A copy on the company server is the safe answer if the app grows. |
 | 7 | Privacy policy URL | company | Location (prayer times, Qibla) is sent to ummahapi.com as coordinates: round to 2 decimals and say so. |
 | 8 | Translations review | native speakers | 11 languages; Urdu first. |
-| 9 | Firebase Analytics + Crashlytics | owner | `google-services.json` for `com.jhw.noorquran`. Needed before QA. |
+| 9 | Firebase Analytics + Crashlytics | owner | F1b waits for `app/google-services.json` for the package `com.jhw.noorquran` (Firebase console, Android app with that package name). Until it is there: no Firebase plugin, dependency or code. Needed before QA. |
 | 9b | Ads, in-app update, in-app purchase | after QA | No ads on the screens listed in CLAUDE.md. |
 | 10 | Play Console | owner | Data safety (location). Exact alarm, in the app since N5: only `SCHEDULE_EXACT_ALARM`, never `USE_EXACT_ALARM`; if the console asks: "Tells the person the minute a prayer begins, for the prayers they switched on. Allowed by hand in Android's settings; without it the alerts come inexactly." The foreground service `mediaPlayback` is in the app since N4 and has to be declared: "Plays Quran recitation that the person started, with the screen off; notification with pause and stop", plus a short video (start a surah, lock the phone, pause from the notification). |
 | 11 | Keystore | owner | `keystore.properties`, never committed. |
@@ -38,6 +38,6 @@ well before it, so Play review time has to be counted in.
 | 30 | Share pictures | QA | Saving goes to Pictures/Noor Quran through MediaStore on Android 10 and newer, with no storage permission; Android 7 to 9 can only share. Check WhatsApp Status with a 1080 x 1920 picture and a long set (2:282 gives 3 Status pictures, the longest hadith 68 squares). |
 | 31 | Hadith text sources | owner, with item 3 | The hadith Arabic and English come from the API without a named translator per collection. Ask UmmahAPI which translations they are before an app with ads uses them. |
 | 32 | Privacy policy and terms addresses | company | `PRIVACY_POLICY_URL` and `TERMS_URL` in utils/Constants.kt are empty, so Settings hides both rows. Put the published addresses there before release (Play needs the privacy policy, item 7). |
-| 33 | Licence of sdp / ssp | owner | The credits screen lists com.intuit.sdp and ssp as MIT, from the project's GitHub page; there was no POM with a licence in the build cache to confirm it. Check once before release. |
+| 33 | Licence of sdp / ssp | done (F1a) | Both POMs on Maven Central (com.intuit.sdp:sdp-android:1.1.1 and com.intuit.ssp:ssp-android:1.1.1) name "The MIT License (MIT)", as the credits screen says. Nothing more to do. |
 | 34 | Feedback address | company | Settings, "Send feedback" writes to info@jointhashworks.com with the app version, Android version and phone model only. Make sure someone reads that inbox. |
 | 35 | Room version 1 is fixed | developers | Since the N8 QA build. Every later database change needs version 2+, a Migration and its test (CLAUDE.md). |

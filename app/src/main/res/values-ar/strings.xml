@@ -571,7 +571,8 @@
 
     <!-- Share as picture -->
     <string name="share_picture">مشاركة كصورة</string>
-    <string name="share_save">حفظ في المعرض</string>
+    <string name="share_button_save">حفظ</string>
+    <string name="share_button_send">مشاركة</string>
     <string name="share_save_failed">تعذّر حفظ الصورة.</string>
     <string name="share_square">مربّع</string>
     <string name="share_status">الحالة</string>
@@ -688,7 +689,7 @@
     <string name="credits_quran">نص القرآن</string>
     <string name="credits_quran_body">من Tanzil.net، بموجب رخصة المشاع الإبداعي نسب المصنف 3.0. يُعرض كما هو تمامًا: لا يُغيَّر حرف واحد.</string>
     <string name="credits_translations">الترجمات</string>
-    <string name="credits_translations_body">عبر UmmahAPI، الذي يذكر quran.com مصدرًا لها. يسمّيها الـAPI بهذه الأسماء، ولأكثرها يذكر اللغة فقط. الترجمة الأردية للمودودي، عُرفت بمقارنتها بـquran.com.</string>
+    <string name="credits_translations_body">عبر UmmahAPI، الذي يذكر quran.com مصدرًا لها. ولأكثرها يذكر الـAPI اللغة فقط، لا اسم المترجم. الترجمة الأردية للمودودي، عُرفت بمقارنتها بـquran.com.</string>
     <string name="credits_tafsir">التفسير</string>
     <string name="credits_through_api">عبر UmmahAPI، بهذه الأسماء:</string>
     <string name="credits_recitations">التلاوات</string>

@@ -1,6 +1,11 @@
 package com.jhw.noorquran.utils
 
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TafsirTextTest {
@@ -29,5 +34,37 @@ class TafsirTextTest {
             "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
             "Ibn Kathir (Abridged) 2:255.",
         ).forEach { assertEquals(it, TafsirText.readable(it)) }
+    }
+
+    @Test
+    fun `an Arabic quotation glued to the English gets a space on each side`() {
+        assertEquals("the Messenger of Allah ﷺ said, الْحَمْدُ للهِ", TafsirText.readable("the Messenger of Allah ﷺ said,الْحَمْدُ للهِ"))
+        assertEquals("الْقُرْآنُ الْعَظِيمُ Al-Hamdu lillahi", TafsirText.readable("الْقُرْآنُ الْعَظِيمُAl-Hamdu lillahi"))
+        assertEquals("الْحَيُّ الْقَيُّومُ (Allah! None has", TafsirText.readable("الْحَيُّ الْقَيُّومُ(Allah! None has"))
+        assertEquals("the Prophet ﷺ said", TafsirText.readable("the Prophet&nbsp;ﷺ said"))
+    }
+
+    @Test
+    fun `the four tafsirs checked in N8 only gain spaces and breaks, and no Arabic touches a Latin letter`() {
+        val touching = Regex("[\\u0600-\\u06FF](?:[A-Za-z]|[(][A-Za-z0-9\"])|[A-Za-z][,.;:!?)]?[\\u0600-\\u06FF]")
+        listOf("ibn_kathir_1_1", "ibn_kathir_2_255", "ibn_kathir_36_1", "maarif_2_255").forEach { name ->
+            val text = tafsir(name)
+            assertTrue(name, touching.containsMatchIn(text))
+            val shown = TafsirText.readable(text)
+            assertFalse(name, touching.containsMatchIn(shown))
+            assertEquals(name, text.replace("&nbsp;", "").filterNot(Char::isWhitespace), shown.filterNot(Char::isWhitespace))
+        }
+    }
+
+    @Test
+    fun `Arabic tafsir passes unchanged`() {
+        val arabic = "قَالَ ابْنُ كَثِيرٍ: الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، (١) وَهُوَ الْحَمْدُ."
+        assertEquals(arabic, TafsirText.readable(arabic))
+    }
+
+    private fun tafsir(name: String): String {
+        val json = requireNotNull(javaClass.getResource("/api/tafsir_$name.json")).readText()
+        val data = Json.parseToJsonElement(json).jsonObject.getValue("data").jsonObject
+        return data.getValue("tafsir").jsonObject.getValue("text").jsonPrimitive.content
     }
 }

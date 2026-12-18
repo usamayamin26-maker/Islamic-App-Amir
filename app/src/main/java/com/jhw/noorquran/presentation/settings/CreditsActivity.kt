@@ -12,6 +12,8 @@ import com.jhw.noorquran.domain.entities.QuranTranslation
 import com.jhw.noorquran.domain.entities.TafsirEditions
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.setUp
+import com.jhw.noorquran.presentation.quran.language
+import com.jhw.noorquran.presentation.quran.title
 import com.jhw.noorquran.utils.applyNavigationBarBottomPadding
 import com.jhw.noorquran.utils.onClick
 import com.jhw.noorquran.utils.visibleIf
@@ -33,7 +35,10 @@ class CreditsActivity : BaseActivity<ActivityCreditsBinding>() {
         credit(R.string.credits_quran, R.string.credits_quran_body, QURAN)
         credit(
             R.string.credits_translations, R.string.credits_translations_body,
-            QuranTranslation.entries.joinToString("\n") { it.key } + "\n\n" + URDU,
+            QuranTranslation.entries.joinToString("\n") { translation ->
+                val name = getString(R.string.details_two, getString(translation.title), getString(translation.language.englishName))
+                if (translation == QuranTranslation.URDU) "$name: $URDU" else name
+            },
         )
         credit(R.string.credits_tafsir, R.string.credits_through_api, TafsirEditions.ALL.joinToString("\n") { it.name })
         credit(R.string.credits_recitations, R.string.credits_recitations_body, AUDIO_HOSTS)
@@ -68,7 +73,7 @@ class CreditsActivity : BaseActivity<ActivityCreditsBinding>() {
 
     private companion object {
         const val QURAN = "Tanzil.net\nhttps://tanzil.net\nCreative Commons Attribution 3.0 (CC BY 3.0)\nhttps://creativecommons.org/licenses/by/3.0/"
-        const val URDU = "urdu: Sayyid Abul A'la Maududi, Tafheem-ul-Quran"
+        const val URDU = "Sayyid Abul A'la Maududi, Tafheem-ul-Quran"
         const val AUDIO_HOSTS = "QuranicAudio: https://download.quranicaudio.com\nEveryAyah: https://everyayah.com\nmp3quran.net: https://mp3quran.net"
         const val HADITH = "fawazahmed0/hadith-api (via jsDelivr CDN)\nhttps://github.com/fawazahmed0/hadith-api"
         const val SERVICE = "UmmahAPI\nhttps://ummahapi.com"

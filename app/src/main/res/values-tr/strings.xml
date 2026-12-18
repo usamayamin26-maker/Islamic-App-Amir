@@ -563,7 +563,8 @@
 
     <!-- Share as picture -->
     <string name="share_picture">Resim olarak paylaş</string>
-    <string name="share_save">Galeriye kaydet</string>
+    <string name="share_button_save">Kaydet</string>
+    <string name="share_button_send">Paylaş</string>
     <string name="share_save_failed">Resim kaydedilemedi.</string>
     <string name="share_square">Kare</string>
     <string name="share_status">Durum</string>
@@ -668,7 +669,7 @@
     <string name="credits_quran">Kur\'an metni</string>
     <string name="credits_quran_body">Tanzil.net\'ten, Creative Commons Atıf 3.0 lisansıyla. Verildiği gibi gösterilir: tek bir harf değiştirilmez.</string>
     <string name="credits_translations">Mealler</string>
-    <string name="credits_translations_body">UmmahAPI aracılığıyla; UmmahAPI kaynak olarak quran.com\'u gösteriyor. API onları bu adlarla anıyor, çoğu için yalnızca dili belirtiyor. Urduca meal Mevdudi\'ye aittir; quran.com ile karşılaştırılarak bulundu.</string>
+    <string name="credits_translations_body">UmmahAPI aracılığıyla; UmmahAPI kaynak olarak quran.com\'u gösteriyor. Çoğu için API yalnızca dili belirtiyor, mütercimi değil. Urduca meal Mevdudi\'ye aittir; quran.com ile karşılaştırılarak bulundu.</string>
     <string name="credits_tafsir">Tefsir</string>
     <string name="credits_through_api">UmmahAPI aracılığıyla, şu adlarla:</string>
     <string name="credits_recitations">Tilavetler</string>

@@ -120,15 +120,23 @@ class PlayerConnection(
             }, ContextCompat.getMainExecutor(context))
         }
         if (connected == null) {
-            connecting = null
-        } else if (controller == null && connecting === future) {
+            if (connecting === future) connecting = null
+            return null
+        }
+        if (connecting !== future) {
+            // The screens let go (release) or a newer connection replaced this one while it was on its way: nobody
+            // holds it, so it is released here instead of staying bound to the service.
+            if (connected !== controller) connected.release()
+            return controller
+        }
+        if (controller == null) {
             controller = connected
             connected.addListener(object : Player.Listener {
                 override fun onEvents(player: Player, events: Player.Events) = publish()
             })
             publish()
         }
-        return connected
+        return controller
     }
 
     // ---- state ----

@@ -563,7 +563,8 @@
 
     <!-- Share as picture -->
     <string name="share_picture">ছবি হিসেবে শেয়ার করুন</string>
-    <string name="share_save">গ্যালারিতে সংরক্ষণ করুন</string>
+    <string name="share_button_save">সংরক্ষণ</string>
+    <string name="share_button_send">শেয়ার</string>
     <string name="share_save_failed">ছবিটি সংরক্ষণ করা যায়নি।</string>
     <string name="share_square">বর্গাকার</string>
     <string name="share_status">স্ট্যাটাস</string>
@@ -668,7 +669,7 @@
     <string name="credits_quran">কুরআনের লেখা</string>
     <string name="credits_quran_body">Tanzil.net থেকে, ক্রিয়েটিভ কমন্স অ্যাট্রিবিউশন ৩.০ লাইসেন্সের অধীনে। যেমন দেওয়া হয়েছে ঠিক তেমনই দেখানো হয়: একটি অক্ষরও বদলানো হয় না।</string>
     <string name="credits_translations">অনুবাদ</string>
-    <string name="credits_translations_body">UmmahAPI-এর মাধ্যমে, যা quran.com-কে এগুলোর উৎস বলে। API এগুলোকে এই নামে ডাকে; বেশিরভাগের জন্য শুধু ভাষার নাম দেয়। উর্দু অনুবাদটি মওদুদীর, quran.com-এর সাথে মিলিয়ে জানা গেছে।</string>
+    <string name="credits_translations_body">UmmahAPI-এর মাধ্যমে, যা quran.com-কে এগুলোর উৎস বলে। বেশিরভাগের ক্ষেত্রে API শুধু ভাষার নাম দেয়, অনুবাদকের নাম নয়। উর্দু অনুবাদটি মওদুদীর, quran.com-এর সাথে মিলিয়ে জানা গেছে।</string>
     <string name="credits_tafsir">তাফসির</string>
     <string name="credits_through_api">UmmahAPI-এর মাধ্যমে, এই নামে:</string>
     <string name="credits_recitations">তিলাওয়াত</string>
