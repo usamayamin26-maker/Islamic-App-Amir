@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_inner_header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/_14sdp">
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginVertical="@dimen/_12sdp">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/ring"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    app:indicatorColor="@color/brand"
+                    app:indicatorInset="0dp"
+                    app:indicatorSize="@dimen/_147sdp"
+                    app:indicatorTrackGapSize="0dp"
+                    app:trackColor="@color/goal_track"
+                    app:trackCornerRadius="@dimen/_2sdp"
+                    app:trackThickness="@dimen/_5sdp" />
+
+                <TextView
+                    android:id="@+id/ring_text"
+                    style="@style/Text.Noor"
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/manrope_bold"
+                    android:importantForAccessibility="no"
+                    android:textSize="@dimen/_28ssp"
+                    tools:text="12/20" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/progress_line"
+                style="@style/Text.Noor.Section"
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:textAlignment="center"
+                tools:text="12 of 20 ayahs today" />
+
+            <TextView
+                android:id="@+id/left_line"
+                style="@style/Text.Noor.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:textAlignment="center"
+                android:textSize="@dimen/_11ssp"
+                tools:text="8 more to reach your goal" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NoorQuran.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_12sdp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/_12sdp"
+                    android:paddingVertical="@dimen/_10sdp">
+
+                    <TextView
+                        android:id="@+id/target_title"
+                        style="@style/Text.Noor.RowTitle"
+                        android:layout_width="match_parent"
+                        tools:text="Ayahs each day: 20" />
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/target"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/goal_each_day_label"
+                        android:stepSize="5"
+                        android:valueFrom="5"
+                        android:valueTo="100"
+                        app:labelBehavior="gone"
+                        app:thumbHeight="@dimen/_18sdp"
+                        app:thumbWidth="@dimen/_18sdp"
+                        app:tickVisible="false"
+                        app:trackColorInactive="@color/goal_track"
+                        app:trackHeight="@dimen/_5sdp"
+                        app:trackStopIndicatorSize="0dp" />
+
+                    <TextView
+                        style="@style/Text.Noor.Secondary"
+                        android:layout_width="match_parent"
+                        android:text="@string/goal_from_today" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:layout_marginBottom="@dimen/_7sdp"
+                android:text="@string/last_seven_days" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NoorQuran.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp">
+
+                <com.jhw.noorquran.presentation.components.WeekBarsView
+                    android:id="@+id/week"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_122sdp"
+                    android:layout_margin="@dimen/_10sdp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/streak"
+                    layout="@layout/view_goal_number" />
+
+                <include
+                    android:id="@+id/best"
+                    layout="@layout/view_goal_number"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="@dimen/_6sdp"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/month"
+                    layout="@layout/view_goal_number" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Noor.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:text="@string/goal_rule"
+                android:textAlignment="center" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

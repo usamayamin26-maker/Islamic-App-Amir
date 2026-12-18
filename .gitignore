@@ -1,0 +1,47 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+.kotlin/
+/app/release/
+
+*.apk
+*.aab
+*.ap_
+output-metadata.json
+keystore.properties
+*.jks
+*.keystore
+google-services.json.bak
+
+# Profiling, logs and OS files
+*.hprof
+*.log
+.DS_Store
+
+# Claude Code: local settings and the per-task report stay local.
+# CLAUDE.md is committed (the global git ignore lists it, hence the "!").
+.claude/
+/docs/prompt-history/
+/docs/last-prompt-result.md
+!/CLAUDE.md
+
+# Local working files: prompts, screenshots and reports from Claude sessions; device dumps.
+/Claude outputs/
+*.zip
+bugreport*.txt
+bugreport*.zip

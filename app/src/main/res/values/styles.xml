@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text roles (sizes from CLAUDE.md) and the patterns that repeat. A text role never sets lineHeight:
+     Urdu's font is 2.5 times as tall as its size and would be cut. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Text.Noor" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAlignment">viewStart</item>
+        <!-- The app language's direction, also for a line that begins with "GPS" or "Noor Quran". -->
+        <item name="android:textDirection">locale</item>
+        <item name="android:fontFamily">@font/ui_regular</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/_11ssp</item>
+    </style>
+
+    <style name="Text.Noor.Heading">
+        <item name="android:fontFamily">@font/ui_bold</item>
+        <item name="android:textSize">@dimen/_20ssp</item>
+        <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
+    </style>
+
+    <style name="Text.Noor.TabTitle">
+        <item name="android:fontFamily">@font/ui_bold</item>
+        <item name="android:textSize">@dimen/_17ssp</item>
+        <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
+    </style>
+
+    <style name="Text.Noor.InnerTitle">
+        <item name="android:fontFamily">@font/ui_bold</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
+        <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
+    </style>
+
+    <style name="Text.Noor.Section">
+        <item name="android:fontFamily">@font/ui_bold</item>
+        <item name="android:textSize">@dimen/_13ssp</item>
+        <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
+    </style>
+
+    <style name="Text.Noor.RowTitle">
+        <item name="android:fontFamily">@font/ui_bold</item>
+        <item name="android:textSize">@dimen/_12ssp</item>
+    </style>
+
+    <style name="Text.Noor.Body">
+        <item name="android:textColor">@color/text_body</item>
+        <item name="android:textSize">@dimen/_12ssp</item>
+    </style>
+
+    <style name="Text.Noor.Secondary">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+    </style>
+
+    <!-- Amiri: Arabic that is not an ayah in the Uthmani script. -->
+    <style name="Text.Noor.Arabic">
+        <item name="android:fontFamily">@font/amiri_regular</item>
+        <item name="android:textDirection">rtl</item>
+        <item name="android:textAlignment">textStart</item>
+        <item name="android:textSize">@dimen/_19ssp</item>
+    </style>
+
+    <!-- Amiri Quran: Uthmani ayahs only. -->
+    <style name="Text.Noor.Ayah">
+        <item name="android:fontFamily">@font/amiri_quran</item>
+        <item name="android:textDirection">rtl</item>
+        <item name="android:textAlignment">textStart</item>
+        <item name="android:textSize">@dimen/_18ssp</item>
+    </style>
+
+    <style name="Widget.NoorQuran.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/card_surface</item>
+        <item name="cardCornerRadius">@dimen/_16sdp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="rippleColor">@color/ripple_on_light</item>
+    </style>
+
+    <style name="Widget.NoorQuran.Button" parent="Widget.Material3.Button">
+        <item name="android:textDirection">locale</item>
+        <item name="android:fontFamily">@font/ui_bold</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
+        <item name="android:textColor">@color/on_brand</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/_42sdp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/_16sdp</item>
+        <item name="android:paddingEnd">@dimen/_16sdp</item>
+        <item name="backgroundTint">@color/brand</item>
+        <item name="rippleColor">@color/ripple_on_dark</item>
+        <item name="cornerRadius">@dimen/_13sdp</item>
+    </style>
+
+    <style name="Widget.NoorQuran.Button.Small">
+        <item name="android:textSize">@dimen/_11ssp</item>
+        <item name="android:minHeight">@dimen/_33sdp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">@dimen/_11sdp</item>
+        <item name="android:paddingEnd">@dimen/_11sdp</item>
+        <item name="cornerRadius">@dimen/_10sdp</item>
+    </style>
+
+    <style name="Widget.NoorQuran.Button.Small.Soft">
+        <item name="android:textColor">@color/brand</item>
+        <item name="backgroundTint">@color/brand_soft</item>
+        <item name="rippleColor">@color/ripple_on_light</item>
+    </style>
+
+    <!-- Every switch, through the theme: a white thumb, the track green or a quiet grey, no outline. -->
+    <style name="Widget.NoorQuran.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbTint">@color/card_surface</item>
+        <item name="trackTint">@color/selector_switch_track</item>
+        <item name="trackDecorationTint">@color/transparent</item>
+    </style>
+
+    <!-- One cell of a timetable. Times keep equal digits in every language. -->
+    <style name="Text.Noor.Cell">
+        <item name="android:gravity">center</item>
+        <item name="android:textAlignment">gravity</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">@dimen/_9ssp</item>
+    </style>
+
+    <style name="Text.Noor.Cell.Time">
+        <item name="android:fontFamily">@font/manrope_semi_bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+    </style>
+
+    <style name="Text.Noor.Cell.Head">
+        <item name="android:fontFamily">@font/ui_bold</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- One part of SegmentedControl. -->
+    <style name="Widget.NoorQuran.Segment" parent="Text.Noor">
+        <item name="android:fontFamily">@font/ui_bold</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+        <item name="android:textColor">@color/selector_segment_text</item>
+        <item name="android:background">@drawable/selector_segment</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAlignment">gravity</item>
+        <item name="android:minHeight">@dimen/_38sdp</item>
+        <item name="android:paddingStart">@dimen/_4sdp</item>
+        <item name="android:paddingEnd">@dimen/_4sdp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.NoorQuran.Chip" parent="Widget.NoorQuran.Segment">
+        <item name="android:textColor">@color/selector_chip_text</item>
+        <item name="android:background">@drawable/selector_chip</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:minHeight">@dimen/_32sdp</item>
+        <item name="android:paddingStart">@dimen/_12sdp</item>
+        <item name="android:paddingEnd">@dimen/_12sdp</item>
+    </style>
+
+    <!-- The small text action beside a section's title. -->
+    <style name="Widget.NoorQuran.SectionAction" parent="Text.Noor">
+        <item name="android:fontFamily">@font/ui_bold</item>
+        <item name="android:textColor">@color/brand</item>
+        <item name="android:textSize">@dimen/_10ssp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/_36sdp</item>
+        <item name="android:paddingStart">@dimen/_6sdp</item>
+        <item name="android:paddingEnd">@dimen/_6sdp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- A bare icon that is a button: 18sdp to see, 40sdp to touch (expandTouchTarget makes it 48 dp on small phones). -->
+    <style name="Widget.NoorQuran.IconButton" parent="">
+        <item name="android:layout_width">@dimen/_40sdp</item>
+        <item name="android:layout_height">@dimen/_40sdp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">@dimen/_11sdp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.NoorQuran.Tile" parent="">
+        <item name="android:layout_width">@dimen/_34sdp</item>
+        <item name="android:layout_height">@dimen/_34sdp</item>
+        <item name="android:background">@drawable/shape_tile</item>
+        <item name="android:padding">@dimen/_7sdp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/brand</item>
+    </style>
+
+    <style name="Widget.NoorQuran.NavItem" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">@dimen/_6sdp</item>
+        <item name="android:paddingBottom">@dimen/_4sdp</item>
+    </style>
+
+    <style name="Widget.NoorQuran.NavIcon" parent="">
+        <item name="android:layout_width">@dimen/_42sdp</item>
+        <item name="android:layout_height">@dimen/_24sdp</item>
+        <item name="android:background">@drawable/selector_nav_pill</item>
+        <item name="android:duplicateParentState">true</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:paddingTop">@dimen/_3sdp</item>
+        <item name="android:paddingBottom">@dimen/_3sdp</item>
+        <item name="tint">@color/selector_nav_item</item>
+    </style>
+
+    <style name="Widget.NoorQuran.NavLabel" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:duplicateParentState">true</item>
+        <item name="android:fontFamily">@font/ui_semi_bold</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/selector_nav_item</item>
+        <item name="android:textSize">@dimen/_9ssp</item>
+    </style>
+</resources>

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Isha sky with the surah in it. The controls and the time line are never mirrored, as on every player. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sky_isha_top">
+
+    <com.jhw.noorquran.presentation.components.SkyView
+        android:id="@+id/sky"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:skyPalette="isha"
+        app:skySunX="0.8"
+        app:skySunY="0.17" />
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_44sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_4sdp">
+
+            <include
+                android:id="@+id/back_button"
+                layout="@layout/view_back_button" />
+
+            <TextView
+                android:id="@+id/sleep_left"
+                style="@style/Text.Noor"
+                android:layout_width="0dp"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:layout_weight="1"
+                android:textAlignment="viewEnd"
+                android:textColor="@color/on_sky_quiet"
+                tools:text="Stops in 30 min" />
+
+            <ImageView
+                android:id="@+id/sleep"
+                style="@style/Widget.NoorQuran.IconButton"
+                android:contentDescription="@string/sleep_title"
+                android:src="@drawable/ic_moon"
+                app:tint="@color/on_brand" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_21sdp">
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/surah_arabic"
+                style="@style/Text.Noor.Arabic"
+                android:layout_width="match_parent"
+                android:gravity="center_horizontal"
+                android:textAlignment="center"
+                android:textColor="@color/on_brand"
+                android:textSize="@dimen/_48ssp"
+                tools:text="الفاتحة" />
+
+            <TextView
+                android:id="@+id/surah_title"
+                style="@style/Text.Noor.Heading"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:gravity="center_horizontal"
+                android:textAlignment="center"
+                android:textColor="@color/on_brand"
+                tools:text="Al-Fatihah" />
+
+            <LinearLayout
+                android:id="@+id/reciter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/shape_sky_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/_36sdp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/_13sdp"
+                android:paddingVertical="@dimen/_4sdp">
+
+                <TextView
+                    android:id="@+id/reciter_name"
+                    style="@style/Text.Noor"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:textColor="@color/on_brand"
+                    android:textSize="@dimen/_12ssp"
+                    tools:text="Mishary Rashid Alafasy" />
+
+                <ImageView
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_marginStart="@dimen/_4sdp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_arrow_drop_down"
+                    app:tint="@color/on_brand" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="2" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/error"
+            style="@style/Text.Noor.Body"
+            android:layout_width="match_parent"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="@drawable/shape_segment_on"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:paddingVertical="@dimen/_8sdp"
+            android:textAlignment="center"
+            android:textColor="@color/text_primary"
+            android:visibility="gone"
+            tools:text="No internet." />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/seek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_10sdp"
+            android:contentDescription="@string/audio_position"
+            android:layoutDirection="ltr"
+            android:valueFrom="0"
+            android:valueTo="1"
+            app:haloColor="@color/on_sky_track"
+            app:labelBehavior="gone"
+            app:thumbColor="@color/accent"
+            app:thumbHeight="@dimen/_14sdp"
+            app:thumbTrackGapSize="0dp"
+            app:thumbWidth="@dimen/_14sdp"
+            app:trackColorActive="@color/accent"
+            app:trackColorInactive="@color/on_sky_track"
+            app:trackHeight="@dimen/_4sdp"
+            app:trackStopIndicatorSize="0dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layoutDirection="ltr"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_21sdp">
+
+            <TextView
+                android:id="@+id/position"
+                style="@style/Text.Noor"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:textColor="@color/on_brand"
+                android:textSize="@dimen/_10ssp"
+                tools:text="0:08" />
+
+            <TextView
+                android:id="@+id/duration"
+                style="@style/Text.Noor"
+                android:textColor="@color/on_brand"
+                android:textSize="@dimen/_10ssp"
+                tools:text="0:47" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/controls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:layout_marginBottom="@dimen/_60sdp"
+            android:gravity="center"
+            android:layoutDirection="ltr"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_14sdp">
+
+            <TextView
+                android:id="@+id/speed"
+                style="@style/Text.Noor"
+                android:layout_width="@dimen/_44sdp"
+                android:layout_height="@dimen/_44sdp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/ui_bold"
+                android:gravity="center"
+                android:textAlignment="gravity"
+                android:textColor="@color/on_brand"
+                android:textSize="@dimen/_12ssp"
+                tools:text="1x" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <ImageView
+                android:id="@+id/previous"
+                style="@style/Widget.NoorQuran.IconButton"
+                android:layout_width="@dimen/_44sdp"
+                android:layout_height="@dimen/_44sdp"
+                android:contentDescription="@string/audio_previous"
+                android:src="@drawable/ic_skip_previous"
+                app:tint="@color/on_brand" />
+
+            <FrameLayout
+                android:layout_width="@dimen/_68sdp"
+                android:layout_height="@dimen/_68sdp"
+                android:layout_marginHorizontal="@dimen/_6sdp">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/buffering"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    app:indicatorColor="@color/accent"
+                    app:indicatorInset="0dp"
+                    app:indicatorSize="@dimen/_68sdp"
+                    app:trackThickness="@dimen/_3sdp" />
+
+                <ImageView
+                    android:id="@+id/toggle"
+                    android:layout_width="@dimen/_60sdp"
+                    android:layout_height="@dimen/_60sdp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/shape_round_white_button"
+                    android:clickable="true"
+                    android:contentDescription="@string/action_play"
+                    android:focusable="true"
+                    android:padding="@dimen/_14sdp"
+                    android:src="@drawable/ic_play"
+                    app:tint="@color/brand" />
+            </FrameLayout>
+
+            <ImageView
+                android:id="@+id/next"
+                style="@style/Widget.NoorQuran.IconButton"
+                android:layout_width="@dimen/_44sdp"
+                android:layout_height="@dimen/_44sdp"
+                android:contentDescription="@string/audio_next"
+                android:src="@drawable/ic_skip_next"
+                app:tint="@color/on_brand" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <ImageView
+                android:id="@+id/repeat"
+                style="@style/Widget.NoorQuran.IconButton"
+                android:layout_width="@dimen/_44sdp"
+                android:layout_height="@dimen/_44sdp"
+                android:contentDescription="@string/audio_repeat"
+                android:src="@drawable/ic_repeat"
+                app:tint="@color/on_brand" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

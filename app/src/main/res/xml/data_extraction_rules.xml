@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From Android 12. From phone to phone the recitations may come along; into the cloud they do not.
+     What is typed into the zakat calculator goes neither way. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude
+            domain="file"
+            path="audio/" />
+        <exclude
+            domain="sharedpref"
+            path="ZakatInputs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude
+            domain="sharedpref"
+            path="ZakatInputs.xml" />
+    </device-transfer>
+</data-extraction-rules>

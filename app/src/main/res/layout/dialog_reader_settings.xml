@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/_14sdp"
+        android:paddingTop="@dimen/_9sdp"
+        android:paddingBottom="@dimen/_14sdp">
+
+        <View
+            android:layout_width="@dimen/_33sdp"
+            android:layout_height="@dimen/_3sdp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/shape_sheet_grabber"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            style="@style/Text.Noor.TabTitle"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:text="@string/reader_settings" />
+
+        <com.jhw.noorquran.presentation.components.SegmentedControl
+            android:id="@+id/views"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp" />
+
+        <com.jhw.noorquran.presentation.components.SegmentedControl
+            android:id="@+id/pages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp" />
+
+        <LinearLayout
+            android:id="@+id/translation_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="@drawable/shape_row_single"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/_49sdp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:paddingVertical="@dimen/_6sdp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Noor.RowTitle"
+                    android:layout_width="match_parent"
+                    android:text="@string/translations_title" />
+
+                <TextView
+                    android:id="@+id/translation_names"
+                    style="@style/Text.Noor.Secondary"
+                    android:layout_width="match_parent"
+                    tools:text="Urdu, Saheeh International" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron"
+                app:tint="@color/chevron" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/reciter_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="@drawable/shape_row_single"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/_49sdp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:paddingVertical="@dimen/_6sdp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Noor.RowTitle"
+                    android:layout_width="match_parent"
+                    android:text="@string/reciter_label" />
+
+                <TextView
+                    android:id="@+id/reciter_name"
+                    style="@style/Text.Noor.Secondary"
+                    android:layout_width="match_parent"
+                    tools:text="Mishary Rashid Alafasy" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron"
+                app:tint="@color/chevron" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/continue_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="@drawable/shape_row_single"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/_49sdp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:paddingVertical="@dimen/_6sdp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Noor.RowTitle"
+                    android:layout_width="match_parent"
+                    android:text="@string/audio_continue" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/continue_switch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:clickable="false"
+                android:contentDescription="@string/audio_continue"
+                android:focusable="false" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="@drawable/shape_row_single_fill"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:paddingTop="@dimen/_9sdp">
+
+            <TextView
+                style="@style/Text.Noor.RowTitle"
+                android:layout_width="match_parent"
+                android:text="@string/reader_arabic_size" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/size"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/reader_arabic_size"
+                android:stepSize="1"
+                android:valueFrom="22"
+                android:valueTo="44"
+                app:labelBehavior="gone"
+                app:thumbHeight="@dimen/_18sdp"
+                app:thumbWidth="@dimen/_18sdp"
+                app:tickVisible="false"
+                app:trackColorInactive="@color/goal_track"
+                app:trackHeight="@dimen/_4sdp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="@drawable/shape_row_single_fill"
+            android:orientation="vertical"
+            android:padding="@dimen/_12sdp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Noor.RowTitle"
+                        android:layout_width="match_parent"
+                        android:text="@string/download_title" />
+
+                    <TextView
+                        android:id="@+id/download_status"
+                        style="@style/Text.Noor.Secondary"
+                        android:layout_width="match_parent"
+                        tools:text="12 of 114 surahs on the phone" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/download_button"
+                    style="@style/Widget.NoorQuran.Button.Small.Soft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:minHeight="@dimen/_40sdp"
+                    tools:text="Save" />
+            </LinearLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/download_progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:max="114"
+                app:indicatorColor="@color/brand"
+                app:trackColor="@color/goal_track"
+                app:trackCornerRadius="@dimen/_2sdp"
+                app:trackThickness="@dimen/_4sdp" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

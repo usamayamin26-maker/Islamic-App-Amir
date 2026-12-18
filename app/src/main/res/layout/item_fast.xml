@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day of Ramadan. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_6sdp"
+    android:minHeight="@dimen/_33sdp">
+
+    <TextView
+        android:id="@+id/cell_fast"
+        style="@style/Text.Noor.Cell"
+        android:layout_width="0dp"
+        android:layout_weight="20"
+        android:textSize="@dimen/_11ssp"
+        tools:text="1" />
+
+    <TextView
+        android:id="@+id/cell_date"
+        style="@style/Text.Noor.Cell"
+        android:layout_width="0dp"
+        android:layout_weight="34"
+        android:textSize="@dimen/_11ssp"
+        tools:text="Mon 8 Feb" />
+
+    <TextView
+        android:id="@+id/cell_suhoor"
+        style="@style/Text.Noor.Cell.Time"
+        android:layout_width="0dp"
+        android:layout_weight="30"
+        android:textSize="@dimen/_11ssp"
+        tools:text="05:34" />
+
+    <TextView
+        android:id="@+id/cell_iftar"
+        style="@style/Text.Noor.Cell.Time"
+        android:layout_width="0dp"
+        android:layout_weight="26"
+        android:fontFamily="@font/manrope_bold"
+        android:textSize="@dimen/_11ssp"
+        tools:text="18:00" />
+</LinearLayout>

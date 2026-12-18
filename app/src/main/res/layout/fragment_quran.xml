@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Each of the three lists keeps its own scroll position. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:descendantFocusability="beforeDescendants"
+    android:defaultFocusHighlightEnabled="false"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical"
+    tools:targetApi="o">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_tab_header" />
+
+    <com.jhw.noorquran.presentation.components.SegmentedControl
+        android:id="@+id/segments"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_14sdp"
+        android:layout_marginBottom="@dimen/_8sdp" />
+
+    <include
+        android:id="@+id/search_field"
+        layout="@layout/view_search_field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_14sdp"
+        android:layout_marginBottom="@dimen/_8sdp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/surahs"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingBottom="@dimen/_14sdp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_surah" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/juzs"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingBottom="@dimen/_14sdp"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_surah" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/saved"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingBottom="@dimen/_14sdp"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_verse" />
+
+        <include
+            android:id="@+id/state"
+            layout="@layout/view_empty_state"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/loading"
+            layout="@layout/view_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

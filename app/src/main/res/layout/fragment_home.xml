@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/_16sdp">
+
+        <!-- The sky. Its height is its text plus the room the skyline needs, so no text reaches the
+             minarets; the text keeps to its half of the width and the sun to the other. -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/hero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.jhw.noorquran.presentation.components.SkyView
+                android:id="@+id/sky"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:skyArc="true" />
+
+            <LinearLayout
+                android:id="@+id/hero_bar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/_40sdp"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/_8sdp"
+                android:paddingEnd="@dimen/_4sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <LinearLayout
+                    android:id="@+id/city_button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/_40sdp"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/_6sdp">
+
+                    <ImageView
+                        android:layout_width="@dimen/_15sdp"
+                        android:layout_height="@dimen/_15sdp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_pin"
+                        app:tint="@color/on_brand" />
+
+                    <TextView
+                        android:id="@+id/city_name"
+                        style="@style/Text.Noor.RowTitle"
+                        android:layout_marginHorizontal="@dimen/_3sdp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/on_brand"
+                        tools:text="Bahawalpur" />
+
+                    <ImageView
+                        android:layout_width="@dimen/_16sdp"
+                        android:layout_height="@dimen/_16sdp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_arrow_drop_down"
+                        app:tint="@color/on_brand" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/search"
+                    style="@style/Widget.NoorQuran.IconButton"
+                    android:contentDescription="@string/action_search"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/on_brand" />
+
+                <ImageView
+                    android:id="@+id/settings"
+                    style="@style/Widget.NoorQuran.IconButton"
+                    android:contentDescription="@string/action_settings"
+                    android:src="@drawable/ic_settings"
+                    app:tint="@color/on_brand" />
+            </LinearLayout>
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/text_end"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.545" />
+
+            <TextView
+                android:id="@+id/next_label"
+                style="@style/Text.Noor"
+                android:layout_width="0dp"
+                android:layout_marginStart="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:fontFamily="@font/ui_semi_bold"
+                android:lines="1"
+                android:shadowColor="@color/sky_text_shadow"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:textColor="@color/on_brand"
+                android:textSize="@dimen/_12ssp"
+                app:layout_constraintEnd_toEndOf="@id/text_end"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/hero_bar"
+                tools:text="Maghrib at 17:17" />
+
+            <TextView
+                android:id="@+id/countdown"
+                style="@style/Text.Noor"
+                android:layout_width="0dp"
+                android:fontFamily="@font/manrope_bold"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.03"
+                android:lines="1"
+                android:shadowColor="@color/sky_text_shadow"
+                android:shadowDy="1"
+                android:shadowRadius="6"
+                android:textColor="@color/on_brand"
+                android:textSize="@dimen/_36ssp"
+                app:layout_constraintEnd_toEndOf="@id/text_end"
+                app:layout_constraintStart_toStartOf="@id/next_label"
+                app:layout_constraintTop_toBottomOf="@id/next_label"
+                tools:text="1:10:56" />
+
+            <!-- In place of the countdown: no city yet, or no times yet. -->
+            <LinearLayout
+                android:id="@+id/hero_message"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:gravity="center_vertical|start"
+                android:orientation="vertical"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/countdown"
+                app:layout_constraintEnd_toEndOf="@id/text_end"
+                app:layout_constraintStart_toStartOf="@id/next_label"
+                app:layout_constraintTop_toTopOf="@id/next_label">
+
+                <TextView
+                    android:id="@+id/hero_message_text"
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:maxLines="2"
+                    android:textColor="@color/on_brand"
+                    android:textSize="@dimen/_10ssp"
+                    tools:text="Prayer times need a place" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/hero_message_button"
+                    style="@style/Widget.NoorQuran.Button.Small.Soft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="Choose your city" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/dates"
+                style="@style/Text.Noor"
+                android:layout_marginTop="@dimen/_7sdp"
+                android:background="@drawable/shape_sky_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/ui_semi_bold"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/_25sdp"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:paddingVertical="@dimen/_3sdp"
+                android:textColor="@color/on_brand"
+                android:textSize="@dimen/_9ssp"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintEnd_toEndOf="@id/text_end"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="@id/next_label"
+                app:layout_constraintTop_toBottomOf="@id/countdown"
+                tools:text="8 Rajab 1448 · 4 Poh 2083" />
+
+            <!-- The skyline's own height (132 of 390 parts of the width) and a gap. -->
+            <Space
+                android:id="@+id/skyline_room"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="390:142"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/dates" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/prayers_card"
+            style="@style/Widget.NoorQuran.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_minus28sdp"
+            android:clickable="true"
+            android:focusable="true"
+            android:outlineSpotShadowColor="@color/card_shadow"
+            app:cardCornerRadius="@dimen/_18sdp"
+            app:cardElevation="@dimen/_5sdp"
+            tools:targetApi="28">
+
+            <LinearLayout
+                android:id="@+id/prayers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:padding="@dimen/_6sdp">
+
+            <LinearLayout
+                android:id="@+id/prayer_fajr"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/_7sdp">
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:maxLines="1"
+                    android:text="@string/prayer_fajr"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/_9ssp" />
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/manrope_bold"
+                    android:text="@string/time_missing"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_11ssp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/prayer_dhuhr"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/_7sdp">
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:maxLines="1"
+                    android:text="@string/prayer_dhuhr"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/_9ssp" />
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/manrope_bold"
+                    android:text="@string/time_missing"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_11ssp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/prayer_asr"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/_7sdp">
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:maxLines="1"
+                    android:text="@string/prayer_asr"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/_9ssp" />
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/manrope_bold"
+                    android:text="@string/time_missing"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_11ssp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/prayer_maghrib"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/_7sdp">
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:maxLines="1"
+                    android:text="@string/prayer_maghrib"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/_9ssp" />
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/manrope_bold"
+                    android:text="@string/time_missing"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_11ssp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/prayer_isha"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/_7sdp">
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:maxLines="1"
+                    android:text="@string/prayer_isha"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/_9ssp" />
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:fontFamily="@font/manrope_bold"
+                    android:text="@string/time_missing"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_11ssp" />
+            </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/continue_card"
+            style="@style/Widget.NoorQuran.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_11sdp"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/_11sdp">
+
+                <ImageView
+                    android:layout_width="@dimen/_42sdp"
+                    android:layout_height="@dimen/_42sdp"
+                    android:background="@drawable/shape_tile_brand"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/_10sdp"
+                    android:src="@drawable/ic_book"
+                    app:tint="@color/on_brand" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_10sdp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Noor.Secondary"
+                        android:layout_width="match_parent"
+                        android:text="@string/home_continue_reading" />
+
+                    <TextView
+                        android:id="@+id/continue_title"
+                        style="@style/Text.Noor.RowTitle"
+                        android:layout_width="match_parent"
+                        android:textSize="@dimen/_13ssp"
+                        tools:text="Al-Fatihah, ayah 5" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/continue_arabic"
+                    style="@style/Text.Noor.Arabic"
+                    android:textColor="@color/brand"
+                    tools:text="الفاتحة" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/_36sdp"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_14sdp"
+            android:paddingEnd="@dimen/_8sdp">
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/home_every_day" />
+
+            <TextView
+                android:id="@+id/all_tools"
+                style="@style/Widget.NoorQuran.SectionAction"
+                android:text="@string/home_all_tools" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_14sdp">
+
+            <LinearLayout
+                android:id="@+id/tool_qibla"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/_47sdp"
+                    android:layout_height="@dimen/_47sdp"
+                    android:background="@drawable/shape_tool_blue"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/_12sdp"
+                    android:src="@drawable/ic_qibla"
+                    app:tint="@color/on_tool_blue" />
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:maxLines="1"
+                    android:text="@string/tool_qibla"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_10ssp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tool_duas"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/_47sdp"
+                    android:layout_height="@dimen/_47sdp"
+                    android:background="@drawable/shape_tool_peach"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/_12sdp"
+                    android:src="@drawable/ic_dua"
+                    app:tint="@color/on_tool_peach" />
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:maxLines="1"
+                    android:text="@string/tool_duas"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_10ssp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tool_tasbeeh"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/_47sdp"
+                    android:layout_height="@dimen/_47sdp"
+                    android:background="@drawable/shape_tool_amber"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/_12sdp"
+                    android:src="@drawable/ic_tasbeeh"
+                    app:tint="@color/on_accent_soft" />
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:maxLines="1"
+                    android:text="@string/tool_tasbeeh"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_10ssp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tool_hadith"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/_47sdp"
+                    android:layout_height="@dimen/_47sdp"
+                    android:background="@drawable/shape_tool_green"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/_12sdp"
+                    android:src="@drawable/ic_hadith"
+                    app:tint="@color/brand" />
+
+                <TextView
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:fontFamily="@font/ui_semi_bold"
+                    android:maxLines="1"
+                    android:text="@string/tool_hadith"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_10ssp" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/_36sdp"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_14sdp"
+            android:paddingEnd="@dimen/_8sdp">
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/home_ayah_of_day" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/ayah_card"
+            style="@style/Widget.NoorQuran.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_14sdp"
+            android:minHeight="@dimen/_170sdp"
+            app:cardBackgroundColor="@color/brand">
+
+            <LinearLayout
+                android:id="@+id/ayah_skeleton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_15sdp">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:layout_marginEnd="0dp"
+                    android:background="@drawable/shape_skeleton_dark" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_50sdp"
+                    android:background="@drawable/shape_skeleton_dark" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_9sdp"
+                    android:layout_marginTop="@dimen/_18sdp"
+                    android:layout_marginEnd="0dp"
+                    android:background="@drawable/shape_skeleton_dark" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_9sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginEnd="@dimen/_20sdp"
+                    android:background="@drawable/shape_skeleton_dark" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ayah_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/_15sdp"
+                android:paddingTop="@dimen/_10sdp"
+                android:paddingBottom="@dimen/_6sdp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/ayah_arabic"
+                    style="@style/Text.Noor.Ayah"
+                    android:layout_width="match_parent"
+                    android:textColor="@color/on_brand" />
+
+                <TextView
+                    android:id="@+id/ayah_translation"
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:textColor="@color/on_brand_soft" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_minus10sdp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/ayah_reference"
+                        style="@style/Text.Noor"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/ui_bold"
+                        android:textColor="@color/on_brand"
+                        android:textSize="@dimen/_10ssp"
+                        tools:text="Ar-Ra'd 13:28" />
+
+                    <ImageView
+                        android:id="@+id/ayah_play"
+                        style="@style/Widget.NoorQuran.IconButton"
+                        android:contentDescription="@string/action_play"
+                        android:src="@drawable/ic_play"
+                        app:tint="@color/on_brand" />
+
+                    <ImageView
+                        android:id="@+id/ayah_share"
+                        style="@style/Widget.NoorQuran.IconButton"
+                        android:contentDescription="@string/action_share"
+                        android:src="@drawable/ic_share"
+                        app:tint="@color/on_brand" />
+
+                    <ImageView
+                        android:id="@+id/ayah_save"
+                        style="@style/Widget.NoorQuran.IconButton"
+                        android:contentDescription="@string/action_save"
+                        android:src="@drawable/ic_bookmark"
+                        app:tint="@color/on_brand" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- In place of the three daily cards when nothing is saved and nothing arrived. -->
+        <include
+            android:id="@+id/daily_error"
+            layout="@layout/view_empty_state"
+            android:visibility="gone" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/goal_card"
+            style="@style/Widget.NoorQuran.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_14sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/_11sdp">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:id="@+id/goal_ring"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="no"
+                        app:indicatorColor="@color/brand"
+                        app:indicatorInset="0dp"
+                        app:indicatorSize="@dimen/_42sdp"
+                        app:indicatorTrackGapSize="0dp"
+                        app:trackColor="@color/goal_track"
+                        app:trackCornerRadius="@dimen/_3sdp"
+                        app:trackThickness="@dimen/_5sdp" />
+
+                    <TextView
+                        android:id="@+id/goal_count"
+                        style="@style/Text.Noor"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/manrope_bold"
+                        android:importantForAccessibility="no"
+                        android:textSize="@dimen/_12ssp"
+                        tools:text="12" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_10sdp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/goal_title"
+                        style="@style/Text.Noor.RowTitle"
+                        android:layout_width="match_parent"
+                        tools:text="12 of 20 ayahs today" />
+
+                    <TextView
+                        android:id="@+id/goal_hint"
+                        style="@style/Text.Noor.Secondary"
+                        android:layout_width="match_parent"
+                        tools:text="8 more to reach your goal" />
+                </LinearLayout>
+
+            <ImageView
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron"
+                app:tint="@color/chevron" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:id="@+id/daily_texts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/_36sdp"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_14sdp"
+            android:paddingEnd="@dimen/_8sdp">
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/home_dua_of_day" />
+
+            <TextView
+                android:id="@+id/dua_more"
+                style="@style/Widget.NoorQuran.SectionAction"
+                android:text="@string/action_more" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/dua_card"
+            style="@style/Widget.NoorQuran.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_14sdp"
+            android:clickable="true"
+            android:focusable="true"
+            android:minHeight="@dimen/_80sdp">
+
+            <LinearLayout
+                android:id="@+id/dua_skeleton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_13sdp">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:layout_marginEnd="0dp"
+                    android:background="@drawable/shape_skeleton" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_9sdp"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_40sdp"
+                    android:background="@drawable/shape_skeleton" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dua_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_13sdp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/dua_arabic"
+                    style="@style/Text.Noor.Arabic"
+                    android:layout_width="match_parent"
+                    tools:text="بِاسْمِكَ اللَّهُمَّ" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/dua_text"
+                        style="@style/Text.Noor"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/text_secondary"
+                        tools:text="In Your name, O Allah" />
+
+                    <ImageView
+                        android:id="@+id/dua_share"
+                        style="@style/Widget.NoorQuran.IconButton"
+                        android:layout_marginStart="@dimen/_4sdp"
+                        android:contentDescription="@string/ayah_share"
+                        android:src="@drawable/ic_share"
+                        app:tint="@color/text_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/_36sdp"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_14sdp"
+            android:paddingEnd="@dimen/_8sdp">
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/home_hadith_of_day" />
+
+            <TextView
+                android:id="@+id/hadith_more"
+                style="@style/Widget.NoorQuran.SectionAction"
+                android:text="@string/action_more" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/hadith_card"
+            style="@style/Widget.NoorQuran.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_14sdp"
+            android:clickable="true"
+            android:focusable="true"
+            android:minHeight="@dimen/_80sdp">
+
+            <LinearLayout
+                android:id="@+id/hadith_skeleton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_13sdp">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_9sdp"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:layout_marginEnd="0dp"
+                    android:background="@drawable/shape_skeleton" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_9sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginEnd="0dp"
+                    android:background="@drawable/shape_skeleton" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_9sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginEnd="@dimen/_60sdp"
+                    android:background="@drawable/shape_skeleton" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/hadith_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_13sdp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/hadith_text"
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:ellipsize="end"
+                    android:maxLines="8"
+                    android:textSize="@dimen/_12ssp"
+                    tools:text="Part of the perfection of one's Islam" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/hadith_source"
+                        style="@style/Text.Noor.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        tools:text="Nawawi's 40 Hadith, 12" />
+
+                    <ImageView
+                        android:id="@+id/hadith_share"
+                        style="@style/Widget.NoorQuran.IconButton"
+                        android:layout_marginStart="@dimen/_4sdp"
+                        android:contentDescription="@string/ayah_share"
+                        android:src="@drawable/ic_share"
+                        app:tint="@color/text_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/offline_banner"
+        layout="@layout/view_offline_banner"
+        android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Behind the status bar once the sky has scrolled away under it. -->
+    <View
+        android:id="@+id/status_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:alpha="0"
+        android:background="@color/screen_background" />
+</FrameLayout>

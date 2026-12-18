@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day of the month: date, Hijri day, six times. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_4sdp"
+    android:minHeight="@dimen/_28sdp">
+
+    <TextView
+        android:id="@+id/cell_day"
+        style="@style/Text.Noor.Cell"
+        android:layout_width="0dp"
+        android:layout_weight="50"
+        android:fontFamily="@font/ui_semi_bold"
+        tools:text="17 Thu" />
+
+    <TextView
+        android:id="@+id/cell_hijri"
+        style="@style/Text.Noor.Cell"
+        android:layout_width="0dp"
+        android:layout_weight="22"
+        android:textColor="@color/ayah_mark"
+        tools:text="8" />
+
+    <TextView
+        android:id="@+id/cell_fajr"
+        style="@style/Text.Noor.Cell.Time"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        tools:text="05:36" />
+
+    <TextView
+        android:id="@+id/cell_sunrise"
+        style="@style/Text.Noor.Cell.Time"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        tools:text="05:36" />
+
+    <TextView
+        android:id="@+id/cell_dhuhr"
+        style="@style/Text.Noor.Cell.Time"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        tools:text="05:36" />
+
+    <TextView
+        android:id="@+id/cell_asr"
+        style="@style/Text.Noor.Cell.Time"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        tools:text="05:36" />
+
+    <TextView
+        android:id="@+id/cell_maghrib"
+        style="@style/Text.Noor.Cell.Time"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        tools:text="05:36" />
+
+    <TextView
+        android:id="@+id/cell_isha"
+        style="@style/Text.Noor.Cell.Time"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        tools:text="05:36" />
+</LinearLayout>

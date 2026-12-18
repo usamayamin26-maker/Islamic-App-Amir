@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What is playing, above the bottom bar and at the reader's end. presentation/components/MiniPlayer fills it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mini_player"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <LinearLayout
+        android:id="@+id/mini_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_8sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginBottom="@dimen/_6sdp"
+        android:background="@drawable/shape_mini_player"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="0dp"
+            android:paddingEnd="@dimen/_4sdp">
+
+            <LinearLayout
+                android:id="@+id/mini_open"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/_43sdp"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/_6sdp"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_4sdp">
+
+                <TextView
+                    android:id="@+id/mini_title"
+                    style="@style/Text.Noor.RowTitle"
+                    android:layout_width="match_parent"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/on_brand"
+                    tools:text="Al-Fatihah" />
+
+                <TextView
+                    android:id="@+id/mini_subtitle"
+                    style="@style/Text.Noor.Secondary"
+                    android:layout_width="match_parent"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/on_brand_soft"
+                    tools:text="Mishary Rashid Alafasy" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/mini_loading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    app:indicatorColor="@color/accent"
+                    app:indicatorInset="0dp"
+                    app:indicatorSize="@dimen/_30sdp"
+                    app:trackThickness="@dimen/_2sdp" />
+
+                <ImageView
+                    android:id="@+id/mini_toggle"
+                    style="@style/Widget.NoorQuran.IconButton"
+                    android:contentDescription="@string/action_play"
+                    android:src="@drawable/ic_play"
+                    app:tint="@color/on_brand" />
+            </FrameLayout>
+
+            <ImageView
+                android:id="@+id/mini_stop"
+                style="@style/Widget.NoorQuran.IconButton"
+                android:contentDescription="@string/audio_stop"
+                android:src="@drawable/ic_close"
+                app:tint="@color/on_brand" />
+        </LinearLayout>
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/mini_progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:layoutDirection="ltr"
+            android:max="1000"
+            app:indicatorColor="@color/accent"
+            app:trackColor="@color/transparent"
+            app:trackCornerRadius="0dp"
+            app:trackStopIndicatorSize="0dp"
+            app:trackThickness="@dimen/_2sdp"
+            tools:progress="400" />
+    </LinearLayout>
+</FrameLayout>

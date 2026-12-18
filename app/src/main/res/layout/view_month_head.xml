@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names over the columns of item_month_day: the same widths. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_4sdp"
+    android:background="@drawable/shape_row_top_fill"
+    android:minHeight="@dimen/_30sdp">
+
+    <TextView
+        android:id="@+id/head_day"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="50"
+        android:text="@string/month_day" />
+
+    <!-- The moon: a word would not fit. -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="22">
+
+        <ImageView
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_10sdp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/month_hijri"
+            android:src="@drawable/ic_moon"
+            app:tint="@color/ayah_mark" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/head_fajr"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        android:text="@string/prayer_fajr"
+        tools:text="05:36" />
+
+    <TextView
+        android:id="@+id/head_sunrise"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        android:text="@string/month_sunrise"
+        tools:text="05:36" />
+
+    <TextView
+        android:id="@+id/head_dhuhr"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        android:text="@string/prayer_dhuhr"
+        tools:text="05:36" />
+
+    <TextView
+        android:id="@+id/head_asr"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        android:text="@string/prayer_asr"
+        tools:text="05:36" />
+
+    <TextView
+        android:id="@+id/head_maghrib"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        android:text="@string/prayer_maghrib"
+        tools:text="05:36" />
+
+    <TextView
+        android:id="@+id/head_isha"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="36"
+        android:text="@string/prayer_isha"
+        tools:text="05:36" />
+</LinearLayout>

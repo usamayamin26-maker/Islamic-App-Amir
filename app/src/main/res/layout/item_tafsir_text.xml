@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One piece of the tafsir card: the ayah, or a paragraph of the text. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Text.Noor"
+    android:layout_width="match_parent"
+    android:background="@drawable/shape_row_middle_fill"
+    android:paddingHorizontal="@dimen/_15sdp"
+    android:paddingVertical="@dimen/_6sdp"
+    android:textColor="@color/text_body" />

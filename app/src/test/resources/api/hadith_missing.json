@@ -1,0 +1,1 @@
+{"success":false,"error":"Hadith not found","message":"Hadith #999999 not found in collection 'bukhari'. The highest hadith number in this collection is 7563.","example":"/api/hadith/bukhari/1"}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Today in the calendar. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple_on_dark">
+    <item>
+        <shape>
+            <solid android:color="@color/brand" />
+            <corners android:radius="@dimen/_11sdp" />
+        </shape>
+    </item>
+</ripple>

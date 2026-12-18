@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The title of a tab, with one optional icon button. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/_44sdp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/_14sdp"
+    android:paddingEnd="@dimen/_4sdp">
+
+    <TextView
+        android:id="@+id/tab_title"
+        style="@style/Text.Noor.TabTitle"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        tools:text="More" />
+
+    <ImageView
+        android:id="@+id/tab_action"
+        style="@style/Widget.NoorQuran.IconButton"
+        android:visibility="gone"
+        app:tint="@color/text_primary"
+        tools:ignore="ContentDescription"
+        tools:src="@drawable/ic_settings"
+        tools:visibility="visible" />
+</LinearLayout>

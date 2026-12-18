@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_inner_header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/_5sdp"
+                android:paddingBottom="@dimen/_14sdp">
+
+                <com.jhw.noorquran.presentation.components.QiblaView
+                    android:id="@+id/dial"
+                    android:layout_width="@dimen/_261sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal" />
+
+                <!-- TalkBack hears the dial, which speaks every two seconds at most; this changes far more often. -->
+                <TextView
+                    android:id="@+id/direction"
+                    style="@style/Text.Noor.Heading"
+                    android:layout_width="match_parent"
+                    android:layout_marginHorizontal="@dimen/_14sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:importantForAccessibility="no"
+                    android:textAlignment="center"
+                    tools:text="Turn left 98°" />
+
+                <TextView
+                    android:id="@+id/details"
+                    style="@style/Text.Noor.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_marginHorizontal="@dimen/_14sdp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/_11ssp"
+                    tools:text="262° from north · 3309 km to Makkah" />
+
+                <include
+                    android:id="@+id/notice"
+                    layout="@layout/view_prayer_notice" />
+
+                <include
+                    android:id="@+id/sun"
+                    layout="@layout/view_prayer_notice" />
+
+                <include
+                    android:id="@+id/close"
+                    layout="@layout/view_prayer_notice" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/state"
+                layout="@layout/view_empty_state"
+                android:visibility="gone" />
+        </FrameLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

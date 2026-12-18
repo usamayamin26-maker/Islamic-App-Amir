@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What stands above a surah: its names (in a juz) and the bismillah. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_14sdp"
+    android:paddingTop="@dimen/_10sdp">
+
+    <TextView
+        android:id="@+id/reader_surah_arabic"
+        style="@style/Text.Noor.Arabic"
+        android:textSize="@dimen/_26ssp"
+        tools:text="الفاتحة" />
+
+    <TextView
+        android:id="@+id/reader_surah_name"
+        style="@style/Text.Noor.Secondary"
+        android:layout_width="match_parent"
+        android:textAlignment="center"
+        tools:text="Al-Fatihah · 7 ayahs" />
+
+    <TextView
+        android:id="@+id/reader_bismillah"
+        style="@style/Text.Noor.Ayah"
+        android:layout_width="match_parent"
+        android:hyphenationFrequency="none"
+        android:textAlignment="center" />
+</LinearLayout>

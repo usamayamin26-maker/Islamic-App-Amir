@@ -1,0 +1,1 @@
+{"success":false,"error":"Invalid surah number","message":"Surah number must be between 1 and 114","example":"/api/quran/surah/1"}

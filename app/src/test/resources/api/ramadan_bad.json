@@ -1,0 +1,1 @@
+{"success":false,"error":"Invalid year","message":"Year must be between 1938 and 2077. Ramadan dates come from the Umm al-Qura calendar, which is only available for that range.","example":"/api/ramadan/2027?lat=40.71&lng=-74.00&timezone=America/New_York"}

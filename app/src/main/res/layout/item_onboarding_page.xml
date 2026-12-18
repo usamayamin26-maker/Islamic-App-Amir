@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.jhw.noorquran.presentation.components.SkyView
+        android:id="@+id/page_sky"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Every page has the same text height, so the sky does not change its size while swiping. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_190sdp"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/_21sdp"
+        android:paddingTop="@dimen/_22sdp">
+
+        <TextView
+            android:id="@+id/page_title"
+            style="@style/Text.Noor.Heading"
+            android:layout_width="match_parent"
+            tools:text="Read, listen, understand" />
+
+        <TextView
+            android:id="@+id/page_text"
+            style="@style/Text.Noor.Body"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_8sdp"
+            tools:text="Quran with 12 translations" />
+    </LinearLayout>
+</LinearLayout>

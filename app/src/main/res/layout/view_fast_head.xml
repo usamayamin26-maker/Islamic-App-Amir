@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names over the columns of item_fast: the same widths. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_6sdp"
+    android:background="@drawable/shape_row_top_fill"
+    android:minHeight="@dimen/_33sdp">
+
+    <TextView
+        android:id="@+id/head_fast"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="20"
+        android:maxLines="2"
+        android:text="@string/ramadan_fast"
+        tools:text="1" />
+
+    <TextView
+        android:id="@+id/head_date"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="34"
+        android:maxLines="2"
+        android:text="@string/ramadan_date"
+        tools:text="Mon 8 Feb" />
+
+    <TextView
+        android:id="@+id/head_suhoor"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="30"
+        android:maxLines="2"
+        android:text="@string/ramadan_suhoor"
+        tools:text="05:34" />
+
+    <TextView
+        android:id="@+id/head_iftar"
+        style="@style/Text.Noor.Cell.Head"
+        android:layout_width="0dp"
+        android:layout_weight="26"
+        android:maxLines="2"
+        android:text="@string/ramadan_iftar"
+        tools:text="18:00" />
+</LinearLayout>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_inner_header" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/_10sdp">
+
+            <LinearLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/_14sdp">
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.NoorQuran.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/_14sdp"
+                        android:paddingVertical="@dimen/_12sdp">
+
+                        <TextView
+                            android:id="@+id/hadith_arabic"
+                            style="@style/Text.Noor.Arabic"
+                            android:layout_width="match_parent"
+                            android:lineSpacingMultiplier="1.2"
+                            android:textIsSelectable="true"
+                            android:textSize="@dimen/_17ssp"
+                            tools:text="الدِّينُ النَّصِيحَةُ" />
+
+                        <View
+                            android:id="@+id/hadith_divider"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="@dimen/_10sdp"
+                            android:background="@color/divider" />
+
+                        <TextView
+                            android:id="@+id/hadith_english"
+                            style="@style/Text.Noor.Body"
+                            android:layout_width="match_parent"
+                            android:lineSpacingMultiplier="1.15"
+                            android:textColor="@color/text_primary"
+                            android:fontFamily="@font/manrope_regular"
+                            android:textDirection="ltr"
+                            android:textAlignment="textStart"
+                            android:textIsSelectable="true"
+                            android:textSize="@dimen/_13ssp"
+                            tools:text="The Prophet said: The religion is sincerity." />
+
+                        <TextView
+                            android:id="@+id/hadith_reference"
+                            style="@style/Text.Noor.Secondary"
+                            android:layout_width="match_parent"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:fontFamily="@font/ui_bold"
+                            tools:text="Nawawi's 40 Hadith, 7" />
+
+                        <!-- Only when the API gives one, letter for letter. -->
+                        <TextView
+                            android:id="@+id/hadith_grade"
+                            style="@style/Text.Noor.Secondary"
+                            android:layout_width="match_parent"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            tools:text="Grade: Sahih" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/english_note"
+                    style="@style/Text.Noor.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:gravity="center"
+                    android:text="@string/english_only_note"
+                    android:textAlignment="center"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/copy"
+                        style="@style/Widget.NoorQuran.Button.Small.Soft"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_6sdp"
+                        android:text="@string/action_copy"
+                        app:icon="@drawable/ic_copy"
+                app:iconSize="@dimen/_14sdp"
+                app:iconTint="@color/brand" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/share_text"
+                        style="@style/Widget.NoorQuran.Button.Small.Soft"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/action_share_text"
+                        app:icon="@drawable/ic_share"
+                app:iconSize="@dimen/_14sdp"
+                app:iconTint="@color/brand" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <include
+            android:id="@+id/state"
+            layout="@layout/view_empty_state"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/loading"
+            layout="@layout/view_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/_14sdp"
+        android:paddingTop="@dimen/_6sdp"
+        android:paddingBottom="@dimen/_10sdp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/previous"
+            style="@style/Widget.NoorQuran.Button.Small.Soft"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:text="@string/action_previous" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/next"
+            style="@style/Widget.NoorQuran.Button.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/action_next" />
+    </LinearLayout>
+</LinearLayout>

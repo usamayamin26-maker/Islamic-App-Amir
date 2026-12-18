@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One prayer of the day. The whole row switches its alert. Used several times in one screen, so the switch or field keeps no saved state of its own (it comes from the data). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/_49sdp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/_12sdp"
+    android:paddingEnd="@dimen/_12sdp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/prayer_name"
+            style="@style/Text.Noor.RowTitle"
+            android:layout_width="match_parent"
+            android:textSize="@dimen/_13ssp"
+            tools:text="Asr" />
+
+        <TextView
+            android:id="@+id/prayer_now"
+            style="@style/Text.Noor"
+            android:layout_width="match_parent"
+            android:fontFamily="@font/ui_bold"
+            android:text="@string/prayer_now"
+            android:textColor="@color/brand"
+            android:textSize="@dimen/_9ssp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/prayer_time"
+        style="@style/Text.Noor"
+        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:fontFamily="@font/manrope_bold"
+        android:fontFeatureSettings="tnum"
+        android:textSize="@dimen/_14ssp"
+        tools:text="15:41" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/prayer_switch"
+        android:saveEnabled="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@null"
+        android:clickable="false"
+        android:focusable="false" />
+</LinearLayout>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_inner_header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:id="@+id/column"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingBottom="@dimen/_14sdp">
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:layout_marginBottom="@dimen/_7sdp"
+                android:text="@string/settings_section_app" />
+
+            <LinearLayout
+                android:id="@+id/app_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:layout_marginBottom="@dimen/_7sdp"
+                android:text="@string/reader_settings" />
+
+            <com.jhw.noorquran.presentation.components.SegmentedControl
+                android:id="@+id/views"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.jhw.noorquran.presentation.components.SegmentedControl
+                android:id="@+id/pages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/shape_row_single_fill"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:paddingTop="@dimen/_9sdp">
+
+                <TextView
+                    android:id="@+id/size_title"
+                    style="@style/Text.Noor.RowTitle"
+                    android:layout_width="match_parent"
+                    android:text="@string/reader_arabic_size" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/size"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/reader_arabic_size"
+                    android:stepSize="1"
+                    android:valueFrom="22"
+                    android:valueTo="44"
+                    app:labelBehavior="gone"
+                    app:thumbHeight="@dimen/_18sdp"
+                    app:thumbWidth="@dimen/_18sdp"
+                    app:tickVisible="false"
+                    app:trackColorInactive="@color/goal_track"
+                    app:trackHeight="@dimen/_4sdp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:layout_marginBottom="@dimen/_7sdp"
+                android:text="@string/settings_storage" />
+
+            <LinearLayout
+                android:id="@+id/storage_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:layout_marginBottom="@dimen/_7sdp"
+                android:text="@string/settings_section_about" />
+
+            <LinearLayout
+                android:id="@+id/about_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/version"
+                style="@style/Text.Noor.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:gravity="center"
+                android:textAlignment="center" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

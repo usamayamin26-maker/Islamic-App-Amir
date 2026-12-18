@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The end of what is loaded: a spinner while the next page comes, or "Try again". -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/_56sdp"
+    android:paddingVertical="@dimen/_6sdp">
+
+    <ProgressBar
+        android:id="@+id/edge_progress"
+        android:layout_width="@dimen/_24sdp"
+        android:layout_height="@dimen/_24sdp"
+        android:layout_gravity="center"
+        android:indeterminateTint="@color/brand" />
+
+    <LinearLayout
+        android:id="@+id/edge_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/edge_message"
+            style="@style/Text.Noor.Secondary"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            tools:text="No internet. The hadith that were loaded stay here." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/edge_retry"
+            style="@style/Widget.NoorQuran.Button.Small.Soft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:text="@string/action_try_again" />
+    </LinearLayout>
+</FrameLayout>

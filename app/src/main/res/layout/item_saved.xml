@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One saved item. An ayah is always whole; the others are cut after a few lines. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/shape_row_middle"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="horizontal"
+    android:paddingVertical="@dimen/_8sdp"
+    android:paddingStart="@dimen/_11sdp"
+    android:paddingEnd="@dimen/_2sdp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/saved_kind"
+            style="@style/Text.Noor.Secondary"
+            android:fontFamily="@font/ui_bold"
+            android:textColor="@color/brand"
+            android:textSize="@dimen/_9ssp"
+            tools:text="Dua" />
+
+        <TextView
+            android:id="@+id/saved_title"
+            style="@style/Text.Noor.RowTitle"
+            android:layout_width="match_parent"
+            tools:text="Before Sleeping" />
+
+        <TextView
+            android:id="@+id/saved_arabic"
+            style="@style/Text.Noor.Arabic"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:textSize="@dimen/_15ssp"
+            tools:text="بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا" />
+
+        <TextView
+            android:id="@+id/saved_text"
+            style="@style/Text.Noor.Secondary"
+            android:layout_width="match_parent"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/text_body"
+            tools:text="In Your name, O Allah, I die and I live." />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/saved_remove"
+        style="@style/Widget.NoorQuran.IconButton"
+        android:contentDescription="@string/action_unsave"
+        android:src="@drawable/ic_bookmark_filled"
+        app:tint="@color/brand" />
+</LinearLayout>

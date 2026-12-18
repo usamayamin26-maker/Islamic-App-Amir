@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Up to Android 11. Recitations would fill the 25 MB of a backup many times; they can be downloaded again.
+     What is typed into the zakat calculator stays on this phone. -->
+<full-backup-content>
+    <exclude
+        domain="file"
+        path="audio/" />
+    <exclude
+        domain="sharedpref"
+        path="ZakatInputs.xml" />
+</full-backup-content>

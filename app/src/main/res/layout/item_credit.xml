@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One source on the credits screen: what it gave, under which terms, and its licence text if it needs one. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_8sdp"
+    android:background="@drawable/shape_row_single"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_12sdp"
+    android:paddingVertical="@dimen/_10sdp">
+
+    <TextView
+        android:id="@+id/credit_title"
+        style="@style/Text.Noor.RowTitle"
+        android:layout_width="match_parent"
+        tools:text="Quran text" />
+
+    <TextView
+        android:id="@+id/credit_body"
+        style="@style/Text.Noor.Body"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:textColor="@color/text_secondary"
+        tools:text="From Tanzil.net, under the Creative Commons Attribution 3.0 licence." />
+
+    <!-- Names, copyright lines and links, as their owners write them: always in English, left to right. -->
+    <TextView
+        android:id="@+id/credit_details"
+        style="@style/Text.Noor.Body"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:fontFamily="@font/manrope_regular"
+        android:textAlignment="textStart"
+        android:textColor="@color/text_primary"
+        android:textColorLink="@color/brand"
+        android:textDirection="ltr"
+        tools:text="https://tanzil.net" />
+
+    <TextView
+        android:id="@+id/credit_licence_toggle"
+        style="@style/Text.Noor.RowTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/_40sdp"
+        android:textColor="@color/brand"
+        tools:text="Show the licence text" />
+
+    <TextView
+        android:id="@+id/credit_licence"
+        style="@style/Text.Noor.Secondary"
+        android:layout_width="match_parent"
+        android:fontFamily="@font/manrope_regular"
+        android:textAlignment="textStart"
+        android:textDirection="ltr"
+        android:textIsSelectable="true"
+        android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/card_surface"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_3sdp">
+
+    <LinearLayout
+        android:id="@+id/nav_home"
+        style="@style/Widget.NoorQuran.NavItem">
+
+        <ImageView
+            style="@style/Widget.NoorQuran.NavIcon"
+            android:src="@drawable/ic_nav_home" />
+
+        <TextView
+            android:id="@+id/nav_home_label"
+            style="@style/Widget.NoorQuran.NavLabel"
+            android:text="@string/nav_home" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/nav_quran"
+        style="@style/Widget.NoorQuran.NavItem">
+
+        <ImageView
+            style="@style/Widget.NoorQuran.NavIcon"
+            android:src="@drawable/ic_book" />
+
+        <TextView
+            android:id="@+id/nav_quran_label"
+            style="@style/Widget.NoorQuran.NavLabel"
+            android:text="@string/nav_quran" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/nav_prayer"
+        style="@style/Widget.NoorQuran.NavItem">
+
+        <ImageView
+            style="@style/Widget.NoorQuran.NavIcon"
+            android:src="@drawable/ic_nav_prayer" />
+
+        <TextView
+            android:id="@+id/nav_prayer_label"
+            style="@style/Widget.NoorQuran.NavLabel"
+            android:text="@string/nav_prayer" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/nav_listen"
+        style="@style/Widget.NoorQuran.NavItem">
+
+        <ImageView
+            style="@style/Widget.NoorQuran.NavIcon"
+            android:src="@drawable/ic_nav_listen" />
+
+        <TextView
+            android:id="@+id/nav_listen_label"
+            style="@style/Widget.NoorQuran.NavLabel"
+            android:text="@string/nav_listen" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/nav_more"
+        style="@style/Widget.NoorQuran.NavItem">
+
+        <ImageView
+            style="@style/Widget.NoorQuran.NavIcon"
+            android:src="@drawable/ic_nav_more" />
+
+        <TextView
+            android:id="@+id/nav_more_label"
+            style="@style/Widget.NoorQuran.NavLabel"
+            android:text="@string/nav_more" />
+    </LinearLayout>
+</LinearLayout>

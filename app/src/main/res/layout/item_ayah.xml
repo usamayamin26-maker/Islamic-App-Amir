@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One ayah with its translations. Size, colours and the room for the marks come from ReaderStyle. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/ayah_arabic"
+        style="@style/Text.Noor.Ayah"
+        android:layout_width="match_parent"
+        android:breakStrategy="simple"
+        android:hyphenationFrequency="none"
+        android:paddingHorizontal="@dimen/_15sdp" />
+
+    <TextView
+        android:id="@+id/ayah_first"
+        style="@style/Text.Noor"
+        android:layout_width="match_parent"
+        android:paddingHorizontal="@dimen/_15sdp"
+        android:textSize="@dimen/_12ssp" />
+
+    <TextView
+        android:id="@+id/ayah_second"
+        style="@style/Text.Noor"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:paddingHorizontal="@dimen/_15sdp"
+        android:textSize="@dimen/_12ssp" />
+
+    <LinearLayout
+        android:id="@+id/ayah_saved"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/_15sdp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/ayah_saved_icon"
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_bookmark_filled" />
+
+        <TextView
+            android:id="@+id/ayah_saved_text"
+            style="@style/Text.Noor"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:text="@string/ayah_saved"
+            android:textSize="@dimen/_10ssp" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/ayah_line"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_1sdp"
+        android:layout_marginTop="@dimen/_11sdp" />
+</LinearLayout>

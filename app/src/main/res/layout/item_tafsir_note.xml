@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Text.Noor.Secondary"
+    android:layout_width="match_parent"
+    android:paddingHorizontal="@dimen/_14sdp"
+    android:paddingVertical="@dimen/_12sdp"
+    android:text="@string/tafsir_note"
+    android:textAlignment="center" />

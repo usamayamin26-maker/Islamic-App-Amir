@@ -1,0 +1,62 @@
+<resources>
+    <!-- Light only, whatever the phone's setting: there is no values-night/. -->
+    <style name="Theme.NoorQuran" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorOnPrimary">@color/on_brand</item>
+        <item name="colorPrimaryContainer">@color/brand_soft</item>
+        <item name="colorOnPrimaryContainer">@color/brand</item>
+        <item name="colorSecondary">@color/brand</item>
+        <item name="colorSurface">@color/card_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/chevron</item>
+        <item name="colorSurfaceContainerHighest">@color/goal_track</item>
+        <item name="materialSwitchStyle">@style/Widget.NoorQuran.Switch</item>
+        <!-- Cards keep their own white: no tint with elevation. -->
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="colorControlActivated">@color/brand</item>
+        <item name="colorControlHighlight">@color/ripple_on_light</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:colorBackground">@color/screen_background</item>
+        <item name="android:windowBackground">@color/screen_background</item>
+        <!-- No font here: a theme's fontFamily would win over the one each text style names. -->
+    </style>
+
+    <!-- The first frame already has the splash's own sky colour. -->
+    <style name="Base.Theme.NoorQuran.Splash" parent="Theme.NoorQuran">
+        <item name="android:windowBackground">@color/sky_fajr_top</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.NoorQuran.Splash" parent="Base.Theme.NoorQuran.Splash" />
+
+    <!-- The wheels of the calendar's converter: their text takes these from the theme only. -->
+    <style name="ThemeOverlay.NoorQuran.Picker" parent="">
+        <item name="android:fontFamily">@font/ui_semi_bold</item>
+        <item name="android:textSize">@dimen/_12ssp</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:editTextColor">@color/text_primary</item>
+        <item name="colorControlNormal">@color/brand</item>
+        <item name="android:colorControlNormal">@color/brand</item>
+    </style>
+
+    <style name="Theme.NoorQuran.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.NoorQuran.BottomSheet</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="enableEdgeToEdge">true</item>
+    </style>
+
+    <style name="Widget.NoorQuran.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/screen_background</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.NoorQuran.BottomSheet</item>
+        <item name="shapeAppearanceOverlay">@null</item>
+    </style>
+
+    <style name="ShapeAppearance.NoorQuran.BottomSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/_22sdp</item>
+        <item name="cornerSizeTopRight">@dimen/_22sdp</item>
+    </style>
+</resources>

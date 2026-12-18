@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One of the three numbers of the daily goal. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:background="@drawable/shape_row_single_fill"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_4sdp"
+    android:paddingVertical="@dimen/_9sdp">
+
+    <TextView
+        android:id="@+id/number_value"
+        style="@style/Text.Noor"
+        android:fontFamily="@font/manrope_bold"
+        android:textSize="@dimen/_18ssp"
+        tools:text="3" />
+
+    <TextView
+        android:id="@+id/number_label"
+        style="@style/Text.Noor.Secondary"
+        android:layout_width="match_parent"
+        android:textAlignment="center"
+        tools:text="Days in a row" />
+</LinearLayout>

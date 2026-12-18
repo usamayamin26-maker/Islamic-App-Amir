@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_14sdp"
+    android:paddingVertical="@dimen/_16sdp">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_previous"
+        style="@style/Widget.NoorQuran.Button.Small.Soft"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:minHeight="@dimen/_40sdp"
+        tools:text="Previous: Al-Fatihah" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_next"
+        style="@style/Widget.NoorQuran.Button.Small"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_weight="1"
+        android:minHeight="@dimen/_40sdp"
+        tools:text="Next: Ali 'Imran" />
+</LinearLayout>

@@ -1,0 +1,117 @@
+package com.jhw.noorquran.presentation.onboarding
+
+import android.app.LocaleManager
+import android.content.Context
+import android.content.Intent
+import android.content.res.Resources
+import android.os.Build
+import android.os.Bundle
+import android.os.LocaleList
+import android.view.LayoutInflater
+import androidx.activity.addCallback
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.ConfigurationCompat
+import androidx.core.os.LocaleListCompat
+import com.jhw.noorquran.R
+import com.jhw.noorquran.databinding.ActivityLanguageBinding
+import com.jhw.noorquran.domain.view_models.LanguageViewModel
+import com.jhw.noorquran.presentation.adapters.AppLanguageAdapter
+import com.jhw.noorquran.presentation.base.BaseActivity
+import com.jhw.noorquran.presentation.components.setUp
+import com.jhw.noorquran.utils.SharedPref
+import com.jhw.noorquran.utils.applyNavigationBarBottomPadding
+import com.jhw.noorquran.utils.expandTouchTarget
+import com.jhw.noorquran.utils.onClick
+import com.jhw.noorquran.utils.visible
+import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
+/**
+ * The app's language. A tap only moves the tick; Done stores and applies it. On the first run there is
+ * no way back and Done goes on to the onboarding; from Settings ([fromSettings]) Done returns there and
+ * the Quran translation stays as it is.
+ *
+ * Applying a locale recreates the activity, and the new instance cannot tell why it was created:
+ * [SharedPref.isLocaleChangePending] carries that across. Choosing the language already in effect
+ * recreates nothing, so that case moves on directly.
+ */
+class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
+
+    override val bindingInflater: (LayoutInflater) -> ActivityLanguageBinding = ActivityLanguageBinding::inflate
+    override val applyDefaultInsets: Boolean = false
+
+    private val viewModel: LanguageViewModel by viewModel()
+    private val sharedPref: SharedPref by inject()
+    private val adapter = AppLanguageAdapter { viewModel.onLanguageSelected(it) }
+
+    private val isFromSettings: Boolean
+        get() = intent.getBooleanExtra(EXTRA_FROM_SETTINGS, false)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (sharedPref.isLocaleChangePending) {
+            sharedPref.isLocaleChangePending = false
+            leave()
+        }
+    }
+
+    override fun setupViews(): Unit = with(binding) {
+        header.setUp(R.string.language_title, onBack = if (isFromSettings) ::finish else null)
+        languages.applyNavigationBarBottomPadding()
+        header.headerAction.visible()
+        header.headerAction.setText(R.string.action_done)
+        header.headerAction.expandTouchTarget()
+        header.headerAction.onClick { apply(viewModel.store(isFirstRun = !isFromSettings)) }
+        // On the first run there is nothing to go back to: Back leaves the app as it is.
+        if (!isFromSettings) onBackPressedDispatcher.addCallback(this@LanguageActivity) { moveTaskToBack(true) }
+        languages.itemAnimator = null
+        languages.adapter = adapter
+    }
+
+    override fun observeState() {
+        viewModel.start(phoneLanguages())
+        viewModel.selected.collectState { adapter.selected = it }
+    }
+
+    /** The phone's languages, not the one this app is in. */
+    private fun phoneLanguages(): List<String> {
+        val locales = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getSystemService(LocaleManager::class.java)?.systemLocales?.let(LocaleListCompat::wrap)
+        } else {
+            null
+        } ?: ConfigurationCompat.getLocales(Resources.getSystem().configuration)
+        return (0 until locales.size()).mapNotNull { locales[it]?.toLanguageTag() }
+    }
+
+    private fun apply(tag: String) {
+        if (currentLocaleTags() == tag) {
+            leave()
+            return
+        }
+        sharedPref.isLocaleChangePending = true
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getSystemService(LocaleManager::class.java)?.applicationLocales = LocaleList.forLanguageTags(tag)
+        } else {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+        }
+    }
+
+    private fun currentLocaleTags(): String? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getSystemService(LocaleManager::class.java)?.applicationLocales?.toLanguageTags()
+        } else {
+            AppCompatDelegate.getApplicationLocales().toLanguageTags()
+        }
+
+    private fun leave() {
+        if (!isFromSettings) startActivity(Intent(this, OnboardingActivity::class.java))
+        finish()
+    }
+
+    companion object {
+        private const val EXTRA_FROM_SETTINGS = "extra_from_settings"
+
+        fun fromSettings(context: Context): Intent =
+            Intent(context, LanguageActivity::class.java).putExtra(EXTRA_FROM_SETTINGS, true)
+    }
+}

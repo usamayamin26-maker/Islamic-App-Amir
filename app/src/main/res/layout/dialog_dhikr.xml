@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One dhikr: its target, and for an own one its text too. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusableInTouchMode="true"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/_14sdp"
+        android:paddingTop="@dimen/_9sdp"
+        android:paddingBottom="@dimen/_14sdp">
+
+        <View
+            android:layout_width="@dimen/_33sdp"
+            android:layout_height="@dimen/_3sdp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/shape_sheet_grabber"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/dhikr_title"
+            style="@style/Text.Noor.TabTitle"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_10sdp"
+            tools:text="Own dhikr" />
+
+        <EditText
+            android:id="@+id/dhikr_field"
+            style="@style/Text.Noor.Body"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:autofillHints=""
+            android:background="@drawable/shape_search_field"
+            android:hint="@string/dhikr_text_hint"
+            android:imeOptions="flagNoExtractUi"
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:maxLength="200"
+            android:maxLines="4"
+            android:minHeight="@dimen/_42sdp"
+            android:paddingHorizontal="@dimen/_11sdp"
+            android:paddingVertical="@dimen/_8sdp"
+            android:textColor="@color/text_primary"
+            android:textDirection="anyRtl"
+            android:textSize="@dimen/_14ssp" />
+
+        <TextView
+            style="@style/Text.Noor.Section"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:text="@string/dhikr_target" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/target_chips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <EditText
+                android:id="@+id/target_field"
+                style="@style/Text.Noor.Body"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_38sdp"
+                android:layout_weight="1"
+                android:autofillHints=""
+                android:background="@drawable/shape_search_field"
+                android:fontFamily="@font/manrope_bold"
+                android:gravity="center"
+                android:hint="@string/dhikr_target"
+                android:imeOptions="actionDone|flagNoExtractUi"
+                android:inputType="number"
+                android:maxLength="4"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/_14ssp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/dhikr_save"
+            style="@style/Widget.NoorQuran.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:text="@string/action_save" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/dhikr_delete"
+            style="@style/Widget.NoorQuran.Button.Small.Soft"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:text="@string/action_delete" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,7 @@
+<resources>
+    <!-- Android 12+ draws its own splash first: the same sky colour and the same logo. -->
+    <style name="Theme.NoorQuran.Splash" parent="Base.Theme.NoorQuran.Splash">
+        <item name="android:windowSplashScreenBackground">@color/sky_fajr_top</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_window</item>
+    </style>
+</resources>

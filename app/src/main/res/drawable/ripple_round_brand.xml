@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The dua counter: a round button whose touch stays inside its circle. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple_on_dark">
+    <item android:drawable="@drawable/shape_round_brand" />
+</ripple>

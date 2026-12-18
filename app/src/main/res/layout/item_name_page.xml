@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/_22sdp"
+        android:paddingTop="@dimen/_30sdp"
+        android:paddingBottom="@dimen/_14sdp">
+
+        <TextView
+            android:id="@+id/page_arabic"
+            style="@style/Text.Noor.Arabic"
+            android:fontFamily="@font/noto_naskh_regular"
+            android:layout_width="match_parent"
+            android:gravity="center"
+            android:shadowColor="@color/sky_text_shadow"
+            android:shadowRadius="8"
+            android:textAlignment="center"
+            android:textColor="@color/on_brand"
+            android:textSize="@dimen/_50ssp"
+            tools:text="الرَّحْمٰنُ" />
+
+        <TextView
+            android:id="@+id/page_latin"
+            style="@style/Text.Noor.Heading"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:textColor="@color/on_brand"
+            android:fontFamily="@font/manrope_bold"
+            android:textDirection="ltr"
+            tools:text="Ar-Rahman" />
+
+        <TextView
+            android:id="@+id/page_english"
+            style="@style/Text.Noor"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:fontFamily="@font/manrope_semi_bold"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:textColor="@color/on_brand"
+            android:textDirection="ltr"
+            android:textSize="@dimen/_14ssp"
+            tools:text="The Most Merciful" />
+
+        <TextView
+            android:id="@+id/page_meaning"
+            style="@style/Text.Noor"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:textColor="@color/on_brand_soft"
+            android:fontFamily="@font/manrope_regular"
+            android:textDirection="ltr"
+            android:textSize="@dimen/_12ssp"
+            tools:text="The One who has plenty of mercy for the believers." />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

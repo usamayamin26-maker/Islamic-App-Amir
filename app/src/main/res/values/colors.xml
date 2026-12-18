@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Roles from CLAUDE.md "UI" -->
+    <color name="brand">#0B5D4B</color>
+    <color name="on_brand">#FFFFFF</color>
+    <color name="on_brand_soft">#D3EAE1</color>
+    <color name="on_brand_caption">#CFE8DE</color>
+    <color name="brand_soft">#E3F1EB</color>
+    <color name="brand_selected">#D8EFE5</color>
+    <color name="accent">#F0A93B</color>
+    <color name="accent_soft">#FFE6BD</color>
+    <color name="on_accent_soft">#744700</color>
+    <color name="screen_background">#F4F7F3</color>
+    <color name="card_surface">#FFFFFF</color>
+    <color name="text_primary">#12211C</color>
+    <color name="text_secondary">#5A6A63</color>
+    <color name="text_body">#42534C</color>
+    <color name="divider">#EDF1ED</color>
+    <color name="ayah_mark">#C98516</color>
+    <color name="chevron">#8B9A93</color>
+    <color name="handle">#C3CDC7</color>
+    <color name="dot">#D3DDD6</color>
+    <color name="goal_track">#E0E9E3</color>
+    <color name="goal_line">#744700</color>
+    <color name="bead">#DBE5DE</color>
+    <color name="brand_pressed">#09503F</color>
+    <color name="compass_north">#B3371A</color>
+    <color name="kaaba">#14100C</color>
+    <!-- The four tints of the tools, with what is drawn on them (amber is accent_soft, green brand_soft) -->
+    <color name="tool_blue">#D6E8F5</color>
+    <color name="on_tool_blue">#17587F</color>
+    <color name="tool_peach">#FBE3D9</color>
+    <color name="on_tool_peach">#9C3D1E</color>
+    <color name="tool_violet">#ECE3F6</color>
+    <color name="on_tool_violet">#5A3A8A</color>
+    <color name="card_shadow">#66062820</color>
+    <color name="switch_off">#C9D3CD</color>
+    <color name="segment_track">#E6ECE7</color>
+    <color name="match">#FFE6BD</color>
+    <!-- Behind the white buttons of Android 7's navigation bar, which cannot be dark -->
+    <color name="navigation_scrim">#66000000</color>
+
+    <!-- The reader's three pages: ground, text, quiet text (72 %), line between ayahs -->
+    <color name="reader_light_page">#FFFFFF</color>
+    <color name="reader_light_text">#12211C</color>
+    <color name="reader_light_quiet">#545F5C</color>
+    <color name="reader_light_line">#E6ECE7</color>
+    <color name="reader_light_playing">#E3F1EB</color>
+    <color name="reader_sepia_page">#F9F0DB</color>
+    <color name="reader_sepia_text">#3A2C14</color>
+    <color name="reader_sepia_quiet">#6F634C</color>
+    <color name="reader_sepia_line">#E8DCC0</color>
+    <color name="reader_sepia_playing">#EEDDB0</color>
+    <color name="reader_dark_page">#0E1A16</color>
+    <color name="reader_dark_text">#E6EFE9</color>
+    <color name="reader_dark_quiet">#AAB3AE</color>
+    <color name="reader_dark_line">#23332D</color>
+    <color name="reader_dark_playing">#1C3A31</color>
+
+    <!-- On the sky -->
+    <color name="sky_pill">#3D000000</color>
+    <color name="sky_button">#47000000</color>
+    <color name="sky_text_shadow">#40000000</color>
+    <!-- Under the text of the two bright skies: white text there reaches 4.5:1 (normal) and 3:1 (the countdown). -->
+    <color name="sky_text_shade">#33000000</color>
+    <color name="ripple_on_light">#1F0B5D4B</color>
+    <color name="ripple_on_dark">#33FFFFFF</color>
+    <color name="skeleton_on_brand">#1FFFFFFF</color>
+    <color name="on_sky_quiet">#CCFFFFFF</color>
+    <color name="on_sky_track">#4DFFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- SkyView: the five palettes of CLAUDE.md, top, middle, bottom, far and near skyline, sun -->
+    <color name="sky_fajr_top">#1B2358</color>
+    <color name="sky_fajr_middle">#6D5596</color>
+    <color name="sky_fajr_bottom">#F0AC95</color>
+    <color name="sky_fajr_far">#57477F</color>
+    <color name="sky_fajr_near">#231F4D</color>
+    <color name="sky_fajr_sun">#FFD9B8</color>
+    <color name="sky_dhuhr_top">#1F78B8</color>
+    <color name="sky_dhuhr_middle">#5FB0DC</color>
+    <color name="sky_dhuhr_bottom">#C3E6F2</color>
+    <color name="sky_dhuhr_far">#4F95BD</color>
+    <color name="sky_dhuhr_near">#17587F</color>
+    <color name="sky_dhuhr_sun">#FFF3C4</color>
+    <color name="sky_asr_top">#2F74A6</color>
+    <color name="sky_asr_middle">#8FB7BD</color>
+    <color name="sky_asr_bottom">#F2C883</color>
+    <color name="sky_asr_far">#6D93A0</color>
+    <color name="sky_asr_near">#1D4A5F</color>
+    <color name="sky_asr_sun">#FFE9A8</color>
+    <color name="sky_maghrib_top">#39265F</color>
+    <color name="sky_maghrib_middle">#B34A74</color>
+    <color name="sky_maghrib_bottom">#F59D58</color>
+    <color name="sky_maghrib_far">#7C3A68</color>
+    <color name="sky_maghrib_near">#2C1A47</color>
+    <color name="sky_maghrib_sun">#FFCF8A</color>
+    <color name="sky_isha_top">#081029</color>
+    <color name="sky_isha_middle">#13264F</color>
+    <color name="sky_isha_bottom">#2B4A78</color>
+    <color name="sky_isha_far">#1C3560</color>
+    <color name="sky_isha_near">#060D22</color>
+    <color name="sky_isha_sun">#F3EDD2</color>
+</resources>

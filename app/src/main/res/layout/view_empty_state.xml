@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty, error and no internet: a picture, a line, what to do. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_28sdp"
+    android:paddingVertical="@dimen/_24sdp">
+
+    <ImageView
+        android:id="@+id/state_icon"
+        android:layout_width="@dimen/_90sdp"
+        android:layout_height="@dimen/_90sdp"
+        android:background="@drawable/shape_tile_state"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/_22sdp"
+        app:tint="@color/brand"
+        tools:src="@drawable/ic_wifi" />
+
+    <TextView
+        android:id="@+id/state_title"
+        style="@style/Text.Noor.TabTitle"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/_18sdp"
+        android:gravity="center_horizontal"
+        android:textAlignment="center"
+        tools:text="No internet connection" />
+
+    <TextView
+        android:id="@+id/state_message"
+        style="@style/Text.Noor.Body"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:textAlignment="center"
+        android:textColor="@color/text_secondary"
+        tools:text="Connect once and it stays on your phone." />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/state_button"
+        style="@style/Widget.NoorQuran.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_18sdp"
+        android:text="@string/action_try_again" />
+</LinearLayout>

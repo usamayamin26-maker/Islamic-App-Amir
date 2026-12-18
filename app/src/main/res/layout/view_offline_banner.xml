@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A thin line while there is no internet and saved content is on screen. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Text.Noor.Secondary"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/accent_soft"
+    android:drawablePadding="@dimen/_6sdp"
+    android:fontFamily="@font/ui_semi_bold"
+    android:paddingHorizontal="@dimen/_14sdp"
+    android:paddingVertical="@dimen/_5sdp"
+    android:text="@string/offline_banner"
+    android:textAlignment="center"
+    android:textColor="@color/on_accent_soft" />

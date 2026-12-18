@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.NoorQuran.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/_4sdp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/_8sdp"
+        android:paddingVertical="@dimen/_9sdp">
+
+        <TextView
+            android:id="@+id/name_number"
+            style="@style/Text.Noor.Secondary"
+            tools:text="1" />
+
+        <TextView
+            android:id="@+id/name_arabic"
+            style="@style/Text.Noor.Arabic"
+            android:fontFamily="@font/noto_naskh_regular"
+            android:layout_width="match_parent"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:textColor="@color/on_tool_violet"
+            android:textSize="@dimen/_22ssp"
+            tools:text="الرَّحْمٰنُ" />
+
+        <TextView
+            android:id="@+id/name_latin"
+            style="@style/Text.Noor.RowTitle"
+            android:layout_width="match_parent"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:fontFamily="@font/manrope_bold"
+            android:textDirection="ltr"
+            tools:text="Ar-Rahman" />
+
+        <TextView
+            android:id="@+id/name_meaning"
+            style="@style/Text.Noor.Secondary"
+            android:layout_width="match_parent"
+            android:gravity="center"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textAlignment="center"
+            android:fontFamily="@font/manrope_regular"
+            android:textDirection="ltr"
+            tools:text="The Most Merciful" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

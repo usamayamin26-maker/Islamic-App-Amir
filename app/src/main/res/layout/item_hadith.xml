@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_6sdp"
+    android:background="@drawable/shape_row_single"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_11sdp"
+    android:paddingVertical="@dimen/_9sdp">
+
+    <TextView
+        android:id="@+id/hadith_number"
+        style="@style/Text.Noor"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_28sdp"
+        android:background="@drawable/shape_tile"
+        android:fontFamily="@font/ui_bold"
+        android:gravity="center"
+        android:minWidth="@dimen/_28sdp"
+        android:paddingHorizontal="@dimen/_4sdp"
+        android:textAlignment="gravity"
+        android:textColor="@color/brand"
+        android:textSize="@dimen/_9ssp"
+        tools:text="402.2" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/hadith_text"
+            style="@style/Text.Noor"
+            android:layout_width="match_parent"
+            android:ellipsize="end"
+            android:maxLines="4"
+            android:textColor="@color/text_body"
+            android:fontFamily="@font/manrope_regular"
+            android:textDirection="ltr"
+            android:textAlignment="textStart"
+            tools:text="The Prophet said, actions are judged by intentions." />
+
+        <TextView
+            android:id="@+id/hadith_grade"
+            style="@style/Text.Noor.Secondary"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_3sdp"
+            tools:text="Grade: Hasan Sahih" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple_on_light">
+    <item
+        android:id="@android:id/mask"
+        android:drawable="@drawable/shape_segment_mask" />
+    <item>
+        <selector>
+            <item android:drawable="@drawable/shape_segment_on" android:state_selected="true" />
+            <item android:drawable="@android:color/transparent" />
+        </selector>
+    </item>
+</ripple>

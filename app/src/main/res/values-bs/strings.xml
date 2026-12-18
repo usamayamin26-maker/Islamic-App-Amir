@@ -1,0 +1,694 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="action_back">Nazad</string>
+    <string name="action_done">Gotovo</string>
+    <string name="action_cancel">Otkaži</string>
+    <string name="action_skip">Preskoči</string>
+    <string name="action_next">Dalje</string>
+    <string name="action_start">Počni</string>
+    <string name="action_more">Više</string>
+    <string name="action_try_again">Pokušaj ponovo</string>
+    <string name="action_clear">Obriši</string>
+    <string name="action_search">Traži</string>
+    <string name="action_settings">Postavke</string>
+    <string name="action_play">Pusti</string>
+    <string name="action_share">Podijeli</string>
+    <string name="action_save">Sačuvaj</string>
+    <string name="action_unsave">Ukloni iz sačuvanog</string>
+
+    <!-- Tabs -->
+    <string name="nav_home">Početna</string>
+    <string name="nav_quran">Kur\'an</string>
+    <string name="nav_prayer">Namaz</string>
+    <string name="nav_listen">Slušaj</string>
+    <string name="nav_more">Više</string>
+
+    <!-- Language -->
+    <string name="language_title">Odaberite jezik</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_read_title">Čitaj, slušaj, razumij</string>
+    <string name="onboarding_read_text">Kur\'an s 12 prijevoda, značenjima riječi i tefsirom. Sure koje otvorite ostaju na telefonu za čitanje bez interneta.</string>
+    <string name="onboarding_prayer_title">Svaki namaz na vrijeme</string>
+    <string name="onboarding_prayer_text">Tačna vremena za vaš grad, obavijest za svaki namaz i kibla s bilo kojeg mjesta.</string>
+    <string name="onboarding_goal_title">Pomalo svaki dan</string>
+    <string name="onboarding_goal_text">Postavite dnevni cilj, brojite tespih i nastavite tačno tamo gdje ste stali.</string>
+
+    <!-- Location and alerts -->
+    <string name="setup_title">Podesite vremena namaza</string>
+    <string name="setup_intro">Vremena namaza i kibla zavise od mjesta gdje se nalazite.</string>
+    <string name="setup_location_title">Vaša lokacija</string>
+    <string name="setup_location_hint">Za vremena namaza i kiblu</string>
+    <string name="setup_location_set">Vremena su podešena za ovaj grad</string>
+    <string name="setup_use_gps">Koristi GPS</string>
+    <string name="setup_found">Pronađeno</string>
+    <string name="setup_city_title">Ili odaberite grad</string>
+    <string name="setup_city_hint">Dozvola nije potrebna</string>
+    <string name="setup_alerts_title">Obavijesti za namaz</string>
+    <string name="setup_alerts_hint">Po jedna na početku svakog namaza</string>
+    <string name="setup_allow">Dozvoli</string>
+    <string name="setup_allowed">Dozvoljeno</string>
+    <string name="setup_open">Otvori Noor Quran</string>
+    <string name="permission_location_title">Lokacija je isključena za ovu aplikaciju</string>
+    <string name="permission_location_message">Otvorite Postavke, zatim Dozvole, i dozvolite lokaciju. Dovoljna je približna lokacija. Možete i odabrati grad s liste.</string>
+    <string name="permission_alerts_title">Obavijesti su isključene</string>
+    <string name="permission_alerts_message">Otvorite Postavke, zatim Obavijesti, i dozvolite ih da znate kada namaz nastupa.</string>
+    <string name="permission_open_settings">Otvori postavke</string>
+
+    <!-- City -->
+    <string name="city_title">Odaberite grad</string>
+    <string name="city_search_hint">Traži grad</string>
+    <string name="city_use_location">Koristi moju lokaciju</string>
+    <string name="city_use_location_hint">Traži dozvolu jednom</string>
+    <string name="city_list_title">Gradovi</string>
+    <string name="city_not_found_title">Grad nije na listi</string>
+    <string name="city_not_found_message">Koristite svoju lokaciju ili odaberite najbliži veći grad: razlika je minut ili dva.</string>
+    <string name="location_off">Lokacija je isključena na telefonu. Uključite je ili odaberite grad.</string>
+    <string name="location_not_found">Vaša lokacija nije pronađena. Pokušajte ponovo ili odaberite grad.</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Sabah</string>
+    <string name="prayer_sunrise">Izlazak</string>
+    <string name="prayer_dhuhr">Podne</string>
+    <string name="prayer_asr">Ikindija</string>
+    <string name="prayer_maghrib">Akšam</string>
+    <string name="prayer_isha">Jacija</string>
+
+    <!-- Home. %1$s a prayer, %2$s its time -->
+    <string name="home_next_at">%1$s u %2$s</string>
+    <string name="home_no_city">Nema grada</string>
+    <string name="home_needs_city">Potrebno je mjesto</string>
+    <string name="home_choose_city">Odaberite grad</string>
+    <string name="home_times_offline">Nema interneta ni vremena</string>
+    <string name="home_times_failed">Vremena nisu učitana</string>
+    <string name="home_continue_reading">Nastavi čitanje</string>
+    <string name="home_last_read">%1$s, ajet %2$s</string>
+    <string name="home_every_day">Svaki dan</string>
+    <string name="home_all_tools">Svi alati</string>
+    <string name="home_ayah_of_day">Ajet dana</string>
+    <string name="home_dua_of_day">Dova dana</string>
+    <string name="home_hadith_of_day">Hadis dana</string>
+    <string name="goal_progress">Danas %1$s od %2$s ajeta</string>
+    <string name="goal_left">Još %1$s do cilja</string>
+    <string name="goal_reached">Cilj ostvaren</string>
+
+    <!-- More -->
+    <string name="tool_qibla">Kibla</string>
+    <string name="tool_qibla_hint">Pronađite smjer</string>
+    <string name="tool_duas">Dove</string>
+    <string name="tool_duas_hint">127 u 27 tema</string>
+    <string name="tool_hadith">Hadis</string>
+    <string name="tool_hadith_hint">10 zbirki</string>
+    <string name="tool_names">99 imena</string>
+    <string name="tool_names_hint">Esmaul-husna</string>
+    <string name="tool_tasbeeh">Tespih</string>
+    <string name="tool_tasbeeh_hint">Digitalni brojač</string>
+    <string name="tool_calendar">Kalendar</string>
+    <string name="tool_calendar_hint">Hidžretski i desi</string>
+    <string name="tool_ramadan">Ramazan</string>
+    <string name="tool_ramadan_hint">Sehur i iftar</string>
+    <string name="tool_zakat">Zekat</string>
+    <string name="tool_zakat_hint">Kalkulator</string>
+    <string name="tool_saved">Sačuvano</string>
+    <string name="tool_saved_hint">Ajet, dova, hadis</string>
+    <string name="tool_goal">Dnevni cilj</string>
+    <string name="tool_goal_hint">%1$s od %2$s ajeta</string>
+
+    <!-- No internet and errors -->
+    <string name="offline_banner">Nema interneta. Prikazuje se sačuvano.</string>
+    <string name="offline_title">Nema internetske veze</string>
+    <string name="offline_home_message">Ajet, dova i hadis dana još nisu na telefonu. Povežite se jednom i ostaju ovdje.</string>
+    <string name="error_title">Nije učitano</string>
+    <string name="error_message">Servis trenutno ne odgovara. Pokušajte za koji trenutak.</string>
+
+    <!-- Exit sheet -->
+    <string name="exit_title">Zatvoriti Noor Quran?</string>
+    <string name="exit_message">Vaše mjesto u Kur\'anu i dnevni cilj su sačuvani.</string>
+    <string name="exit_stay">Ostani</string>
+    <string name="exit_confirm">Zatvori</string>
+
+    <!-- Quran -->
+    <string name="quran_surah">Sure</string>
+    <string name="quran_juz">Džuz</string>
+    <string name="quran_saved">Sačuvano</string>
+    <string name="quran_search_hint">Naziv ili broj sure</string>
+    <string name="quran_search_ayahs">Traži u ajetima</string>
+    <string name="quran_no_surah_title">Nema takve sure</string>
+    <string name="quran_no_surah_message">Pokušajte engleski naziv, arapski naziv ili broj od 1 do 114.</string>
+    <string name="quran_nothing_saved_title">Još ništa nije sačuvano</string>
+    <string name="quran_nothing_saved_message">Dodirnite ajet pri čitanju i odaberite Sačuvaj.</string>
+    <string name="quran_offline_message">Povežite se jednom. Ono što otvorite ostaje na telefonu.</string>
+    <string name="place_makkah">Mekka</string>
+    <string name="place_madinah">Medina</string>
+    <string name="ayah_count">Ajeta: %1$s</string>
+    <string name="juz_title">Džuz %1$s</string>
+    <string name="juz_starts">Počinje od %1$s</string>
+
+    <!-- Reader -->
+    <string name="reader_settings">Postavke čitanja</string>
+    <string name="reader_by_ayah">Ajet po ajet</string>
+    <string name="reader_page_view">Stranica</string>
+    <string name="reader_light">Svijetlo</string>
+    <string name="reader_sepia">Sepija</string>
+    <string name="reader_dark">Tamno</string>
+    <string name="reader_arabic_size">Veličina arapskog teksta</string>
+    <string name="reader_translation_missing">Ovaj prijevod još nije na telefonu. Povežite se na internet da ga učitate.</string>
+    <string name="reader_next">Sljedeće: %1$s</string>
+    <string name="reader_previous">Prethodno: %1$s</string>
+    <string name="ayah_saved">Sačuvano</string>
+    <string name="ayah_play">Pusti odavde</string>
+    <string name="ayah_copy">Kopiraj s referencom</string>
+    <string name="ayah_copied">Kopirano</string>
+    <string name="ayah_share">Podijeli kao sliku</string>
+    <string name="ayah_next">Sljedeći ajet</string>
+    <string name="ayah_previous">Prethodni ajet</string>
+
+    <!-- Whole Quran on the phone -->
+    <string name="download_title">Cijeli Kur\'an bez interneta</string>
+    <string name="download_progress">%1$s od %2$s sura na telefonu</string>
+    <string name="download_done">Sve sure su na telefonu s ovim prijevodom</string>
+    <string name="download_waiting">Čeka se internet. Stiglo je %1$s od %2$s sura.</string>
+    <string name="download_failed">Stalo je na %1$s od %2$s sura. Pokrenite ponovo za nastavak.</string>
+
+    <!-- Translations -->
+    <string name="translations_title">Prijevodi</string>
+    <string name="translation_first">Prvi</string>
+    <string name="translation_second">Drugi</string>
+    <string name="translation_none">Nijedan</string>
+    <string name="translation_none_hint">Samo prvi ispod svakog ajeta</string>
+
+    <!-- Word by word and tafsir -->
+    <string name="words_title">Riječ po riječ</string>
+    <string name="tafsir_title">Tefsir</string>
+    <string name="tafsir_ibn_kathir">Ibn Kesir</string>
+    <string name="tafsir_maarif">Mearif al-Kur\'an</string>
+    <string name="tafsir_muyassar">Al-Mujesser</string>
+    <string name="tafsir_note">Za učenje. Za vjerske propise pitajte učenjaka.</string>
+    <string name="tafsir_empty_title">Nema teksta za ovaj ajet</string>
+    <string name="tafsir_empty_message">Pokušajte drugi tefsir iznad.</string>
+
+    <!-- Search -->
+    <string name="search_hint">Riječ ili izraz</string>
+    <plurals name="search_count">
+        <item quantity="one">%1$s rezultat</item>
+        <item quantity="few">%1$s rezultata</item>
+        <item quantity="other">%1$s rezultata</item>
+    </plurals>
+    <string name="search_count_most">Prvih %1$s rezultata</string>
+    <string name="search_recent">Nedavne pretrage</string>
+    <string name="search_recent_clear">Obriši sve</string>
+    <string name="search_recent_delete">Ukloni iz nedavnih pretraga</string>
+    <string name="search_start_title">Pretražite Kur\'an i hadis</string>
+    <string name="search_start_message">U Kur\'anu: vaš prvi prijevod, arapski tekst i njegova transliteracija. Hadis: na engleskom.</string>
+    <string name="search_empty_title">Ništa nije pronađeno</string>
+    <string name="search_empty_message">Pokušajte jednu riječ ili drugačiji pravopis.</string>
+    <string name="search_empty_arabic">Arapski bez hareketa nalazi se samo u surama koje su već na telefonu. Sačuvajte cijeli Kur\'an u postavkama čitanja da pretražite sve.</string>
+    <string name="search_offline_message">Za pretragu je potreban internet.</string>
+
+    <!-- Audio -->
+    <string name="action_download">Preuzmi</string>
+    <string name="action_delete">Izbriši</string>
+    <string name="player_channel">Učenje</string>
+    <string name="audio_pause">Pauza</string>
+    <string name="audio_stop">Zaustavi</string>
+    <string name="audio_previous">Prethodno</string>
+    <string name="audio_next">Sljedeće</string>
+    <string name="audio_repeat">Ponavljaj</string>
+    <string name="audio_speed">Brzina</string>
+    <string name="audio_speed_value">%1$sx</string>
+    <string name="audio_position">Pozicija</string>
+    <string name="audio_error_missing">Ovaj učač ovdje nema audio. Odaberite drugog učača.</string>
+    <string name="audio_error_offline">Nema interneta. Nastavlja se kada se povežete.</string>
+    <string name="audio_error">Audio se nije učitao. Dodirnite pusti za novi pokušaj.</string>
+    <string name="audio_continue">Nastavi sa sljedećom surom</string>
+    <string name="sleep_title">Tajmer za spavanje</string>
+    <string name="sleep_off">Isključeno</string>
+    <string name="sleep_minutes">%1$s minuta</string>
+    <string name="sleep_end">Kraj sure</string>
+    <string name="sleep_left">Staje za %1$s min</string>
+    <string name="reciter_label">Učač</string>
+    <string name="reciters_title">Učači</string>
+    <string name="reciters_ayah_title">Učači, ajet po ajet</string>
+    <string name="reciter_whole_only">samo cijele sure</string>
+    <string name="style_murattal">Murattal</string>
+    <string name="style_mujawwad">Mudžavved</string>
+    <string name="listen_offline_message">Povežite se jednom da se učitaju sure i učači. Preuzete sure zatim rade bez interneta.</string>
+    <string name="downloads_title">Preuzimanja</string>
+    <string name="downloads_empty_title">Još nema preuzimanja</string>
+    <string name="downloads_empty_message">Dodirnite strelicu pored sure u Slušaj.</string>
+    <string name="downloads_used">Na ovom telefonu: %1$s</string>
+    <string name="downloads_wifi">Samo putem Wi-Fi</string>
+    <string name="downloads_wifi_hint">Duga sura može imati više od 200 MB.</string>
+    <string name="downloads_ask_title">Preuzeti %1$s?</string>
+    <string name="downloads_ask_message">%1$s\n%2$s</string>
+    <string name="downloads_ask_wifi">Počinje kada telefon bude na Wi-Fi mreži.</string>
+    <string name="downloads_delete_title">Izbrisati %1$s?</string>
+    <string name="downloads_delete_message">I dalje možete slušati uz internet ili ponovo preuzeti.</string>
+    <string name="downloads_done">Preuzeto</string>
+    <string name="downloads_waiting">Čeka</string>
+    <string name="downloads_waiting_wifi">Čeka Wi-Fi</string>
+    <string name="downloads_waiting_internet">Čeka internet</string>
+    <string name="downloads_progress">%1$s od %2$s</string>
+    <string name="downloads_failed">Nije uspjelo. Dodirnite za novi pokušaj.</string>
+    <string name="downloads_no_space">Nema dovoljno mjesta na telefonu</string>
+    <string name="reader_to_playing">Na ajet koji se uči</string>
+
+    <string-array name="hijri_months">
+        <item>Muharrem</item>
+        <item>Safer</item>
+        <item>Rebiul-evvel</item>
+        <item>Rebiul-ahir</item>
+        <item>Džumadel-ula</item>
+        <item>Džumadel-uhra</item>
+        <item>Redžeb</item>
+        <item>Ša\'ban</item>
+        <item>Ramazan</item>
+        <item>Ševval</item>
+        <item>Zul-ka\'de</item>
+        <item>Zul-hidždže</item>
+    </string-array>
+
+    <string-array name="desi_months">
+        <item>Čet</item>
+        <item>Vaisakh</item>
+        <item>Džeth</item>
+        <item>Harh</item>
+        <item>Savan</item>
+        <item>Bhadon</item>
+        <item>Assu</item>
+        <item>Katak</item>
+        <item>Maghar</item>
+        <item>Poh</item>
+        <item>Magh</item>
+        <item>Phagun</item>
+    </string-array>
+
+    <!-- Prayer tab -->
+    <string name="list_two">%1$s, %2$s</string>
+    <string name="prayer_now">Sada</string>
+    <string name="prayer_today">Danas</string>
+    <string name="prayer_previous_day">Prethodni dan</string>
+    <string name="prayer_next_day">Sljedeći dan</string>
+    <string name="prayer_alert_for">Obavijest za %1$s</string>
+    <string name="prayer_alerts_off">Obavijesti su isključene</string>
+    <string name="prayer_alerts_off_hint">Dodirnite da dozvolite obavijesti o namazu</string>
+    <string name="prayer_moved">Jeste li negdje drugdje?</string>
+    <string name="prayer_moved_hint">Telefon sada ima drugu vremensku zonu. Ažuriraj lokaciju</string>
+    <string name="prayer_moved_finding">Tražimo vašu lokaciju…</string>
+    <string name="prayer_saved_until">Sačuvana vremena namaza uskoro ističu</string>
+    <string name="prayer_saved_until_hint">Na ovom telefonu su do %1$s. Povežite se na internet za naredna.</string>
+    <string name="prayer_no_times">Crtica znači da tog vremena danas nema: tako daleko na sjeveru ili jugu sunce nekih dana ne izlazi ili ne zalazi. Slijedite najbližu džamiju.</string>
+    <string name="prayer_method_line">%1$s. Ikindija: %2$s</string>
+    <string name="offline_prayer_message">Povežite se jednom: ovaj i naredni mjesec ostaju na vašem telefonu.</string>
+
+    <!-- Monthly timetable -->
+    <string name="month_title">Mjesečna vaktija</string>
+    <string name="month_previous">Prethodni mjesec</string>
+    <string name="month_next">Sljedeći mjesec</string>
+    <string name="month_day">Dan</string>
+    <string name="month_hijri">Hidžretski dan</string>
+    <string name="month_sunrise">Izlazak</string>
+    <string name="month_share_title">Vremena namaza, %1$s, %2$s</string>
+
+    <!-- Ramadan -->
+    <string name="ramadan_title">Ramazan %1$s</string>
+    <string name="ramadan_expected">Očekuje se %1$s</string>
+    <string name="ramadan_until">do očekivanog prvog posta</string>
+    <string name="ramadan_day">%1$s. dan</string>
+    <string name="ramadan_today">Sehur do %1$s, iftar %2$s</string>
+    <string name="ramadan_fast">Post</string>
+    <string name="ramadan_date">Datum</string>
+    <string name="ramadan_suhoor">Kraj sehura</string>
+    <string name="ramadan_iftar">Iftar</string>
+    <string name="ramadan_moon">O konačnom datumu odlučuje mjesec. Ako je kod vas drugi dan, promijenite hidžretski datum u postavkama namaza.</string>
+    <string name="ramadan_partial">Učitana su vremena za %1$s od %2$s dana</string>
+
+    <!-- Prayer settings -->
+    <string name="prayer_settings_title">Postavke namaza</string>
+    <string name="settings_method">Način izračuna</string>
+    <string name="settings_method_usual">Uobičajeno: %1$s</string>
+    <string name="settings_asr">Vrijeme ikindije</string>
+    <string name="settings_asr_hint">Šafijski, malikijski i hanbelijski mezheb koriste ranije vrijeme, hanefijski kasnije.</string>
+    <string name="asr_hanafi">Hanefijski</string>
+    <string name="asr_shafi">Šafijski</string>
+    <string name="settings_hijri">Hidžretski datum</string>
+    <string name="settings_hijri_today">Danas je %1$s. Pomjerite ga ako je mjesec kod vas viđen drugog dana.</string>
+    <string name="settings_rule">Ljetna vremena u sjevernim zemljama</string>
+    <string name="settings_rule_hint">Ljeti se tamo noć nikad potpuno ne smrači, pa sabah i jacija trebaju pravilo. Ako vaša džamija koristi drugo, izaberite ga ovdje.</string>
+    <string name="rule_recommended">Preporučeno</string>
+    <string name="rule_recommended_hint">Sedmina noći</string>
+    <string name="rule_middle">Sredina noći</string>
+    <string name="rule_middle_hint">Jacija do sredine noći, sabah od sredine noći</string>
+    <string name="rule_seventh">Sedmina noći</string>
+    <string name="rule_seventh_hint">Jacija nakon prve, sabah s posljednjom sedminom</string>
+    <string name="rule_twilight">Prema sumraku</string>
+    <string name="rule_twilight_hint">Ugao metode određuje dio noći</string>
+    <string name="settings_alerts">Obavijesti</string>
+    <string name="settings_exact">Tačno na vrijeme</string>
+    <string name="settings_exact_on">Dozvoljeno: obavijesti stižu u tačnu minutu</string>
+    <string name="settings_exact_off">Nije dozvoljeno: obavijesti mogu kasniti. Dodirnite da dozvolite</string>
+    <string name="settings_test">Pošalji probnu</string>
+    <string name="settings_test_hint">Provjerite zvuk i dozvolu</string>
+    <string name="settings_late">Obavijesti kasne?</string>
+    <string name="settings_late_hint">Otvorite postavke baterije i dopustite aplikaciji rad bez ograničenja</string>
+    <string name="exact_title">Obavijesti tačno u vrijeme namaza</string>
+    <string name="exact_message">Android traži da to sami dozvolite. Na sljedećoj stranici uključite alarme i podsjetnike za Noor Quran. Bez toga obavijesti i dalje stižu, ali mogu kasniti.</string>
+    <string name="action_not_now">Ne sada</string>
+
+    <!-- Prayer alerts -->
+    <string name="alert_channel">Obavijesti o namazu</string>
+    <string name="alert_text">Nastupilo je vrijeme: %1$s, %2$s</string>
+    <string name="alert_test_title">Probna obavijest</string>
+    <string name="alert_test_text">Ovako izgleda i zvuči obavijest o namazu.</string>
+
+    <!-- Calculation methods -->
+    <string name="method_karachi">Univerzitet islamskih nauka, Karači</string>
+    <string name="method_world_league">Svjetska muslimanska liga</string>
+    <string name="method_umm_al_qura">Univerzitet Umm al-Qura, Mekka</string>
+    <string name="method_egyptian">Egipatska geodetska uprava</string>
+    <string name="method_isna">Islamsko društvo Sjeverne Amerike</string>
+    <string name="method_turkey">Dijanet, Turska</string>
+    <string name="method_dubai">Dubai (UAE)</string>
+    <string name="method_kuwait">Kuvajt</string>
+    <string name="method_qatar">Katar</string>
+    <string name="method_singapore">Singapur</string>
+    <string name="method_jakim">JAKIM, Malezija</string>
+    <string name="method_uoif">Islamske organizacije Francuske</string>
+
+    <!-- From north, clockwise -->
+    <string-array name="compass_points">
+        <item>S</item>
+        <item>SI</item>
+        <item>I</item>
+        <item>JI</item>
+        <item>J</item>
+        <item>JZ</item>
+        <item>Z</item>
+        <item>SZ</item>
+    </string-array>
+
+    <!-- Alerts, a late one and the question in the first set-up -->
+    <string name="alert_text_late">%1$s je počeo u %2$s</string>
+    <string name="setup_exact_message">Da bi svako obavještenje stiglo tačno u minuti kada namaz počinje, dozvolite alarme i podsjetnike za Noor Quran na sljedećoj stranici.</string>
+
+    <!-- Qibla -->
+    <string name="qibla_facing">Okrenuti ste prema kibli</string>
+    <string name="qibla_turn_right">Okrenite se udesno %1$s</string>
+    <string name="qibla_turn_left">Okrenite se ulijevo %1$s</string>
+    <string name="qibla_details">%1$s od sjevera · %2$s km do Mekke</string>
+    <string name="qibla_lay_flat">Položite telefon vodoravno</string>
+    <string name="qibla_calibrate">Kompas trenutno nije pouzdan</string>
+    <string name="qibla_calibrate_hint">Pomičite telefon u obliku osmice, dalje od metala i magneta.</string>
+    <string name="qibla_no_compass">Ovaj telefon nema kompas</string>
+    <string name="qibla_no_compass_hint">Prvo pronađite sjever. Kibla je na %1$s, računajući odatle u smjeru kazaljke na satu.</string>
+    <string name="qibla_sun_left">Sunce je %1$s lijevo od kible</string>
+    <string name="qibla_sun_right">Sunce je %1$s desno od kible</string>
+    <string name="qibla_sun_there">Sunce je u smjeru kible</string>
+    <string name="qibla_close">Veoma ste blizu Kabe</string>
+    <string name="qibla_close_hint">Ovdje ugao nije tačan. Pratite znakove ili safove u džamiji.</string>
+    <string name="qibla_needs_city">Za kiblu je potrebno mjesto</string>
+
+    <!-- Tasbeeh -->
+    <string name="dhikr_subhan_allah">Subhanallah</string>
+    <string name="dhikr_alhamdulillah">Elhamdulillah</string>
+    <string name="dhikr_allahu_akbar">Allahu Ekber</string>
+    <string name="dhikr_astaghfirullah">Estagfirullah</string>
+    <string name="dhikr_la_ilaha">La ilahe illallah</string>
+    <string name="dhikr_durood">Salavat</string>
+    <string name="dhikr_add">+ Dodaj</string>
+    <string name="dhikr_own">Vaš vlastiti zikr</string>
+    <string name="dhikr_text_hint">Šta želite brojati?</string>
+    <string name="dhikr_target">Cilj</string>
+    <string name="dhikr_delete_title">Izbrisati ovaj zikr?</string>
+    <string name="dhikr_delete_message">Brišu se i njegova brojanja.</string>
+    <string name="tasbeeh_of">od %1$s</string>
+    <string name="tasbeeh_count">%1$s od %2$s. Dodirnite za brojanje</string>
+    <string name="tasbeeh_today">Danas: %1$s · Krugovi: %2$s</string>
+    <string name="tasbeeh_target">Cilj: %1$s</string>
+    <string name="tasbeeh_reset">Poništi</string>
+    <string name="tasbeeh_reset_title">Poništiti brojač?</string>
+    <string name="tasbeeh_reset_message">Današnje brojanje vraća se na nulu.</string>
+    <string name="tasbeeh_vibration">Vibracija</string>
+    <string name="tasbeeh_vibration_hint">Kratka pri svakom brojanju, duža kod cilja</string>
+    <string name="tasbeeh_volume">Broji tipkama za glasnoću</string>
+    <string name="tasbeeh_volume_hint">Samo dok je ovaj ekran otvoren</string>
+    <string name="last_seven_days">Zadnjih 7 dana</string>
+
+    <!-- Calendar -->
+    <string name="calendar_adjust">Prilagodi hidžretski datum</string>
+    <string name="calendar_adjust_hint">Prema mladom mjesecu kod vas</string>
+    <string name="calendar_day_back">Jedan dan nazad</string>
+    <string name="calendar_day_forward">Jedan dan naprijed</string>
+    <string name="calendar_events">Posebni dani %1$s</string>
+    <string name="calendar_converter">Pretvarač datuma</string>
+    <string name="calendar_gregorian">Gregorijanski</string>
+    <string name="calendar_hijri">Hidžretski</string>
+    <string name="weekday_comma">%1$s, %2$s</string>
+    <string name="event_new_year">Islamska nova godina</string>
+    <string name="event_ashura">Dan Ašure</string>
+    <string name="event_mawlid">Mevlud</string>
+    <string name="event_isra_miraj">Lejletul-miradž</string>
+    <string name="event_mid_shaban">Lejletul-berat</string>
+    <string name="event_ramadan">Početak ramazana</string>
+    <string name="event_laylat_al_qadr">Početak noći Lejletul-kadra</string>
+    <string name="event_eid_al_fitr">Ramazanski bajram</string>
+    <string name="event_hajj">Početak hadža</string>
+    <string name="event_arafah">Dan Arefata</string>
+    <string name="event_eid_al_adha">Kurban-bajram</string>
+
+    <!-- Daily goal -->
+    <string name="goal_each_day">Ajeta dnevno: %1$s</string>
+    <string name="goal_each_day_label">Ajeta dnevno</string>
+    <string name="goal_from_today">Novi cilj vrijedi od danas. Prethodni dani zadržavaju svoj.</string>
+    <string name="goal_streak">Dana zaredom</string>
+    <string name="goal_best">Najduži niz</string>
+    <string name="goal_month">Ajeta ovog mjeseca</string>
+    <string name="goal_rule">Ajet se broji jednom dnevno, nakon 2 sekunde na ekranu za čitanje.</string>
+
+    <!-- Shared actions -->
+    <string name="action_copy">Kopiraj</string>
+    <string name="action_previous">Prethodni</string>
+    <string name="action_reset">Poništi</string>
+    <string name="action_share_text">Podijeli kao tekst</string>
+    <string name="action_undo">Poništi</string>
+    <string name="copied">Kopirano</string>
+    <string name="position_of">%1$s od %2$s</string>
+    <string name="english_only_note">Značenja hadisa i dova su na engleskom.</string>
+
+    <!-- Duas -->
+    <string name="duas_search_hint">Traži dove</string>
+    <string name="duas_search_empty">Nijedna dova nema ove riječi. Pokušajte drugu riječ.</string>
+    <string name="duas_offline_message">Dove stižu pri prvoj vezi, a zatim ostaju na telefonu.</string>
+    <plurals name="dua_times">
+        <item quantity="one">%1$s put</item>
+        <item quantity="few">%1$s puta</item>
+        <item quantity="other">%1$s puta</item>
+    </plurals>
+    <string name="dua_note_mark">Napomena o izvoru</string>
+    <string name="dua_note_title">O izvoru</string>
+    <string name="dua_counter_description">Izbrojano %1$s od %2$s. Dodirnite za brojanje</string>
+
+    <!-- Dua topics -->
+    <string name="dua_topic_morning">Jutarnji zikr</string>
+    <string name="dua_topic_evening">Večernji zikr</string>
+    <string name="dua_topic_wudu">Abdest i čistoća</string>
+    <string name="dua_topic_prayer">Tokom namaza</string>
+    <string name="dua_topic_after_prayer">Poslije namaza</string>
+    <string name="dua_topic_sleep">Spavanje</string>
+    <string name="dua_topic_food">Hrana i piće</string>
+    <string name="dua_topic_travel">Putovanje</string>
+    <string name="dua_topic_home">Kuća</string>
+    <string name="dua_topic_masjid">Džamija</string>
+    <string name="dua_topic_distress">Briga i tjeskoba</string>
+    <string name="dua_topic_forgiveness">Oprost</string>
+    <string name="dua_topic_illness">Bolest i izlječenje</string>
+    <string name="dua_topic_weather">Vrijeme</string>
+    <string name="dua_topic_knowledge">Znanje</string>
+    <string name="dua_topic_parents">Roditelji</string>
+    <string name="dua_topic_guidance">Uputa</string>
+    <string name="dua_topic_gratitude">Zahvalnost</string>
+    <string name="dua_topic_protection">Zaštita</string>
+    <string name="dua_topic_dhikr">Zikr</string>
+    <string name="dua_topic_marriage">Brak i porodica</string>
+    <string name="dua_topic_hajj">Hadž i umra</string>
+    <string name="dua_topic_grief">Tuga i gubitak</string>
+    <string name="dua_topic_children">Djeca</string>
+    <string name="dua_topic_business">Posao i opskrba</string>
+    <string name="dua_topic_night_prayer">Noćni namaz</string>
+    <string name="dua_topic_quran">Učenje Kur\'ana</string>
+
+    <!-- Hadith -->
+    <string name="hadith_count">%1$s hadisa</string>
+    <string name="hadith_grade">Ocjena: %1$s</string>
+    <string name="hadith_title">Hadis %1$s</string>
+    <string name="hadith_search">Traži hadise</string>
+    <string name="hadith_search_hint">Tražite na engleskom</string>
+    <string name="hadith_jump">Idi</string>
+    <string name="hadith_jump_hint">Idi na broj</string>
+    <string name="hadith_jump_offline">Za broj koji nije ranije otvaran potreban je internet.</string>
+    <string name="hadith_missing">%2$s nema hadis broj %1$s.</string>
+    <string name="hadith_not_found_title">Hadis nije pronađen</string>
+    <string name="hadith_not_found_message">Ova zbirka nema hadis s ovim brojem.</string>
+    <string name="hadith_offline_message">Hadisi dolaze preko interneta. Otvorene stranice ostaju na telefonu.</string>
+    <string name="hadith_page_offline">Nema interneta. Ovi hadisi nisu ranije otvarani.</string>
+    <string name="hadith_page_failed">Ovi hadisi se nisu učitali.</string>
+
+    <!-- 99 Names -->
+    <string name="names_title">99 Allahovih imena</string>
+    <string name="names_search_hint">Traži ime</string>
+    <string name="names_search_empty">Nijedno ime nema ove riječi.</string>
+    <string name="names_offline_message">99 imena stižu pri prvoj vezi, a zatim ostaju na telefonu.</string>
+    <string name="name_reference">%1$s. od %2$s Allahovih imena</string>
+
+    <!-- Saved -->
+    <string name="saved_all">Sve</string>
+    <string name="saved_ayahs">Ajeti</string>
+    <string name="saved_duas">Dove</string>
+    <string name="saved_hadith">Hadisi</string>
+    <string name="saved_names">Imena</string>
+    <string name="saved_kind_ayah">Ajet</string>
+    <string name="saved_kind_dua">Dova</string>
+    <string name="saved_kind_hadith">Hadis</string>
+    <string name="saved_kind_name">Ime</string>
+    <string name="saved_removed">Uklonjeno iz sačuvanog</string>
+    <string name="saved_empty_title">Još ništa nije sačuvano</string>
+    <string name="saved_empty_message">Dodirnite oznaku na ajetu, dovi, hadisu ili imenu da ga sačuvate ovdje.</string>
+    <string name="saved_empty_ayahs">Nema sačuvanih ajeta</string>
+    <string name="saved_empty_ayahs_message">Dodirnite ajet u čitaču i odaberite Sačuvaj.</string>
+    <string name="saved_empty_duas">Nema sačuvanih dova</string>
+    <string name="saved_empty_duas_message">Otvorite dovu i dodirnite oznaku na vrhu.</string>
+    <string name="saved_empty_hadith">Nema sačuvanih hadisa</string>
+    <string name="saved_empty_hadith_message">Otvorite hadis i dodirnite oznaku na vrhu.</string>
+    <string name="saved_empty_names">Nema sačuvanih imena</string>
+    <string name="saved_empty_names_message">Otvorite jedno od 99 imena i dodirnite oznaku na vrhu.</string>
+
+    <!-- Share as picture -->
+    <string name="share_picture">Podijeli kao sliku</string>
+    <string name="share_save">Sačuvaj u galeriju</string>
+    <string name="share_save_failed">Slika nije sačuvana.</string>
+    <string name="share_square">Kvadrat</string>
+    <string name="share_status">Status</string>
+    <string name="share_both">Oboje</string>
+    <string name="share_arabic">Arapski</string>
+    <string name="share_meaning">Značenje</string>
+    <string name="share_plain">Obično</string>
+    <string name="share_part">%1$s · %2$s/%3$s</string>
+    <string name="share_pictures_count">Slika %1$s od %2$s</string>
+    <string name="share_preview_description">Slika %1$s od %2$s</string>
+
+    <!-- Zakat -->
+    <string name="zakat_by_silver">Nisab srebra</string>
+    <string name="zakat_by_gold">Nisab zlata</string>
+    <string name="zakat_nisab_note">Učenjaci se razilaze da li se nisab mjeri zlatom ili srebrom.</string>
+    <string name="zakat_wealth">Vaša imovina</string>
+    <string name="zakat_currency">Valuta</string>
+    <string name="zakat_currency_search">Traži valutu</string>
+    <string name="zakat_cash">Gotovina i ušteđevina (%1$s)</string>
+    <string name="zakat_gold">Zlato (%1$s)</string>
+    <string name="zakat_silver">Srebro (%1$s)</string>
+    <string name="zakat_other">Ostala imovina (%1$s)</string>
+    <string name="zakat_other_hint">Roba, dionice, novac koji vam duguju</string>
+    <string name="zakat_debts">Dospjeli dugovi (%1$s)</string>
+    <string name="zakat_debts_hint">Ono što dugujete i uskoro morate platiti</string>
+    <string name="zakat_grams">Grami</string>
+    <string name="zakat_tola">Tola</string>
+    <string name="zakat_unit_grams">grama</string>
+    <string name="zakat_unit_tola">tola</string>
+    <string name="zakat_prices">Cijene zlata i srebra</string>
+    <string name="zakat_gold_price">Cijena zlata po gramu (%1$s)</string>
+    <string name="zakat_silver_price">Cijena srebra po gramu (%1$s)</string>
+    <string name="zakat_live_price">Vrati na trenutnu cijenu</string>
+    <string name="zakat_prices_info">Cijene svjetskog tržišta od %1$s. Cijene kod vas se razlikuju: možete ih promijeniti.</string>
+    <string name="zakat_prices_info_undated">Cijene svjetskog tržišta. Cijene kod vas se razlikuju: možete ih promijeniti.</string>
+    <string name="zakat_prices_loading">Učitavaju se današnje cijene…</string>
+    <string name="zakat_prices_none">Još nema cijene. Upišite cijenu zlata i srebra po gramu kod vas.</string>
+    <string name="zakat_prices_no_currency">Nema cijene u ovoj valuti. Upišite cijene ili odaberite drugu valutu.</string>
+    <string name="zakat_prices_fallback">Ovo su sačuvane cijene, ne današnje. Provjerite današnje cijene i upišite ih.</string>
+    <string name="zakat_prices_old">Ove cijene su stare. Provjerite današnje cijene i upišite ih.</string>
+    <string name="zakat_due">Zekat za dati</string>
+    <string name="zakat_not_due">Zekat nije obavezan</string>
+    <string name="zakat_result_no_price">Upišite cijenu da vidite rezultat</string>
+    <string name="zakat_net">Neto imovina: %1$s</string>
+    <string name="zakat_result_details">Neto imovina %1$s · Nisab %2$s (%3$s)</string>
+    <string name="zakat_rate">%1$s %% vaše neto imovine</string>
+    <string name="zakat_below_nisab">Ispod nisaba. Iznad njega zekat je %1$s %% neto imovine.</string>
+    <string name="zakat_year_note">Zekat postaje obavezan kada vaša imovina provede punu lunarnu godinu iznad nisaba.</string>
+    <string name="zakat_scholar_note">Za vlastitu situaciju pitajte učenjaka.</string>
+    <string name="zakat_private_note">Ono što ovdje upišete ostaje na ovom telefonu: ne šalje se, ne pravi se rezervna kopija niti se dijeli.</string>
+    <string name="zakat_clear">Obriši sve</string>
+    <string name="zakat_clear_title">Obrisati sve upisano?</string>
+    <string name="zakat_clear_message">Upisani iznosi i cijene brišu se s ovog telefona.</string>
+
+    <!-- Counts -->
+    <plurals name="dua_count">
+        <item quantity="one">%1$s dova</item>
+        <item quantity="few">%1$s dove</item>
+        <item quantity="other">%1$s dova</item>
+    </plurals>
+    <plurals name="saved_count">
+        <item quantity="one">%1$s sačuvana stavka</item>
+        <item quantity="few">%1$s sačuvane stavke</item>
+        <item quantity="other">%1$s sačuvanih stavki</item>
+    </plurals>
+    <plurals name="share_saved">
+        <item quantity="one">%1$s slika sačuvana u galeriju</item>
+        <item quantity="few">%1$s slike sačuvane u galeriju</item>
+        <item quantity="other">%1$s slika sačuvano u galeriju</item>
+    </plurals>
+
+    <!-- N8: share, settings, sources -->
+    <string name="share_many_title">Dug tekst</string>
+    <string name="share_many_message">Potrebno je %1$s slika. Cijeli tekst s izvorom bi mogao biti lakši za čitanje.</string>
+    <string name="share_all_pictures">Podijeli sve slike</string>
+
+    <!-- Settings -->
+    <string name="settings_section_app">Aplikacija</string>
+    <string name="settings_language">Jezik aplikacije</string>
+    <string name="settings_storage">Pohrana</string>
+    <string name="settings_storage_audio">Učenja</string>
+    <string name="settings_storage_quran">Kur\'an bez interneta</string>
+    <string name="settings_storage_texts">Ostali sačuvani tekstovi</string>
+    <string name="settings_counting">Računa se…</string>
+    <string name="settings_clear_texts">Obriši sačuvane tekstove</string>
+    <string name="settings_clear_texts_hint">Hadisi, tefsir, značenja riječi, dove i 99 imena</string>
+    <string name="settings_clear_title">Obrisati sačuvane tekstove?</string>
+    <string name="settings_clear_message">Ponovo se učitavaju uz internet kada ih otvorite. Sačuvano, posljednje mjesto čitanja, ciljevi, brojanja tesbiha, Kur\'an bez interneta i preuzimanja ostaju.</string>
+    <string name="settings_cleared">Sačuvani tekstovi obrisani</string>
+    <string name="settings_section_about">O aplikaciji</string>
+    <string name="settings_share_app">Podijeli aplikaciju</string>
+    <string name="settings_share_app_text">Noor Quran: Kur\'an s prijevodima i učenjima, vaktije, kibla i još mnogo toga. %1$s</string>
+    <string name="settings_rate">Ocijeni aplikaciju</string>
+    <string name="settings_feedback">Pošalji povratnu informaciju</string>
+    <string name="settings_feedback_subject">Povratna informacija za Noor Quran</string>
+    <string name="settings_feedback_body">\n\n—\nAplikacija: %1$s\nAndroid: %2$s\nTelefon: %3$s</string>
+    <string name="settings_no_app">Nijedna aplikacija na ovom telefonu ne može ovo otvoriti.</string>
+    <string name="settings_privacy">Politika privatnosti</string>
+    <string name="settings_terms">Uslovi korištenja</string>
+    <string name="settings_credits">Izvori i zasluge</string>
+    <string name="settings_credits_hint">Tekst Kur\'ana, prijevodi, učenja, fontovi</string>
+    <string name="settings_version">Verzija %1$s (%2$s)</string>
+
+    <!-- Sources and credits -->
+    <string name="credits_quran">Tekst Kur\'ana</string>
+    <string name="credits_quran_body">Sa Tanzil.net, pod licencom Creative Commons Imenovanje 3.0. Prikazuje se tačno onako kako je dat: nijedno slovo se ne mijenja.</string>
+    <string name="credits_translations">Prijevodi</string>
+    <string name="credits_translations_body">Putem UmmahAPI-ja, koji kao izvor navodi quran.com. API ih ovako naziva; za većinu navodi samo jezik. Urdu prijevod je Maududijev, utvrđeno poređenjem s quran.com.</string>
+    <string name="credits_tafsir">Tefsir</string>
+    <string name="credits_through_api">Putem UmmahAPI-ja, pod ovim nazivima:</string>
+    <string name="credits_recitations">Učenja</string>
+    <string name="credits_recitations_body">Uče učači navedeni u odjeljku Slušaj. Linkovi dolaze putem UmmahAPI-ja; datoteke su na ovim stranicama:</string>
+    <string name="credits_hadith">Hadisi</string>
+    <string name="credits_hadith_body">Arapski i engleski putem UmmahAPI-ja, koji navodi ovaj izvor. Prevodilac svake zbirke nije naveden.</string>
+    <string name="credits_duas_names">Dove i 99 imena</string>
+    <string name="credits_duas_names_body">Putem UmmahAPI-ja. Svaka dova prikazuje izvor koji on navodi. Za imena kaže: izvedena iz Kur\'ana i vjerodostojnih hadisa.</string>
+    <string name="credits_service_body">Vaktije, hidžretski datumi, cijene zlata i srebra i svi tekstovi iznad dolaze putem ovog besplatnog servisa. Kibla se računa na telefonu.</string>
+    <string name="credits_cities">Gradovi</string>
+    <string name="credits_cities_body">Koordinate i vremenske zone liste gradova provjerene su prema GeoNames.</string>
+    <string name="credits_fonts">Fontovi</string>
+    <string name="credits_fonts_body">Svih pet su besplatni fontovi pod licencom SIL Open Font License 1.1.</string>
+    <string name="credits_libraries">Biblioteke otvorenog koda</string>
+    <string name="credits_libraries_body">Aplikacija je napravljena s ovim bibliotekama, pod njihovim licencama:</string>
+    <string name="credits_show_licence">Prikaži tekst licence</string>
+    <string name="credits_hide_licence">Sakrij tekst licence</string>
+</resources>

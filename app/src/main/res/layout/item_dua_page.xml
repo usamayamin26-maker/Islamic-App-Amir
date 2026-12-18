@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="@dimen/_10sdp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/_14sdp">
+
+        <!-- A dua that is not the Prophet's own words, or a weak one, says so before anything else. -->
+        <LinearLayout
+            android:id="@+id/note_box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_8sdp"
+            android:background="@drawable/shape_row_amber_fill"
+            android:orientation="vertical"
+            android:padding="@dimen/_10sdp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                style="@style/Text.Noor.RowTitle"
+                android:layout_width="match_parent"
+                android:text="@string/dua_note_title"
+                android:textColor="@color/on_accent_soft" />
+
+            <TextView
+                android:id="@+id/note_text"
+                style="@style/Text.Noor"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:textColor="@color/on_accent_soft"
+                android:fontFamily="@font/manrope_regular"
+                android:textDirection="ltr"
+                android:textAlignment="textStart"
+                tools:text="A saying of al-Hasan al-Basri, not a hadith of the Prophet." />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.NoorQuran.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:paddingVertical="@dimen/_12sdp">
+
+                <TextView
+                    android:id="@+id/dua_arabic"
+                    style="@style/Text.Noor.Arabic"
+                    android:layout_width="match_parent"
+                    android:gravity="center"
+                    android:lineSpacingMultiplier="1.25"
+                    android:textAlignment="center"
+                    android:textIsSelectable="true"
+                    tools:text="بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا" />
+
+                <TextView
+                    android:id="@+id/dua_transliteration"
+                    style="@style/Text.Noor"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:fontFamily="@font/manrope_semi_bold"
+                    android:gravity="center"
+                    android:textAlignment="center"
+                    android:textColor="@color/brand"
+                    android:textDirection="ltr"
+                    android:textIsSelectable="true"
+                    tools:text="Bismika Allahumma amutu wa ahya" />
+
+                <TextView
+                    android:id="@+id/dua_meaning"
+                    style="@style/Text.Noor.Body"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:gravity="center"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/manrope_regular"
+                    android:textDirection="ltr"
+                    android:textIsSelectable="true"
+                    tools:text="In Your name, O Allah, I die and I live." />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/dua_source"
+            style="@style/Text.Noor.Secondary"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:fontFamily="@font/manrope_regular"
+            android:textDirection="ltr"
+            tools:text="Sahih al-Bukhari 6324" />
+
+        <TextView
+            android:id="@+id/english_note"
+            style="@style/Text.Noor.Secondary"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:gravity="center"
+            android:text="@string/english_only_note"
+            android:textAlignment="center"
+            android:visibility="gone" />
+
+        <!-- For a dua said 3, 7, 33 or 100 times: counts like the tasbeeh while this screen is open. -->
+        <LinearLayout
+            android:id="@+id/counter_box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:id="@+id/counter"
+                style="@style/Text.Noor"
+                android:layout_width="@dimen/_98sdp"
+                android:layout_height="@dimen/_98sdp"
+                android:background="@drawable/ripple_round_brand"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/manrope_bold"
+                android:gravity="center"
+                android:textAlignment="gravity"
+                android:textColor="@color/on_brand"
+                android:textSize="@dimen/_22ssp"
+                tools:text="0/3" />
+
+            <TextView
+                android:id="@+id/counter_reset"
+                style="@style/Widget.NoorQuran.SectionAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:minHeight="48dp"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:text="@string/action_reset" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/copy"
+                style="@style/Widget.NoorQuran.Button.Small.Soft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_6sdp"
+                android:text="@string/action_copy"
+                app:icon="@drawable/ic_copy"
+                app:iconSize="@dimen/_14sdp"
+                app:iconTint="@color/brand" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/share_text"
+                style="@style/Widget.NoorQuran.Button.Small.Soft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/action_share_text"
+                app:icon="@drawable/ic_share"
+                app:iconSize="@dimen/_14sdp"
+                app:iconTint="@color/brand" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

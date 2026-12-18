@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/_4sdp"
+    android:background="@drawable/shape_row_single_fill"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/_9sdp">
+
+    <TextView
+        android:id="@+id/word_arabic"
+        style="@style/Text.Noor.Ayah"
+        android:layout_width="match_parent"
+        android:paddingBottom="@dimen/_4sdp"
+        android:textAlignment="center"
+        android:textSize="@dimen/_22ssp" />
+
+    <TextView
+        android:id="@+id/word_sound"
+        style="@style/Text.Noor"
+        android:layout_width="match_parent"
+        android:textAlignment="center"
+        android:textColor="@color/brand"
+        android:fontFamily="@font/manrope_regular"
+        android:textDirection="ltr"
+        tools:text="al-hamdu" />
+
+    <TextView
+        android:id="@+id/word_meaning"
+        style="@style/Text.Noor"
+        android:layout_width="match_parent"
+        android:textAlignment="center"
+        android:fontFamily="@font/manrope_regular"
+        android:textDirection="ltr"
+        tools:text="All praises and thanks" />
+</LinearLayout>

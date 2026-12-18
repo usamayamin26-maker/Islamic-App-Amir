@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/_14sdp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/hero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.jhw.noorquran.presentation.components.SkyView
+                    android:id="@+id/sky"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:skyPalette="maghrib"
+                    app:skySunX="0.78"
+                    app:skySunY="0.5" />
+
+                <include
+                    android:id="@+id/header"
+                    layout="@layout/view_inner_header"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <LinearLayout
+                    android:id="@+id/lines"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/_16sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/header">
+
+                    <TextView
+                        android:id="@+id/big_line"
+                        style="@style/Text.Noor"
+                        android:layout_width="match_parent"
+                        android:fontFamily="@font/ui_bold"
+                        android:maxLines="1"
+                        android:textColor="@color/on_brand"
+                        android:textSize="@dimen/_30ssp"
+                        tools:text="53 days" />
+
+                    <TextView
+                        android:id="@+id/small_line"
+                        style="@style/Text.Noor"
+                        android:layout_width="match_parent"
+                        android:fontFamily="@font/ui_semi_bold"
+                        android:textColor="@color/on_brand"
+                        android:textSize="@dimen/_12ssp"
+                        tools:text="to the expected first fast" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintDimensionRatio="390:140"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lines" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- No city, or times that could not all be loaded. The dates below stay. -->
+            <include
+                android:id="@+id/notice"
+                layout="@layout/view_prayer_notice" />
+
+            <include
+                android:id="@+id/head"
+                layout="@layout/view_fast_head"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_1sdp" />
+
+            <LinearLayout
+                android:id="@+id/fasts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:orientation="vertical" />
+
+            <TextView
+                style="@style/Text.Noor.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:text="@string/ramadan_moon"
+                android:textAlignment="center" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- The status bar's ground once the sky has scrolled away (SkyScrim). -->
+    <View
+        android:id="@+id/status_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:alpha="0"
+        android:background="@color/screen_background"
+        android:importantForAccessibility="no" />
+</FrameLayout>

@@ -1,0 +1,684 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="action_back">Kembali</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_skip">Langkau</string>
+    <string name="action_next">Seterusnya</string>
+    <string name="action_start">Mula</string>
+    <string name="action_more">Lagi</string>
+    <string name="action_try_again">Cuba lagi</string>
+    <string name="action_clear">Kosongkan</string>
+    <string name="action_search">Cari</string>
+    <string name="action_settings">Tetapan</string>
+    <string name="action_play">Mainkan</string>
+    <string name="action_share">Kongsi</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_unsave">Buang daripada simpanan</string>
+
+    <!-- Tabs -->
+    <string name="nav_home">Utama</string>
+    <string name="nav_quran">Al-Quran</string>
+    <string name="nav_prayer">Solat</string>
+    <string name="nav_listen">Dengar</string>
+    <string name="nav_more">Lagi</string>
+
+    <!-- Language -->
+    <string name="language_title">Pilih bahasa</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_read_title">Baca, dengar, fahami</string>
+    <string name="onboarding_read_text">Al-Quran dengan 12 terjemahan, makna perkataan dan tafsir. Surah yang anda buka kekal di telefon untuk bacaan luar talian.</string>
+    <string name="onboarding_prayer_title">Setiap solat tepat pada waktunya</string>
+    <string name="onboarding_prayer_text">Waktu tepat untuk bandar anda, pemberitahuan pada setiap solat dan arah kiblat dari mana-mana.</string>
+    <string name="onboarding_goal_title">Sedikit setiap hari</string>
+    <string name="onboarding_goal_text">Tetapkan sasaran harian, kira tasbih anda dan sambung tepat di tempat anda berhenti.</string>
+
+    <!-- Location and alerts -->
+    <string name="setup_title">Sediakan waktu solat</string>
+    <string name="setup_intro">Waktu solat dan kiblat bergantung pada lokasi anda.</string>
+    <string name="setup_location_title">Lokasi anda</string>
+    <string name="setup_location_hint">Untuk waktu solat dan kiblat</string>
+    <string name="setup_location_set">Waktu ditetapkan untuk bandar ini</string>
+    <string name="setup_use_gps">Guna GPS</string>
+    <string name="setup_found">Ditemui</string>
+    <string name="setup_city_title">Atau pilih bandar</string>
+    <string name="setup_city_hint">Tiada kebenaran diperlukan</string>
+    <string name="setup_alerts_title">Pemberitahuan solat</string>
+    <string name="setup_alerts_hint">Satu pada awal setiap solat</string>
+    <string name="setup_allow">Benarkan</string>
+    <string name="setup_allowed">Dibenarkan</string>
+    <string name="setup_open">Buka Noor Quran</string>
+    <string name="permission_location_title">Lokasi dimatikan untuk aplikasi ini</string>
+    <string name="permission_location_message">Buka Tetapan, kemudian Kebenaran, dan benarkan Lokasi. Lokasi anggaran sudah memadai. Anda juga boleh memilih bandar daripada senarai.</string>
+    <string name="permission_alerts_title">Pemberitahuan dimatikan</string>
+    <string name="permission_alerts_message">Buka Tetapan, kemudian Pemberitahuan, dan benarkan supaya anda dimaklumkan apabila masuk waktu solat.</string>
+    <string name="permission_open_settings">Buka tetapan</string>
+
+    <!-- City -->
+    <string name="city_title">Pilih bandar</string>
+    <string name="city_search_hint">Cari bandar</string>
+    <string name="city_use_location">Guna lokasi saya</string>
+    <string name="city_use_location_hint">Minta kebenaran sekali</string>
+    <string name="city_list_title">Bandar</string>
+    <string name="city_not_found_title">Bandar tiada dalam senarai</string>
+    <string name="city_not_found_message">Guna lokasi anda atau pilih bandar besar terdekat: bezanya satu atau dua minit sahaja.</string>
+    <string name="location_off">Lokasi telefon ini dimatikan. Hidupkan atau pilih bandar.</string>
+    <string name="location_not_found">Lokasi anda tidak ditemui. Cuba lagi atau pilih bandar.</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Subuh</string>
+    <string name="prayer_sunrise">Syuruk</string>
+    <string name="prayer_dhuhr">Zohor</string>
+    <string name="prayer_asr">Asar</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isyak</string>
+
+    <!-- Home. %1$s a prayer, %2$s its time -->
+    <string name="home_next_at">%1$s pada %2$s</string>
+    <string name="home_no_city">Tiada bandar</string>
+    <string name="home_needs_city">Waktu solat perlukan lokasi</string>
+    <string name="home_choose_city">Pilih bandar</string>
+    <string name="home_times_offline">Tiada internet, waktu belum dimuat</string>
+    <string name="home_times_failed">Waktu gagal dimuat</string>
+    <string name="home_continue_reading">Sambung membaca</string>
+    <string name="home_last_read">%1$s, ayat %2$s</string>
+    <string name="home_every_day">Setiap hari</string>
+    <string name="home_all_tools">Semua alat</string>
+    <string name="home_ayah_of_day">Ayat hari ini</string>
+    <string name="home_dua_of_day">Doa hari ini</string>
+    <string name="home_hadith_of_day">Hadis hari ini</string>
+    <string name="goal_progress">%1$s daripada %2$s ayat hari ini</string>
+    <string name="goal_left">%1$s lagi untuk capai sasaran</string>
+    <string name="goal_reached">Sasaran dicapai</string>
+
+    <!-- More -->
+    <string name="tool_qibla">Kiblat</string>
+    <string name="tool_qibla_hint">Cari arahnya</string>
+    <string name="tool_duas">Doa</string>
+    <string name="tool_duas_hint">127 dalam 27 topik</string>
+    <string name="tool_hadith">Hadis</string>
+    <string name="tool_hadith_hint">10 koleksi</string>
+    <string name="tool_names">99 Nama</string>
+    <string name="tool_names_hint">Asmaul Husna</string>
+    <string name="tool_tasbeeh">Tasbih</string>
+    <string name="tool_tasbeeh_hint">Pembilang digital</string>
+    <string name="tool_calendar">Kalendar</string>
+    <string name="tool_calendar_hint">Hijrah dan desi</string>
+    <string name="tool_ramadan">Ramadan</string>
+    <string name="tool_ramadan_hint">Sahur dan iftar</string>
+    <string name="tool_zakat">Zakat</string>
+    <string name="tool_zakat_hint">Kalkulator</string>
+    <string name="tool_saved">Disimpan</string>
+    <string name="tool_saved_hint">Ayat, doa, hadis</string>
+    <string name="tool_goal">Sasaran harian</string>
+    <string name="tool_goal_hint">%1$s daripada %2$s ayat</string>
+
+    <!-- No internet and errors -->
+    <string name="offline_banner">Tiada internet. Memaparkan yang disimpan.</string>
+    <string name="offline_title">Tiada sambungan internet</string>
+    <string name="offline_home_message">Ayat, doa dan hadis hari ini belum ada di telefon anda. Sambung sekali dan semuanya kekal di sini.</string>
+    <string name="error_title">Gagal dimuat</string>
+    <string name="error_message">Perkhidmatan tidak menjawab sekarang. Cuba sebentar lagi.</string>
+
+    <!-- Exit sheet -->
+    <string name="exit_title">Tutup Noor Quran?</string>
+    <string name="exit_message">Tempat bacaan dan sasaran harian anda disimpan.</string>
+    <string name="exit_stay">Kekal</string>
+    <string name="exit_confirm">Tutup</string>
+
+    <!-- Quran -->
+    <string name="quran_surah">Surah</string>
+    <string name="quran_juz">Juzuk</string>
+    <string name="quran_saved">Disimpan</string>
+    <string name="quran_search_hint">Nama atau nombor surah</string>
+    <string name="quran_search_ayahs">Cari dalam ayat</string>
+    <string name="quran_no_surah_title">Tiada surah sedemikian</string>
+    <string name="quran_no_surah_message">Cuba nama Inggeris, nama Arab atau nombor 1 hingga 114.</string>
+    <string name="quran_nothing_saved_title">Belum ada yang disimpan</string>
+    <string name="quran_nothing_saved_message">Ketik satu ayat semasa membaca dan pilih Simpan.</string>
+    <string name="quran_offline_message">Sambung sekali sahaja. Apa yang dibuka akan kekal dalam telefon.</string>
+    <string name="place_makkah">Makkah</string>
+    <string name="place_madinah">Madinah</string>
+    <string name="ayah_count">%1$s ayat</string>
+    <string name="juz_title">Juzuk %1$s</string>
+    <string name="juz_starts">Bermula di %1$s</string>
+
+    <!-- Reader -->
+    <string name="reader_settings">Tetapan bacaan</string>
+    <string name="reader_by_ayah">Ayat demi ayat</string>
+    <string name="reader_page_view">Halaman</string>
+    <string name="reader_light">Cerah</string>
+    <string name="reader_sepia">Sepia</string>
+    <string name="reader_dark">Gelap</string>
+    <string name="reader_arabic_size">Saiz tulisan Arab</string>
+    <string name="reader_translation_missing">Terjemahan ini belum ada dalam telefon. Sambung ke internet untuk memuatkannya.</string>
+    <string name="reader_next">Seterusnya: %1$s</string>
+    <string name="reader_previous">Sebelumnya: %1$s</string>
+    <string name="ayah_saved">Disimpan</string>
+    <string name="ayah_play">Mainkan dari sini</string>
+    <string name="ayah_copy">Salin dengan rujukan</string>
+    <string name="ayah_copied">Disalin</string>
+    <string name="ayah_share">Kongsi sebagai gambar</string>
+    <string name="ayah_next">Ayat seterusnya</string>
+    <string name="ayah_previous">Ayat sebelumnya</string>
+
+    <!-- Whole Quran on the phone -->
+    <string name="download_title">Seluruh Al-Quran luar talian</string>
+    <string name="download_progress">%1$s daripada %2$s surah dalam telefon</string>
+    <string name="download_done">Semua surah ada dalam telefon dengan terjemahan ini</string>
+    <string name="download_waiting">Menunggu internet. %1$s daripada %2$s surah sudah ada.</string>
+    <string name="download_failed">Berhenti pada %1$s daripada %2$s surah. Mula semula untuk menyambung.</string>
+
+    <!-- Translations -->
+    <string name="translations_title">Terjemahan</string>
+    <string name="translation_first">Pertama</string>
+    <string name="translation_second">Kedua</string>
+    <string name="translation_none">Tiada</string>
+    <string name="translation_none_hint">Hanya yang pertama di bawah setiap ayat</string>
+
+    <!-- Word by word and tafsir -->
+    <string name="words_title">Perkataan demi perkataan</string>
+    <string name="tafsir_title">Tafsir</string>
+    <string name="tafsir_ibn_kathir">Ibnu Kathir</string>
+    <string name="tafsir_maarif">Ma\'ariful Qur\'an</string>
+    <string name="tafsir_muyassar">Al-Muyassar</string>
+    <string name="tafsir_note">Untuk pembelajaran. Sila rujuk ulama untuk hukum agama.</string>
+    <string name="tafsir_empty_title">Tiada teks untuk ayat ini</string>
+    <string name="tafsir_empty_message">Cuba tafsir lain di atas.</string>
+
+    <!-- Search -->
+    <string name="search_hint">Perkataan atau frasa</string>
+    <plurals name="search_count">
+        <item quantity="other">%1$s hasil</item>
+    </plurals>
+    <string name="search_count_most">%1$s hasil pertama</string>
+    <string name="search_recent">Carian terkini</string>
+    <string name="search_recent_clear">Kosongkan semua</string>
+    <string name="search_recent_delete">Buang daripada carian terkini</string>
+    <string name="search_start_title">Cari dalam Al-Quran dan hadis</string>
+    <string name="search_start_message">Dalam Al-Quran: terjemahan pertama anda, teks Arab dan ejaan ruminya. Hadis: dalam bahasa Inggeris.</string>
+    <string name="search_empty_title">Tiada hasil</string>
+    <string name="search_empty_message">Cuba satu perkataan atau ejaan lain.</string>
+    <string name="search_empty_arabic">Tulisan Arab tanpa baris hanya ditemui dalam surah yang sudah ada dalam telefon. Simpan seluruh Al-Quran di tetapan bacaan untuk mencari semuanya.</string>
+    <string name="search_offline_message">Carian memerlukan internet.</string>
+
+    <!-- Audio -->
+    <string name="action_download">Muat turun</string>
+    <string name="action_delete">Padam</string>
+    <string name="player_channel">Tilawah</string>
+    <string name="audio_pause">Jeda</string>
+    <string name="audio_stop">Henti</string>
+    <string name="audio_previous">Sebelumnya</string>
+    <string name="audio_next">Seterusnya</string>
+    <string name="audio_repeat">Ulang</string>
+    <string name="audio_speed">Kelajuan</string>
+    <string name="audio_speed_value">%1$sx</string>
+    <string name="audio_position">Kedudukan</string>
+    <string name="audio_error_missing">Qari ini tiada audio untuk ini. Pilih qari lain.</string>
+    <string name="audio_error_offline">Tiada internet. Bersambung apabila anda disambungkan.</string>
+    <string name="audio_error">Audio gagal dimuatkan. Ketik main untuk cuba lagi.</string>
+    <string name="audio_continue">Teruskan dengan surah seterusnya</string>
+    <string name="sleep_title">Pemasa tidur</string>
+    <string name="sleep_off">Mati</string>
+    <string name="sleep_minutes">%1$s minit</string>
+    <string name="sleep_end">Akhir surah</string>
+    <string name="sleep_left">Berhenti dalam %1$s min</string>
+    <string name="reciter_label">Qari</string>
+    <string name="reciters_title">Para qari</string>
+    <string name="reciters_ayah_title">Para qari, ayat demi ayat</string>
+    <string name="reciter_whole_only">surah penuh sahaja</string>
+    <string name="style_murattal">Murattal</string>
+    <string name="style_mujawwad">Mujawwad</string>
+    <string name="listen_offline_message">Sambung sekali untuk memuatkan surah dan qari. Surah yang dimuat turun kemudian dimainkan tanpa internet.</string>
+    <string name="downloads_title">Muat turun</string>
+    <string name="downloads_empty_title">Belum ada muat turun</string>
+    <string name="downloads_empty_message">Ketik anak panah di sebelah surah dalam Dengar.</string>
+    <string name="downloads_used">Di telefon ini: %1$s</string>
+    <string name="downloads_wifi">Wi-Fi sahaja</string>
+    <string name="downloads_wifi_hint">Surah yang panjang boleh melebihi 200 MB.</string>
+    <string name="downloads_ask_title">Muat turun %1$s?</string>
+    <string name="downloads_ask_message">%1$s\n%2$s</string>
+    <string name="downloads_ask_wifi">Ia bermula apabila telefon menggunakan Wi-Fi.</string>
+    <string name="downloads_delete_title">Padam %1$s?</string>
+    <string name="downloads_delete_message">Anda masih boleh mendengar dengan internet atau memuat turunnya semula.</string>
+    <string name="downloads_done">Telah dimuat turun</string>
+    <string name="downloads_waiting">Menunggu</string>
+    <string name="downloads_waiting_wifi">Menunggu Wi-Fi</string>
+    <string name="downloads_waiting_internet">Menunggu internet</string>
+    <string name="downloads_progress">%1$s daripada %2$s</string>
+    <string name="downloads_failed">Gagal. Ketik untuk cuba lagi.</string>
+    <string name="downloads_no_space">Ruang telefon tidak mencukupi</string>
+    <string name="reader_to_playing">Ke ayat yang dimainkan</string>
+
+    <string-array name="hijri_months">
+        <item>Muharam</item>
+        <item>Safar</item>
+        <item>Rabiulawal</item>
+        <item>Rabiulakhir</item>
+        <item>Jamadilawal</item>
+        <item>Jamadilakhir</item>
+        <item>Rejab</item>
+        <item>Syaaban</item>
+        <item>Ramadan</item>
+        <item>Syawal</item>
+        <item>Zulkaedah</item>
+        <item>Zulhijah</item>
+    </string-array>
+
+    <string-array name="desi_months">
+        <item>Chet</item>
+        <item>Vaisakh</item>
+        <item>Jeth</item>
+        <item>Harh</item>
+        <item>Sawan</item>
+        <item>Bhadon</item>
+        <item>Assu</item>
+        <item>Katak</item>
+        <item>Maghar</item>
+        <item>Poh</item>
+        <item>Magh</item>
+        <item>Phagun</item>
+    </string-array>
+
+    <!-- Prayer tab -->
+    <string name="list_two">%1$s, %2$s</string>
+    <string name="prayer_now">Sekarang</string>
+    <string name="prayer_today">Hari ini</string>
+    <string name="prayer_previous_day">Hari sebelumnya</string>
+    <string name="prayer_next_day">Hari berikutnya</string>
+    <string name="prayer_alert_for">Makluman %1$s</string>
+    <string name="prayer_alerts_off">Pemberitahuan dimatikan</string>
+    <string name="prayer_alerts_off_hint">Ketik untuk membenarkan makluman solat</string>
+    <string name="prayer_moved">Adakah anda di tempat lain?</string>
+    <string name="prayer_moved_hint">Zon waktu telefon telah berubah. Kemas kini lokasi</string>
+    <string name="prayer_moved_finding">Mencari lokasi anda…</string>
+    <string name="prayer_saved_until">Waktu solat tersimpan hampir habis</string>
+    <string name="prayer_saved_until_hint">Waktu ada pada telefon ini hingga %1$s. Sambung ke internet untuk waktu seterusnya.</string>
+    <string name="prayer_no_times">Tanda sempang bermaksud waktu itu tiada hari ini: sejauh ini di utara atau selatan, matahari tidak terbit atau terbenam pada sesetengah hari. Sila ikut masjid terdekat.</string>
+    <string name="prayer_method_line">%1$s. Asar: %2$s</string>
+    <string name="offline_prayer_message">Sambung sekali: bulan ini dan bulan depan akan kekal di telefon anda.</string>
+
+    <!-- Monthly timetable -->
+    <string name="month_title">Jadual bulanan</string>
+    <string name="month_previous">Bulan sebelumnya</string>
+    <string name="month_next">Bulan berikutnya</string>
+    <string name="month_day">Hari</string>
+    <string name="month_hijri">Hari Hijrah</string>
+    <string name="month_sunrise">Syuruk</string>
+    <string name="month_share_title">Waktu solat, %1$s, %2$s</string>
+
+    <!-- Ramadan -->
+    <string name="ramadan_title">Ramadan %1$s</string>
+    <string name="ramadan_expected">Dijangka %1$s</string>
+    <string name="ramadan_until">lagi ke puasa pertama yang dijangka</string>
+    <string name="ramadan_day">Hari ke-%1$s</string>
+    <string name="ramadan_today">Sahur tamat %1$s, iftar %2$s</string>
+    <string name="ramadan_fast">Puasa</string>
+    <string name="ramadan_date">Tarikh</string>
+    <string name="ramadan_suhoor">Sahur tamat</string>
+    <string name="ramadan_iftar">Iftar</string>
+    <string name="ramadan_moon">Anak bulan menentukan tarikh akhir. Jika harinya berbeza di tempat anda, ubah tarikh Hijrah dalam tetapan solat.</string>
+    <string name="ramadan_partial">Waktu untuk %1$s daripada %2$s hari telah dimuatkan</string>
+
+    <!-- Prayer settings -->
+    <string name="prayer_settings_title">Tetapan solat</string>
+    <string name="settings_method">Kaedah pengiraan</string>
+    <string name="settings_method_usual">Lazim di %1$s</string>
+    <string name="settings_asr">Waktu Asar</string>
+    <string name="settings_asr_hint">Syafii, Maliki dan Hanbali memakai waktu yang lebih awal, Hanafi yang lebih lewat.</string>
+    <string name="asr_hanafi">Hanafi</string>
+    <string name="asr_shafi">Syafii</string>
+    <string name="settings_hijri">Tarikh Hijrah</string>
+    <string name="settings_hijri_today">Hari ini %1$s. Ubah jika anak bulan dilihat pada hari lain di tempat anda.</string>
+    <string name="settings_rule">Waktu musim panas di negara utara</string>
+    <string name="settings_rule_hint">Pada musim panas malam di sana tidak pernah gelap sepenuhnya, jadi Subuh dan Isyak memerlukan peraturan. Jika masjid anda memakai yang lain, pilih di sini.</string>
+    <string name="rule_recommended">Disyorkan</string>
+    <string name="rule_recommended_hint">Satu pertujuh malam</string>
+    <string name="rule_middle">Pertengahan malam</string>
+    <string name="rule_middle_hint">Isyak hingga, Subuh dari pertengahan malam</string>
+    <string name="rule_seventh">Satu pertujuh malam</string>
+    <string name="rule_seventh_hint">Isyak selepas satu pertujuh pertama, Subuh pada yang terakhir</string>
+    <string name="rule_twilight">Mengikut senja</string>
+    <string name="rule_twilight_hint">Sudut kaedah menentukan bahagian malam</string>
+    <string name="settings_alerts">Makluman</string>
+    <string name="settings_exact">Tepat pada waktunya</string>
+    <string name="settings_exact_on">Dibenarkan: makluman tiba tepat pada minitnya</string>
+    <string name="settings_exact_off">Tidak dibenarkan: makluman mungkin lewat. Ketik untuk membenarkan</string>
+    <string name="settings_test">Hantar ujian</string>
+    <string name="settings_test_hint">Semak bunyi dan kebenaran</string>
+    <string name="settings_late">Makluman lewat tiba?</string>
+    <string name="settings_late_hint">Buka tetapan bateri telefon dan benarkan aplikasi berjalan tanpa had</string>
+    <string name="exact_title">Makluman tepat pada waktu solat</string>
+    <string name="exact_message">Android meminta anda membenarkannya sendiri. Pada halaman seterusnya, hidupkan penggera dan peringatan untuk Noor Quran. Tanpanya makluman tetap tiba, tetapi mungkin lewat.</string>
+    <string name="action_not_now">Bukan sekarang</string>
+
+    <!-- Prayer alerts -->
+    <string name="alert_channel">Makluman solat</string>
+    <string name="alert_text">Telah masuk waktu %1$s di %2$s</string>
+    <string name="alert_test_title">Makluman ujian</string>
+    <string name="alert_test_text">Beginilah rupa dan bunyi makluman solat.</string>
+
+    <!-- Calculation methods -->
+    <string name="method_karachi">Universiti Sains Islam, Karachi</string>
+    <string name="method_world_league">Liga Dunia Islam</string>
+    <string name="method_umm_al_qura">Universiti Umm Al-Qura, Makkah</string>
+    <string name="method_egyptian">Pihak Berkuasa Ukur Mesir</string>
+    <string name="method_isna">Persatuan Islam Amerika Utara</string>
+    <string name="method_turkey">Diyanet, Turki</string>
+    <string name="method_dubai">Dubai (UAE)</string>
+    <string name="method_kuwait">Kuwait</string>
+    <string name="method_qatar">Qatar</string>
+    <string name="method_singapore">Singapura</string>
+    <string name="method_jakim">JAKIM, Malaysia</string>
+    <string name="method_uoif">Pertubuhan Islam Perancis</string>
+
+    <!-- From north, clockwise -->
+    <string-array name="compass_points">
+        <item>U</item>
+        <item>TL</item>
+        <item>T</item>
+        <item>TG</item>
+        <item>S</item>
+        <item>BD</item>
+        <item>B</item>
+        <item>BL</item>
+    </string-array>
+
+    <!-- Alerts, a late one and the question in the first set-up -->
+    <string name="alert_text_late">%1$s bermula pada %2$s</string>
+    <string name="setup_exact_message">Supaya setiap makluman tiba tepat pada minit solat bermula, benarkan penggera dan peringatan untuk Noor Quran di halaman seterusnya.</string>
+
+    <!-- Qibla -->
+    <string name="qibla_facing">Anda menghadap kiblat</string>
+    <string name="qibla_turn_right">Pusing ke kanan %1$s</string>
+    <string name="qibla_turn_left">Pusing ke kiri %1$s</string>
+    <string name="qibla_details">%1$s dari utara · %2$s km ke Makkah</string>
+    <string name="qibla_lay_flat">Letakkan telefon mendatar</string>
+    <string name="qibla_calibrate">Kompas kurang tepat sekarang</string>
+    <string name="qibla_calibrate_hint">Gerakkan telefon membentuk angka lapan, jauh dari logam dan magnet.</string>
+    <string name="qibla_no_compass">Telefon ini tiada kompas</string>
+    <string name="qibla_no_compass_hint">Cari arah utara dahulu. Kiblat berada pada %1$s, dikira ikut arah jam dari situ.</string>
+    <string name="qibla_sun_left">Matahari berada %1$s di kiri kiblat</string>
+    <string name="qibla_sun_right">Matahari berada %1$s di kanan kiblat</string>
+    <string name="qibla_sun_there">Matahari berada di arah kiblat</string>
+    <string name="qibla_close">Anda sangat dekat dengan Kaabah</string>
+    <string name="qibla_close_hint">Di sini sudutnya tidak tepat. Ikut papan tanda atau saf masjid.</string>
+    <string name="qibla_needs_city">Arah kiblat memerlukan lokasi</string>
+
+    <!-- Tasbeeh -->
+    <string name="dhikr_subhan_allah">Subhanallah</string>
+    <string name="dhikr_alhamdulillah">Alhamdulillah</string>
+    <string name="dhikr_allahu_akbar">Allahu Akbar</string>
+    <string name="dhikr_astaghfirullah">Astaghfirullah</string>
+    <string name="dhikr_la_ilaha">La ilaha illallah</string>
+    <string name="dhikr_durood">Selawat</string>
+    <string name="dhikr_add">+ Tambah</string>
+    <string name="dhikr_own">Zikir anda sendiri</string>
+    <string name="dhikr_text_hint">Apa yang anda mahu kira?</string>
+    <string name="dhikr_target">Sasaran</string>
+    <string name="dhikr_delete_title">Padam zikir ini?</string>
+    <string name="dhikr_delete_message">Kiraannya juga dipadam.</string>
+    <string name="tasbeeh_of">daripada %1$s</string>
+    <string name="tasbeeh_count">%1$s daripada %2$s. Ketik untuk mengira</string>
+    <string name="tasbeeh_today">Hari ini: %1$s · Pusingan: %2$s</string>
+    <string name="tasbeeh_target">Sasaran: %1$s</string>
+    <string name="tasbeeh_reset">Set semula</string>
+    <string name="tasbeeh_reset_title">Set semula kiraan?</string>
+    <string name="tasbeeh_reset_message">Kiraan hari ini kembali kepada sifar.</string>
+    <string name="tasbeeh_vibration">Getaran</string>
+    <string name="tasbeeh_vibration_hint">Pendek pada setiap kiraan, lebih lama pada sasaran</string>
+    <string name="tasbeeh_volume">Kira dengan butang kelantangan</string>
+    <string name="tasbeeh_volume_hint">Hanya semasa skrin ini dibuka</string>
+    <string name="last_seven_days">7 hari terakhir</string>
+
+    <!-- Calendar -->
+    <string name="calendar_adjust">Laraskan tarikh Hijrah</string>
+    <string name="calendar_adjust_hint">Mengikut anak bulan di tempat anda</string>
+    <string name="calendar_day_back">Undur sehari</string>
+    <string name="calendar_day_forward">Maju sehari</string>
+    <string name="calendar_events">Peristiwa %1$s</string>
+    <string name="calendar_converter">Penukar tarikh</string>
+    <string name="calendar_gregorian">Masihi</string>
+    <string name="calendar_hijri">Hijrah</string>
+    <string name="weekday_comma">%1$s, %2$s</string>
+    <string name="event_new_year">Awal Muharam</string>
+    <string name="event_ashura">Hari Asyura</string>
+    <string name="event_mawlid">Maulidur Rasul</string>
+    <string name="event_isra_miraj">Israk dan Mikraj</string>
+    <string name="event_mid_shaban">Nisfu Syaaban</string>
+    <string name="event_ramadan">Awal Ramadan</string>
+    <string name="event_laylat_al_qadr">Malam-malam Lailatul Qadar bermula</string>
+    <string name="event_eid_al_fitr">Hari Raya Aidilfitri</string>
+    <string name="event_hajj">Haji bermula</string>
+    <string name="event_arafah">Hari Arafah</string>
+    <string name="event_eid_al_adha">Hari Raya Aidiladha</string>
+
+    <!-- Daily goal -->
+    <string name="goal_each_day">Ayat setiap hari: %1$s</string>
+    <string name="goal_each_day_label">Ayat setiap hari</string>
+    <string name="goal_from_today">Sasaran baharu bermula hari ini. Hari sebelumnya kekal dengan sasarannya.</string>
+    <string name="goal_streak">Hari berturut-turut</string>
+    <string name="goal_best">Rentetan terpanjang</string>
+    <string name="goal_month">Ayat bulan ini</string>
+    <string name="goal_rule">Satu ayat dikira sekali sehari, selepas 2 saat di skrin bacaan.</string>
+
+    <!-- Shared actions -->
+    <string name="action_copy">Salin</string>
+    <string name="action_previous">Sebelumnya</string>
+    <string name="action_reset">Set semula</string>
+    <string name="action_share_text">Kongsi sebagai teks</string>
+    <string name="action_undo">Buat asal</string>
+    <string name="copied">Disalin</string>
+    <string name="position_of">%1$s daripada %2$s</string>
+    <string name="english_only_note">Maksud hadis dan doa adalah dalam bahasa Inggeris.</string>
+
+    <!-- Duas -->
+    <string name="duas_search_hint">Cari doa</string>
+    <string name="duas_search_empty">Tiada doa dengan perkataan ini. Cuba perkataan lain.</string>
+    <string name="duas_offline_message">Doa dimuat semasa sambungan pertama, kemudian kekal dalam telefon.</string>
+    <plurals name="dua_times">
+        <item quantity="other">%1$s kali</item>
+    </plurals>
+    <string name="dua_note_mark">Nota tentang sumbernya</string>
+    <string name="dua_note_title">Tentang sumbernya</string>
+    <string name="dua_counter_description">Dikira %1$s daripada %2$s. Ketik untuk mengira</string>
+
+    <!-- Dua topics -->
+    <string name="dua_topic_morning">Zikir pagi</string>
+    <string name="dua_topic_evening">Zikir petang</string>
+    <string name="dua_topic_wudu">Wuduk dan bersuci</string>
+    <string name="dua_topic_prayer">Semasa solat</string>
+    <string name="dua_topic_after_prayer">Selepas solat</string>
+    <string name="dua_topic_sleep">Tidur</string>
+    <string name="dua_topic_food">Makan dan minum</string>
+    <string name="dua_topic_travel">Perjalanan</string>
+    <string name="dua_topic_home">Rumah</string>
+    <string name="dua_topic_masjid">Masjid</string>
+    <string name="dua_topic_distress">Kesusahan dan kebimbangan</string>
+    <string name="dua_topic_forgiveness">Keampunan</string>
+    <string name="dua_topic_illness">Sakit dan penyembuhan</string>
+    <string name="dua_topic_weather">Cuaca</string>
+    <string name="dua_topic_knowledge">Ilmu</string>
+    <string name="dua_topic_parents">Ibu bapa</string>
+    <string name="dua_topic_guidance">Hidayah</string>
+    <string name="dua_topic_gratitude">Kesyukuran</string>
+    <string name="dua_topic_protection">Perlindungan</string>
+    <string name="dua_topic_dhikr">Zikir</string>
+    <string name="dua_topic_marriage">Perkahwinan dan keluarga</string>
+    <string name="dua_topic_hajj">Haji dan umrah</string>
+    <string name="dua_topic_grief">Duka dan kehilangan</string>
+    <string name="dua_topic_children">Anak-anak</string>
+    <string name="dua_topic_business">Usaha dan rezeki</string>
+    <string name="dua_topic_night_prayer">Solat malam</string>
+    <string name="dua_topic_quran">Tilawah al-Quran</string>
+
+    <!-- Hadith -->
+    <string name="hadith_count">%1$s hadis</string>
+    <string name="hadith_grade">Darjat: %1$s</string>
+    <string name="hadith_title">Hadis %1$s</string>
+    <string name="hadith_search">Cari hadis</string>
+    <string name="hadith_search_hint">Cari hadis dalam bahasa Inggeris</string>
+    <string name="hadith_jump">Pergi</string>
+    <string name="hadith_jump_hint">Ke nombor</string>
+    <string name="hadith_jump_offline">Ke nombor yang belum pernah dibuka memerlukan internet.</string>
+    <string name="hadith_missing">%2$s tiada hadis nombor %1$s.</string>
+    <string name="hadith_not_found_title">Hadis tidak ditemui</string>
+    <string name="hadith_not_found_message">Koleksi ini tiada hadis dengan nombor ini.</string>
+    <string name="hadith_offline_message">Hadis dimuat melalui internet. Halaman yang pernah dibuka kekal dalam telefon.</string>
+    <string name="hadith_page_offline">Tiada internet. Hadis ini belum pernah dibuka.</string>
+    <string name="hadith_page_failed">Hadis ini gagal dimuatkan.</string>
+
+    <!-- 99 Names -->
+    <string name="names_title">99 Nama Allah</string>
+    <string name="names_search_hint">Cari nama</string>
+    <string name="names_search_empty">Tiada nama dengan perkataan ini.</string>
+    <string name="names_offline_message">99 Nama dimuat semasa sambungan pertama, kemudian kekal dalam telefon.</string>
+    <string name="name_reference">Ke-%1$s daripada %2$s Nama Allah</string>
+
+    <!-- Saved -->
+    <string name="saved_all">Semua</string>
+    <string name="saved_ayahs">Ayat</string>
+    <string name="saved_duas">Doa</string>
+    <string name="saved_hadith">Hadis</string>
+    <string name="saved_names">Nama</string>
+    <string name="saved_kind_ayah">Ayat</string>
+    <string name="saved_kind_dua">Doa</string>
+    <string name="saved_kind_hadith">Hadis</string>
+    <string name="saved_kind_name">Nama</string>
+    <string name="saved_removed">Dibuang daripada simpanan</string>
+    <string name="saved_empty_title">Belum ada yang disimpan</string>
+    <string name="saved_empty_message">Ketik penanda pada ayat, doa, hadis atau nama untuk menyimpannya di sini.</string>
+    <string name="saved_empty_ayahs">Tiada ayat disimpan</string>
+    <string name="saved_empty_ayahs_message">Ketik ayat semasa membaca dan pilih Simpan.</string>
+    <string name="saved_empty_duas">Tiada doa disimpan</string>
+    <string name="saved_empty_duas_message">Buka doa dan ketik penanda di atas.</string>
+    <string name="saved_empty_hadith">Tiada hadis disimpan</string>
+    <string name="saved_empty_hadith_message">Buka hadis dan ketik penanda di atas.</string>
+    <string name="saved_empty_names">Tiada nama disimpan</string>
+    <string name="saved_empty_names_message">Buka salah satu 99 Nama dan ketik penanda di atas.</string>
+
+    <!-- Share as picture -->
+    <string name="share_picture">Kongsi sebagai gambar</string>
+    <string name="share_save">Simpan ke galeri</string>
+    <string name="share_save_failed">Gambar tidak dapat disimpan.</string>
+    <string name="share_square">Segi empat</string>
+    <string name="share_status">Status</string>
+    <string name="share_both">Kedua-dua</string>
+    <string name="share_arabic">Arab</string>
+    <string name="share_meaning">Maksud</string>
+    <string name="share_plain">Biasa</string>
+    <string name="share_part">%1$s · %2$s/%3$s</string>
+    <string name="share_pictures_count">Gambar %1$s daripada %2$s</string>
+    <string name="share_preview_description">Gambar %1$s daripada %2$s</string>
+
+    <!-- Zakat -->
+    <string name="zakat_by_silver">Nisab perak</string>
+    <string name="zakat_by_gold">Nisab emas</string>
+    <string name="zakat_nisab_note">Ulama berbeza pendapat sama ada nisab diukur dengan emas atau perak.</string>
+    <string name="zakat_wealth">Harta anda</string>
+    <string name="zakat_currency">Mata wang</string>
+    <string name="zakat_currency_search">Cari mata wang</string>
+    <string name="zakat_cash">Tunai dan simpanan (%1$s)</string>
+    <string name="zakat_gold">Emas (%1$s)</string>
+    <string name="zakat_silver">Perak (%1$s)</string>
+    <string name="zakat_other">Aset lain (%1$s)</string>
+    <string name="zakat_other_hint">Barang dagangan, saham, hutang orang kepada anda</string>
+    <string name="zakat_debts">Hutang yang perlu dibayar (%1$s)</string>
+    <string name="zakat_debts_hint">Yang anda berhutang dan perlu dibayar segera</string>
+    <string name="zakat_grams">Gram</string>
+    <string name="zakat_tola">Tola</string>
+    <string name="zakat_unit_grams">gram</string>
+    <string name="zakat_unit_tola">tola</string>
+    <string name="zakat_prices">Harga emas dan perak</string>
+    <string name="zakat_gold_price">Harga emas segram (%1$s)</string>
+    <string name="zakat_silver_price">Harga perak segram (%1$s)</string>
+    <string name="zakat_live_price">Kembali ke harga semasa</string>
+    <string name="zakat_prices_info">Harga pasaran dunia pada %1$s. Harga di tempat anda berbeza; anda boleh mengubahnya.</string>
+    <string name="zakat_prices_info_undated">Harga pasaran dunia. Harga di tempat anda berbeza; anda boleh mengubahnya.</string>
+    <string name="zakat_prices_loading">Memuatkan harga hari ini…</string>
+    <string name="zakat_prices_none">Belum ada harga. Taip harga emas dan perak segram di tempat anda.</string>
+    <string name="zakat_prices_no_currency">Tiada harga dalam mata wang ini. Taip harga atau pilih mata wang lain.</string>
+    <string name="zakat_prices_fallback">Ini harga tersimpan, bukan hari ini. Semak harga hari ini dan taipkannya.</string>
+    <string name="zakat_prices_old">Harga ini sudah lama. Semak harga hari ini dan taipkannya.</string>
+    <string name="zakat_due">Zakat yang wajib</string>
+    <string name="zakat_not_due">Tidak wajib zakat</string>
+    <string name="zakat_result_no_price">Taip harga untuk melihat hasilnya</string>
+    <string name="zakat_net">Harta bersih: %1$s</string>
+    <string name="zakat_result_details">Harta bersih %1$s · Nisab %2$s (%3$s)</string>
+    <string name="zakat_rate">%1$s%% daripada harta bersih anda</string>
+    <string name="zakat_below_nisab">Di bawah nisab. Jika mencapainya, zakat ialah %1$s%% daripada harta bersih.</string>
+    <string name="zakat_year_note">Zakat wajib apabila harta anda kekal melebihi nisab selama setahun hijrah penuh.</string>
+    <string name="zakat_scholar_note">Untuk keadaan anda sendiri, tanyalah seorang ulama.</string>
+    <string name="zakat_private_note">Apa yang anda taip di sini kekal dalam telefon ini: tidak dihantar, disandarkan atau dikongsi.</string>
+    <string name="zakat_clear">Kosongkan semua</string>
+    <string name="zakat_clear_title">Kosongkan semua yang ditaip?</string>
+    <string name="zakat_clear_message">Jumlah dan harga yang anda taip dipadam daripada telefon ini.</string>
+
+    <!-- Counts -->
+    <plurals name="dua_count">
+        <item quantity="other">%1$s doa</item>
+    </plurals>
+    <plurals name="saved_count">
+        <item quantity="other">%1$s disimpan</item>
+    </plurals>
+    <plurals name="share_saved">
+        <item quantity="other">%1$s gambar disimpan ke galeri</item>
+    </plurals>
+
+    <!-- N8: share, settings, sources -->
+    <string name="share_many_title">Teks panjang</string>
+    <string name="share_many_message">Perlu %1$s gambar. Teks penuh dengan rujukannya mungkin lebih mudah dibaca.</string>
+    <string name="share_all_pictures">Kongsi semua gambar</string>
+
+    <!-- Settings -->
+    <string name="settings_section_app">Aplikasi</string>
+    <string name="settings_language">Bahasa aplikasi</string>
+    <string name="settings_storage">Storan</string>
+    <string name="settings_storage_audio">Bacaan</string>
+    <string name="settings_storage_quran">Al-Quran luar talian</string>
+    <string name="settings_storage_texts">Teks lain yang disimpan</string>
+    <string name="settings_counting">Mengira…</string>
+    <string name="settings_clear_texts">Kosongkan teks yang disimpan</string>
+    <string name="settings_clear_texts_hint">Hadis, tafsir, maksud perkataan, doa dan 99 Nama</string>
+    <string name="settings_clear_title">Kosongkan teks yang disimpan?</string>
+    <string name="settings_clear_message">Teks dimuatkan semula dengan internet apabila dibuka. Item disimpan, bacaan terakhir, sasaran, kiraan tasbih, Al-Quran luar talian dan muat turun kekal.</string>
+    <string name="settings_cleared">Teks yang disimpan telah dikosongkan</string>
+    <string name="settings_section_about">Perihal</string>
+    <string name="settings_share_app">Kongsi aplikasi</string>
+    <string name="settings_share_app_text">Noor Quran: Al-Quran dengan terjemahan dan bacaan, waktu solat, kiblat dan banyak lagi. %1$s</string>
+    <string name="settings_rate">Nilai aplikasi</string>
+    <string name="settings_feedback">Hantar maklum balas</string>
+    <string name="settings_feedback_subject">Maklum balas Noor Quran</string>
+    <string name="settings_feedback_body">\n\n—\nAplikasi: %1$s\nAndroid: %2$s\nTelefon: %3$s</string>
+    <string name="settings_no_app">Tiada aplikasi dalam telefon ini yang boleh membukanya.</string>
+    <string name="settings_privacy">Dasar privasi</string>
+    <string name="settings_terms">Terma penggunaan</string>
+    <string name="settings_credits">Sumber dan penghargaan</string>
+    <string name="settings_credits_hint">Teks Al-Quran, terjemahan, bacaan, fon</string>
+    <string name="settings_version">Versi %1$s (%2$s)</string>
+
+    <!-- Sources and credits -->
+    <string name="credits_quran">Teks Al-Quran</string>
+    <string name="credits_quran_body">Daripada Tanzil.net, di bawah lesen Creative Commons Atribusi 3.0. Ia dipaparkan tepat seperti asalnya: tiada satu huruf pun diubah.</string>
+    <string name="credits_translations">Terjemahan</string>
+    <string name="credits_translations_body">Melalui UmmahAPI, yang menyebut quran.com sebagai sumbernya. API menamakannya begini; bagi kebanyakannya hanya bahasanya. Terjemahan Urdu ialah karya Maududi, dikenal pasti dengan membandingkannya dengan quran.com.</string>
+    <string name="credits_tafsir">Tafsir</string>
+    <string name="credits_through_api">Melalui UmmahAPI, dengan nama berikut:</string>
+    <string name="credits_recitations">Bacaan</string>
+    <string name="credits_recitations_body">Dibacakan oleh qari yang dinamakan dalam Dengar. Pautan datang melalui UmmahAPI; failnya di laman berikut:</string>
+    <string name="credits_hadith">Hadis</string>
+    <string name="credits_hadith_body">Arab dan Inggeris melalui UmmahAPI, yang menyebut sumber ini. Penterjemah setiap koleksi tidak dinamakan.</string>
+    <string name="credits_duas_names">Doa dan 99 Nama</string>
+    <string name="credits_duas_names_body">Melalui UmmahAPI. Setiap doa memaparkan sumber yang diberikannya. Bagi nama-nama, ia menyatakan: diambil daripada Al-Quran dan hadis sahih.</string>
+    <string name="credits_service_body">Waktu solat, tarikh Hijrah, harga emas dan perak serta semua teks di atas datang melalui perkhidmatan percuma ini. Arah kiblat dikira dalam telefon.</string>
+    <string name="credits_cities">Bandar</string>
+    <string name="credits_cities_body">Koordinat dan zon waktu senarai bandar disemak dengan GeoNames.</string>
+    <string name="credits_fonts">Fon</string>
+    <string name="credits_fonts_body">Kelima-limanya fon percuma di bawah SIL Open Font License 1.1.</string>
+    <string name="credits_libraries">Pustaka sumber terbuka</string>
+    <string name="credits_libraries_body">Aplikasi ini dibina dengan pustaka berikut, di bawah lesennya:</string>
+    <string name="credits_show_licence">Tunjukkan teks lesen</string>
+    <string name="credits_hide_licence">Sembunyikan teks lesen</string>
+</resources>

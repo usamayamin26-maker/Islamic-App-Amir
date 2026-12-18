@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One amount: its label, the field, and for a price the way back to the market's. Used several times in one screen, so the switch or field keeps no saved state of its own (it comes from the data). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_8sdp"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/field_label"
+        style="@style/Text.Noor.RowTitle"
+        android:layout_width="match_parent"
+        android:labelFor="@id/field_input"
+        android:textSize="@dimen/_11ssp"
+        tools:text="Cash and savings (PKR)" />
+
+    <EditText
+        android:id="@+id/field_input"
+        android:saveEnabled="false"
+        style="@style/Text.Noor.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:autofillHints=""
+        android:background="@drawable/shape_search_field"
+        tools:hint="0"
+        android:imeOptions="actionNext|flagNoExtractUi"
+        android:inputType="numberDecimal"
+        android:maxLines="1"
+        android:minHeight="@dimen/_40sdp"
+        android:paddingHorizontal="@dimen/_12sdp"
+        android:textColor="@color/text_primary"
+        android:textDirection="locale" />
+
+    <TextView
+        android:id="@+id/field_hint"
+        style="@style/Text.Noor.Secondary"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:visibility="gone"
+        tools:text="Trade goods, shares, money owed to you"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/field_link"
+        style="@style/Widget.NoorQuran.SectionAction"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:text="@string/zakat_live_price"
+        android:visibility="gone"
+        tools:visibility="visible" />
+</LinearLayout>

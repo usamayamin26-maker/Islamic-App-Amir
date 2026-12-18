@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing typed here leaves the phone: only the gold and silver prices are fetched. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_inner_header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingBottom="@dimen/_20sdp">
+
+            <com.jhw.noorquran.presentation.components.SegmentedControl
+                android:id="@+id/nisab_choice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                style="@style/Text.Noor.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="@string/zakat_nisab_note" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NoorQuran.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                app:cardBackgroundColor="@color/brand">
+
+                <LinearLayout
+                    android:id="@+id/result"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_14sdp">
+
+                    <TextView
+                        android:id="@+id/result_label"
+                        style="@style/Text.Noor"
+                        android:layout_width="match_parent"
+                        android:textColor="@color/on_brand_soft"
+                        tools:text="Zakat due" />
+
+                    <TextView
+                        android:id="@+id/result_amount"
+                        style="@style/Text.Noor"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_40sdp"
+                        android:fontFamily="@font/manrope_bold"
+                        android:gravity="center_vertical|start"
+                        android:maxLines="1"
+                        android:textColor="@color/on_brand"
+                        android:textSize="@dimen/_26ssp"
+                        app:autoSizeMaxTextSize="@dimen/_26ssp"
+                        app:autoSizeMinTextSize="@dimen/_12ssp"
+                        app:autoSizeTextType="uniform"
+                        tools:text="Rs 27,587" />
+
+                    <TextView
+                        android:id="@+id/result_details"
+                        style="@style/Text.Noor"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:textColor="@color/on_brand"
+                        android:textSize="@dimen/_10ssp"
+                        tools:text="Net wealth Rs 1,103,466 · nisab Rs 228,415" />
+
+                    <TextView
+                        android:id="@+id/result_rate"
+                        style="@style/Text.Noor"
+                        android:layout_width="match_parent"
+                        android:textColor="@color/on_brand_soft"
+                        android:textSize="@dimen/_10ssp"
+                        tools:text="2.5% of net wealth" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:text="@string/zakat_wealth" />
+
+            <LinearLayout
+                android:id="@+id/currency_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:background="@drawable/shape_row_single"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/_42sdp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/_12sdp">
+
+                <TextView
+                    style="@style/Text.Noor.RowTitle"
+                    android:layout_width="wrap_content"
+                    android:text="@string/zakat_currency" />
+
+                <TextView
+                    android:id="@+id/currency_value"
+                    style="@style/Text.Noor.Body"
+                    android:layout_width="0dp"
+                    android:layout_marginHorizontal="@dimen/_8sdp"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:textAlignment="viewEnd"
+                    tools:text="PKR · Pakistani Rupee" />
+
+                <ImageView
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron"
+                    app:tint="@color/chevron" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/cash"
+                layout="@layout/view_zakat_field" />
+
+            <com.jhw.noorquran.presentation.components.SegmentedControl
+                android:id="@+id/unit_choice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp" />
+
+            <include
+                android:id="@+id/gold"
+                layout="@layout/view_zakat_field" />
+
+            <include
+                android:id="@+id/silver"
+                layout="@layout/view_zakat_field" />
+
+            <include
+                android:id="@+id/other"
+                layout="@layout/view_zakat_field" />
+
+            <include
+                android:id="@+id/debts"
+                layout="@layout/view_zakat_field" />
+
+            <TextView
+                style="@style/Text.Noor.Section"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:text="@string/zakat_prices" />
+
+            <TextView
+                android:id="@+id/prices_info"
+                style="@style/Text.Noor.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_2sdp"
+                tools:text="World market prices of 18 Dec 2026. Prices where you live differ: you can change them." />
+
+            <TextView
+                android:id="@+id/prices_warning"
+                style="@style/Text.Noor"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:background="@drawable/shape_row_amber_fill"
+                android:padding="@dimen/_8sdp"
+                android:textColor="@color/on_accent_soft"
+                android:visibility="gone"
+                tools:text="These prices are old. Check today's prices and type them in."
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/prices_retry_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ProgressBar
+                    android:id="@+id/prices_progress"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:indeterminateTint="@color/brand" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/prices_retry"
+                    style="@style/Widget.NoorQuran.Button.Small.Soft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_try_again" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/gold_price"
+                layout="@layout/view_zakat_field" />
+
+            <include
+                android:id="@+id/silver_price"
+                layout="@layout/view_zakat_field" />
+
+            <TextView
+                style="@style/Text.Noor.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:text="@string/zakat_year_note" />
+
+            <TextView
+                style="@style/Text.Noor.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="@string/zakat_scholar_note" />
+
+            <TextView
+                style="@style/Text.Noor.Secondary"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="@string/zakat_private_note" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/clear_all"
+                style="@style/Widget.NoorQuran.Button.Small.Soft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:text="@string/zakat_clear" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

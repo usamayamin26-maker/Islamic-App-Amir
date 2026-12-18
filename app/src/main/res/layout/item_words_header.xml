@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Text.Noor.Ayah"
+    android:layout_width="match_parent"
+    android:hyphenationFrequency="none"
+    android:paddingHorizontal="@dimen/_4sdp"
+    android:paddingTop="@dimen/_4sdp"
+    android:paddingBottom="@dimen/_12sdp"
+    android:textAlignment="center"
+    android:textSize="@dimen/_23ssp" />

@@ -1,0 +1,694 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="action_back">Atrás</string>
+    <string name="action_done">Listo</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_skip">Omitir</string>
+    <string name="action_next">Siguiente</string>
+    <string name="action_start">Empezar</string>
+    <string name="action_more">Más</string>
+    <string name="action_try_again">Reintentar</string>
+    <string name="action_clear">Borrar</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_play">Reproducir</string>
+    <string name="action_share">Compartir</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_unsave">Quitar de guardados</string>
+
+    <!-- Tabs -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_quran">Corán</string>
+    <string name="nav_prayer">Oración</string>
+    <string name="nav_listen">Escuchar</string>
+    <string name="nav_more">Más</string>
+
+    <!-- Language -->
+    <string name="language_title">Elige el idioma</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_read_title">Lee, escucha, comprende</string>
+    <string name="onboarding_read_text">El Corán con 12 traducciones, significado de palabras y tafsir. Las suras que abres quedan en el teléfono para leer sin conexión.</string>
+    <string name="onboarding_prayer_title">Cada oración a su hora</string>
+    <string name="onboarding_prayer_text">Horarios precisos para tu ciudad, un aviso en cada oración y la alquibla desde cualquier lugar.</string>
+    <string name="onboarding_goal_title">Un poco cada día</string>
+    <string name="onboarding_goal_text">Fija una meta diaria, cuenta tu tasbih y continúa justo donde lo dejaste.</string>
+
+    <!-- Location and alerts -->
+    <string name="setup_title">Configurar los horarios</string>
+    <string name="setup_intro">Los horarios de oración y la alquibla dependen de dónde estés.</string>
+    <string name="setup_location_title">Tu ubicación</string>
+    <string name="setup_location_hint">Para los horarios y la alquibla</string>
+    <string name="setup_location_set">Horarios fijados para esta ciudad</string>
+    <string name="setup_use_gps">Usar GPS</string>
+    <string name="setup_found">Encontrada</string>
+    <string name="setup_city_title">O elige una ciudad</string>
+    <string name="setup_city_hint">No necesita permiso</string>
+    <string name="setup_alerts_title">Avisos de oración</string>
+    <string name="setup_alerts_hint">Uno al comienzo de cada oración</string>
+    <string name="setup_allow">Permitir</string>
+    <string name="setup_allowed">Permitido</string>
+    <string name="setup_open">Abrir Noor Quran</string>
+    <string name="permission_location_title">La ubicación está desactivada para esta app</string>
+    <string name="permission_location_message">Abre Ajustes, luego Permisos, y permite la ubicación. Basta con una ubicación aproximada. También puedes elegir una ciudad de la lista.</string>
+    <string name="permission_alerts_title">Los avisos están desactivados</string>
+    <string name="permission_alerts_message">Abre Ajustes, luego Notificaciones, y permítelas para saber cuándo empieza cada oración.</string>
+    <string name="permission_open_settings">Abrir ajustes</string>
+
+    <!-- City -->
+    <string name="city_title">Elige la ciudad</string>
+    <string name="city_search_hint">Buscar ciudad</string>
+    <string name="city_use_location">Usar mi ubicación</string>
+    <string name="city_use_location_hint">Pide permiso una vez</string>
+    <string name="city_list_title">Ciudades</string>
+    <string name="city_not_found_title">Ciudad no encontrada</string>
+    <string name="city_not_found_message">Usa tu ubicación o elige la ciudad grande más cercana: los horarios varían uno o dos minutos.</string>
+    <string name="location_off">La ubicación está apagada. Actívala o elige una ciudad.</string>
+    <string name="location_not_found">No se encontró tu ubicación. Reintenta o elige una ciudad.</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Amanecer</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Magrib</string>
+    <string name="prayer_isha">Isha</string>
+
+    <!-- Home. %1$s a prayer, %2$s its time -->
+    <string name="home_next_at">%1$s a las %2$s</string>
+    <string name="home_no_city">Sin ciudad</string>
+    <string name="home_needs_city">Falta un lugar</string>
+    <string name="home_choose_city">Elige tu ciudad</string>
+    <string name="home_times_offline">Sin internet, faltan horarios</string>
+    <string name="home_times_failed">No se cargaron los horarios</string>
+    <string name="home_continue_reading">Seguir leyendo</string>
+    <string name="home_last_read">%1$s, aleya %2$s</string>
+    <string name="home_every_day">Cada día</string>
+    <string name="home_all_tools">Todas</string>
+    <string name="home_ayah_of_day">Aleya del día</string>
+    <string name="home_dua_of_day">Dua del día</string>
+    <string name="home_hadith_of_day">Hadiz del día</string>
+    <string name="goal_progress">%1$s de %2$s aleyas hoy</string>
+    <string name="goal_left">Faltan %1$s para tu meta</string>
+    <string name="goal_reached">Meta alcanzada</string>
+
+    <!-- More -->
+    <string name="tool_qibla">Alquibla</string>
+    <string name="tool_qibla_hint">Encuentra la dirección</string>
+    <string name="tool_duas">Duas</string>
+    <string name="tool_duas_hint">127 en 27 temas</string>
+    <string name="tool_hadith">Hadiz</string>
+    <string name="tool_hadith_hint">10 colecciones</string>
+    <string name="tool_names">99 Nombres</string>
+    <string name="tool_names_hint">Asma ul Husna</string>
+    <string name="tool_tasbeeh">Tasbih</string>
+    <string name="tool_tasbeeh_hint">Contador digital</string>
+    <string name="tool_calendar">Calendario</string>
+    <string name="tool_calendar_hint">Hiyri y desi</string>
+    <string name="tool_ramadan">Ramadán</string>
+    <string name="tool_ramadan_hint">Suhur e iftar</string>
+    <string name="tool_zakat">Zakat</string>
+    <string name="tool_zakat_hint">Calculadora</string>
+    <string name="tool_saved">Guardado</string>
+    <string name="tool_saved_hint">Aleya, dua, hadiz</string>
+    <string name="tool_goal">Meta diaria</string>
+    <string name="tool_goal_hint">%1$s de %2$s aleyas</string>
+
+    <!-- No internet and errors -->
+    <string name="offline_banner">Sin internet. Se muestra lo guardado.</string>
+    <string name="offline_title">Sin conexión a internet</string>
+    <string name="offline_home_message">La aleya, el dua y el hadiz del día aún no están en tu teléfono. Conéctate una vez y se quedan aquí.</string>
+    <string name="error_title">No se pudo cargar</string>
+    <string name="error_message">El servicio no responde ahora. Inténtalo en un momento.</string>
+
+    <!-- Exit sheet -->
+    <string name="exit_title">¿Cerrar Noor Quran?</string>
+    <string name="exit_message">Tu lugar en el Corán y tu meta diaria están guardados.</string>
+    <string name="exit_stay">Quedarme</string>
+    <string name="exit_confirm">Cerrar</string>
+
+    <!-- Quran -->
+    <string name="quran_surah">Suras</string>
+    <string name="quran_juz">Juz</string>
+    <string name="quran_saved">Guardados</string>
+    <string name="quran_search_hint">Nombre o número de la sura</string>
+    <string name="quran_search_ayahs">Buscar en las aleyas</string>
+    <string name="quran_no_surah_title">No hay tal sura</string>
+    <string name="quran_no_surah_message">Prueba el nombre en inglés, en árabe o un número del 1 al 114.</string>
+    <string name="quran_nothing_saved_title">Aún no hay nada guardado</string>
+    <string name="quran_nothing_saved_message">Toca una aleya al leer y elige Guardar.</string>
+    <string name="quran_offline_message">Conéctate una vez. Lo que abras se queda en el teléfono.</string>
+    <string name="place_makkah">La Meca</string>
+    <string name="place_madinah">Medina</string>
+    <string name="ayah_count">%1$s aleyas</string>
+    <string name="juz_title">Juz %1$s</string>
+    <string name="juz_starts">Empieza en %1$s</string>
+
+    <!-- Reader -->
+    <string name="reader_settings">Ajustes de lectura</string>
+    <string name="reader_by_ayah">Por aleyas</string>
+    <string name="reader_page_view">Página</string>
+    <string name="reader_light">Claro</string>
+    <string name="reader_sepia">Sepia</string>
+    <string name="reader_dark">Oscuro</string>
+    <string name="reader_arabic_size">Tamaño del árabe</string>
+    <string name="reader_translation_missing">Esta traducción aún no está en el teléfono. Conéctate para cargarla.</string>
+    <string name="reader_next">Siguiente: %1$s</string>
+    <string name="reader_previous">Anterior: %1$s</string>
+    <string name="ayah_saved">Guardada</string>
+    <string name="ayah_play">Reproducir desde aquí</string>
+    <string name="ayah_copy">Copiar con referencia</string>
+    <string name="ayah_copied">Copiado</string>
+    <string name="ayah_share">Compartir como imagen</string>
+    <string name="ayah_next">Aleya siguiente</string>
+    <string name="ayah_previous">Aleya anterior</string>
+
+    <!-- Whole Quran on the phone -->
+    <string name="download_title">Todo el Corán sin conexión</string>
+    <string name="download_progress">%1$s de %2$s suras en el teléfono</string>
+    <string name="download_done">Todas las suras están en el teléfono con esta traducción</string>
+    <string name="download_waiting">Esperando Internet. Ya hay %1$s de %2$s suras.</string>
+    <string name="download_failed">Se detuvo en %1$s de %2$s suras. Inicia de nuevo para continuar.</string>
+
+    <!-- Translations -->
+    <string name="translations_title">Traducciones</string>
+    <string name="translation_first">Primera</string>
+    <string name="translation_second">Segunda</string>
+    <string name="translation_none">Ninguna</string>
+    <string name="translation_none_hint">Solo la primera bajo cada aleya</string>
+
+    <!-- Word by word and tafsir -->
+    <string name="words_title">Palabra por palabra</string>
+    <string name="tafsir_title">Tafsir</string>
+    <string name="tafsir_ibn_kathir">Ibn Kathir</string>
+    <string name="tafsir_maarif">Ma\'arif al-Qur\'an</string>
+    <string name="tafsir_muyassar">Al-Muyassar</string>
+    <string name="tafsir_note">Para aprender. Para dictámenes religiosos, consulta a un sabio.</string>
+    <string name="tafsir_empty_title">No hay texto para esta aleya</string>
+    <string name="tafsir_empty_message">Prueba otro tafsir arriba.</string>
+
+    <!-- Search -->
+    <string name="search_hint">Una palabra o frase</string>
+    <plurals name="search_count">
+        <item quantity="one">%1$s resultado</item>
+        <item quantity="many">%1$s resultados</item>
+        <item quantity="other">%1$s resultados</item>
+    </plurals>
+    <string name="search_count_most">Los primeros %1$s resultados</string>
+    <string name="search_recent">Búsquedas recientes</string>
+    <string name="search_recent_clear">Borrar todo</string>
+    <string name="search_recent_delete">Quitar de búsquedas recientes</string>
+    <string name="search_start_title">Busca en el Corán y los hadices</string>
+    <string name="search_start_message">En el Corán: tu primera traducción, el árabe y su transliteración. Hadices: en inglés.</string>
+    <string name="search_empty_title">Sin resultados</string>
+    <string name="search_empty_message">Prueba con una sola palabra u otra grafía.</string>
+    <string name="search_empty_arabic">El árabe sin vocales solo se encuentra en las suras que ya están en el teléfono. Guarda todo el Corán en los ajustes de lectura para buscar en todo.</string>
+    <string name="search_offline_message">La búsqueda necesita Internet.</string>
+
+    <!-- Audio -->
+    <string name="action_download">Descargar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="player_channel">Recitación</string>
+    <string name="audio_pause">Pausa</string>
+    <string name="audio_stop">Detener</string>
+    <string name="audio_previous">Anterior</string>
+    <string name="audio_next">Siguiente</string>
+    <string name="audio_repeat">Repetir</string>
+    <string name="audio_speed">Velocidad</string>
+    <string name="audio_speed_value">%1$sx</string>
+    <string name="audio_position">Posición</string>
+    <string name="audio_error_missing">Este recitador no tiene audio aquí. Elige otro recitador.</string>
+    <string name="audio_error_offline">Sin internet. Sigue cuando haya conexión.</string>
+    <string name="audio_error">El audio no se cargó. Toca reproducir para reintentar.</string>
+    <string name="audio_continue">Continuar con la sura siguiente</string>
+    <string name="sleep_title">Temporizador de apagado</string>
+    <string name="sleep_off">Desactivado</string>
+    <string name="sleep_minutes">%1$s minutos</string>
+    <string name="sleep_end">Fin de la sura</string>
+    <string name="sleep_left">Se detiene en %1$s min</string>
+    <string name="reciter_label">Recitador</string>
+    <string name="reciters_title">Recitadores</string>
+    <string name="reciters_ayah_title">Recitadores, por aleya</string>
+    <string name="reciter_whole_only">solo suras completas</string>
+    <string name="style_murattal">Murattal</string>
+    <string name="style_mujawwad">Muyawwad</string>
+    <string name="listen_offline_message">Conéctate una vez para cargar las suras y los recitadores. Las suras descargadas suenan luego sin internet.</string>
+    <string name="downloads_title">Descargas</string>
+    <string name="downloads_empty_title">Aún no hay descargas</string>
+    <string name="downloads_empty_message">Toca la flecha junto a una sura en Escuchar.</string>
+    <string name="downloads_used">En este teléfono: %1$s</string>
+    <string name="downloads_wifi">Solo con Wi-Fi</string>
+    <string name="downloads_wifi_hint">Una sura larga puede pasar de 200 MB.</string>
+    <string name="downloads_ask_title">¿Descargar %1$s?</string>
+    <string name="downloads_ask_message">%1$s\n%2$s</string>
+    <string name="downloads_ask_wifi">Empieza cuando el teléfono tenga Wi-Fi.</string>
+    <string name="downloads_delete_title">¿Eliminar %1$s?</string>
+    <string name="downloads_delete_message">Puedes seguir escuchando con internet o descargarla otra vez.</string>
+    <string name="downloads_done">Descargada</string>
+    <string name="downloads_waiting">En espera</string>
+    <string name="downloads_waiting_wifi">Esperando Wi-Fi</string>
+    <string name="downloads_waiting_internet">Esperando internet</string>
+    <string name="downloads_progress">%1$s de %2$s</string>
+    <string name="downloads_failed">Ha fallado. Toca para reintentar.</string>
+    <string name="downloads_no_space">No hay espacio suficiente en el teléfono</string>
+    <string name="reader_to_playing">A la aleya que suena</string>
+
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi al-Thani</item>
+        <item>Jumada al-Ula</item>
+        <item>Jumada al-Ajira</item>
+        <item>Rayab</item>
+        <item>Shabán</item>
+        <item>Ramadán</item>
+        <item>Shawwal</item>
+        <item>Dhul Qada</item>
+        <item>Dhul Hiyya</item>
+    </string-array>
+
+    <string-array name="desi_months">
+        <item>Chet</item>
+        <item>Vaisakh</item>
+        <item>Jeth</item>
+        <item>Harh</item>
+        <item>Sawan</item>
+        <item>Bhadon</item>
+        <item>Assu</item>
+        <item>Katak</item>
+        <item>Maghar</item>
+        <item>Poh</item>
+        <item>Magh</item>
+        <item>Phagun</item>
+    </string-array>
+
+    <!-- Prayer tab -->
+    <string name="list_two">%1$s, %2$s</string>
+    <string name="prayer_now">Ahora</string>
+    <string name="prayer_today">Hoy</string>
+    <string name="prayer_previous_day">Día anterior</string>
+    <string name="prayer_next_day">Día siguiente</string>
+    <string name="prayer_alert_for">Aviso de %1$s</string>
+    <string name="prayer_alerts_off">Las notificaciones están desactivadas</string>
+    <string name="prayer_alerts_off_hint">Toca para permitir los avisos de oración</string>
+    <string name="prayer_moved">¿Estás en otro lugar?</string>
+    <string name="prayer_moved_hint">El teléfono tiene ahora otra zona horaria. Actualizar ubicación</string>
+    <string name="prayer_moved_finding">Buscando tu ubicación…</string>
+    <string name="prayer_saved_until">Los horarios guardados terminan pronto</string>
+    <string name="prayer_saved_until_hint">Están en este teléfono hasta el %1$s. Conéctate a internet para obtener los siguientes.</string>
+    <string name="prayer_no_times">Un guion significa que hoy no existe esa hora: tan al norte o al sur, algunos días el sol no sale o no se pone. Sigue la mezquita más cercana.</string>
+    <string name="prayer_method_line">%1$s. Asr: %2$s</string>
+    <string name="offline_prayer_message">Conéctate una vez: este mes y el siguiente quedarán en tu teléfono.</string>
+
+    <!-- Monthly timetable -->
+    <string name="month_title">Horario mensual</string>
+    <string name="month_previous">Mes anterior</string>
+    <string name="month_next">Mes siguiente</string>
+    <string name="month_day">Día</string>
+    <string name="month_hijri">Día de la Hégira</string>
+    <string name="month_sunrise">Sol</string>
+    <string name="month_share_title">Horarios de oración, %1$s, %2$s</string>
+
+    <!-- Ramadan -->
+    <string name="ramadan_title">Ramadán %1$s</string>
+    <string name="ramadan_expected">Previsto: %1$s</string>
+    <string name="ramadan_until">para el primer ayuno previsto</string>
+    <string name="ramadan_day">Día %1$s</string>
+    <string name="ramadan_today">Fin del suhur %1$s, iftar %2$s</string>
+    <string name="ramadan_fast">Ayuno</string>
+    <string name="ramadan_date">Fecha</string>
+    <string name="ramadan_suhoor">Fin del suhur</string>
+    <string name="ramadan_iftar">Iftar</string>
+    <string name="ramadan_moon">La luna decide la fecha final. Si donde vives es otro día, cambia la fecha de la Hégira en los ajustes de oración.</string>
+    <string name="ramadan_partial">Horarios de %1$s de %2$s días cargados</string>
+
+    <!-- Prayer settings -->
+    <string name="prayer_settings_title">Ajustes de oración</string>
+    <string name="settings_method">Método de cálculo</string>
+    <string name="settings_method_usual">Habitual en %1$s</string>
+    <string name="settings_asr">Hora de Asr</string>
+    <string name="settings_asr_hint">Shafí, malikí y hanbalí usan la hora más temprana; hanafí, la más tardía.</string>
+    <string name="asr_hanafi">Hanafí</string>
+    <string name="asr_shafi">Shafí</string>
+    <string name="settings_hijri">Fecha de la Hégira</string>
+    <string name="settings_hijri_today">Hoy es %1$s. Muévela si donde vives la luna se vio otro día.</string>
+    <string name="settings_rule">Horarios de verano en países del norte</string>
+    <string name="settings_rule_hint">En verano la noche allí nunca es del todo oscura, así que Fajr e Isha necesitan una regla. Si tu mezquita usa otra, elígela aquí.</string>
+    <string name="rule_recommended">Recomendada</string>
+    <string name="rule_recommended_hint">El séptimo de la noche</string>
+    <string name="rule_middle">Mitad de la noche</string>
+    <string name="rule_middle_hint">Isha hasta la mitad de la noche, Fajr desde ella</string>
+    <string name="rule_seventh">Séptimo de la noche</string>
+    <string name="rule_seventh_hint">Isha tras el primer séptimo, Fajr en el último</string>
+    <string name="rule_twilight">Según el crepúsculo</string>
+    <string name="rule_twilight_hint">El ángulo del método decide la parte de la noche</string>
+    <string name="settings_alerts">Avisos</string>
+    <string name="settings_exact">A la hora exacta</string>
+    <string name="settings_exact_on">Permitido: los avisos llegan al minuto exacto</string>
+    <string name="settings_exact_off">No permitido: los avisos pueden llegar tarde. Toca para permitirlo</string>
+    <string name="settings_test">Enviar una prueba</string>
+    <string name="settings_test_hint">Comprueba el sonido y el permiso</string>
+    <string name="settings_late">¿Los avisos llegan tarde?</string>
+    <string name="settings_late_hint">Abre los ajustes de batería del teléfono y deja que la app funcione sin restricciones</string>
+    <string name="exact_title">Avisos a la hora exacta de la oración</string>
+    <string name="exact_message">Android pide que lo permitas tú. En la página siguiente, activa alarmas y recordatorios para Noor Quran. Sin ello los avisos llegan igual, pero pueden retrasarse.</string>
+    <string name="action_not_now">Ahora no</string>
+
+    <!-- Prayer alerts -->
+    <string name="alert_channel">Avisos de oración</string>
+    <string name="alert_text">Es la hora de %1$s en %2$s</string>
+    <string name="alert_test_title">Aviso de prueba</string>
+    <string name="alert_test_text">Así se ve y suena un aviso de oración.</string>
+
+    <!-- Calculation methods -->
+    <string name="method_karachi">Universidad de Ciencias Islámicas, Karachi</string>
+    <string name="method_world_league">Liga Mundial Musulmana</string>
+    <string name="method_umm_al_qura">Universidad Umm al-Qura, La Meca</string>
+    <string name="method_egyptian">Autoridad General de Topografía de Egipto</string>
+    <string name="method_isna">Sociedad Islámica de Norteamérica</string>
+    <string name="method_turkey">Diyanet, Turquía</string>
+    <string name="method_dubai">Dubái</string>
+    <string name="method_kuwait">Kuwait</string>
+    <string name="method_qatar">Catar</string>
+    <string name="method_singapore">Singapur</string>
+    <string name="method_jakim">JAKIM, Malasia</string>
+    <string name="method_uoif">Organizaciones Islámicas de Francia</string>
+
+    <!-- From north, clockwise -->
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NE</item>
+        <item>E</item>
+        <item>SE</item>
+        <item>S</item>
+        <item>SO</item>
+        <item>O</item>
+        <item>NO</item>
+    </string-array>
+
+    <!-- Alerts, a late one and the question in the first set-up -->
+    <string name="alert_text_late">%1$s comenzó a las %2$s</string>
+    <string name="setup_exact_message">Para que cada aviso llegue en el minuto exacto en que empieza la oración, permite las alarmas y recordatorios de Noor Quran en la página siguiente.</string>
+
+    <!-- Qibla -->
+    <string name="qibla_facing">Estás mirando hacia la alquibla</string>
+    <string name="qibla_turn_right">Gira %1$s a la derecha</string>
+    <string name="qibla_turn_left">Gira %1$s a la izquierda</string>
+    <string name="qibla_details">%1$s desde el norte · %2$s km hasta La Meca</string>
+    <string name="qibla_lay_flat">Pon el teléfono en horizontal</string>
+    <string name="qibla_calibrate">La brújula no es fiable ahora</string>
+    <string name="qibla_calibrate_hint">Mueve el teléfono dibujando un ocho, lejos de metales e imanes.</string>
+    <string name="qibla_no_compass">Este teléfono no tiene brújula</string>
+    <string name="qibla_no_compass_hint">Busca primero el norte. La alquibla está a %1$s, contando desde ahí en el sentido del reloj.</string>
+    <string name="qibla_sun_left">El sol está %1$s a la izquierda de la alquibla</string>
+    <string name="qibla_sun_right">El sol está %1$s a la derecha de la alquibla</string>
+    <string name="qibla_sun_there">El sol está en la dirección de la alquibla</string>
+    <string name="qibla_close">Estás muy cerca de la Kaaba</string>
+    <string name="qibla_close_hint">Aquí el ángulo no es exacto. Sigue las señales o las filas de la mezquita.</string>
+    <string name="qibla_needs_city">La alquibla necesita un lugar</string>
+
+    <!-- Tasbeeh -->
+    <string name="dhikr_subhan_allah">SubhanAllah</string>
+    <string name="dhikr_alhamdulillah">Alhamdulillah</string>
+    <string name="dhikr_allahu_akbar">Allahu Akbar</string>
+    <string name="dhikr_astaghfirullah">Astaghfirullah</string>
+    <string name="dhikr_la_ilaha">La ilaha illallah</string>
+    <string name="dhikr_durood">Salawat</string>
+    <string name="dhikr_add">+ Añadir</string>
+    <string name="dhikr_own">Tu propio dhikr</string>
+    <string name="dhikr_text_hint">¿Qué quieres contar?</string>
+    <string name="dhikr_target">Meta</string>
+    <string name="dhikr_delete_title">¿Borrar este dhikr?</string>
+    <string name="dhikr_delete_message">También se borran sus cuentas.</string>
+    <string name="tasbeeh_of">de %1$s</string>
+    <string name="tasbeeh_count">%1$s de %2$s. Toca para contar</string>
+    <string name="tasbeeh_today">Hoy: %1$s · Vueltas: %2$s</string>
+    <string name="tasbeeh_target">Meta: %1$s</string>
+    <string name="tasbeeh_reset">Reiniciar</string>
+    <string name="tasbeeh_reset_title">¿Reiniciar el contador?</string>
+    <string name="tasbeeh_reset_message">La cuenta de hoy vuelve a cero.</string>
+    <string name="tasbeeh_vibration">Vibración</string>
+    <string name="tasbeeh_vibration_hint">Corta en cada cuenta, más larga en la meta</string>
+    <string name="tasbeeh_volume">Contar con las teclas de volumen</string>
+    <string name="tasbeeh_volume_hint">Solo mientras esta pantalla está abierta</string>
+    <string name="last_seven_days">Últimos 7 días</string>
+
+    <!-- Calendar -->
+    <string name="calendar_adjust">Ajustar la fecha hijri</string>
+    <string name="calendar_adjust_hint">Según la luna de tu lugar</string>
+    <string name="calendar_day_back">Un día atrás</string>
+    <string name="calendar_day_forward">Un día adelante</string>
+    <string name="calendar_events">Días especiales de %1$s</string>
+    <string name="calendar_converter">Conversor</string>
+    <string name="calendar_gregorian">Gregoriana</string>
+    <string name="calendar_hijri">Hijri</string>
+    <string name="weekday_comma">%1$s, %2$s</string>
+    <string name="event_new_year">Año nuevo islámico</string>
+    <string name="event_ashura">Día de Ashura</string>
+    <string name="event_mawlid">Mawlid an-Nabi</string>
+    <string name="event_isra_miraj">Isra y Miraj</string>
+    <string name="event_mid_shaban">Mitad de Shaban</string>
+    <string name="event_ramadan">Inicio de Ramadán</string>
+    <string name="event_laylat_al_qadr">Comienzan las noches de Laylat al-Qadr</string>
+    <string name="event_eid_al_fitr">Eid al-Fitr</string>
+    <string name="event_hajj">Comienza el Hajj</string>
+    <string name="event_arafah">Día de Arafat</string>
+    <string name="event_eid_al_adha">Eid al-Adha</string>
+
+    <!-- Daily goal -->
+    <string name="goal_each_day">Aleyas al día: %1$s</string>
+    <string name="goal_each_day_label">Aleyas al día</string>
+    <string name="goal_from_today">La nueva meta vale desde hoy. Los días anteriores conservan la suya.</string>
+    <string name="goal_streak">Días seguidos</string>
+    <string name="goal_best">Racha más larga</string>
+    <string name="goal_month">Aleyas este mes</string>
+    <string name="goal_rule">Una aleya cuenta una vez al día, tras 2 segundos en la pantalla de lectura.</string>
+
+    <!-- Shared actions -->
+    <string name="action_copy">Copiar</string>
+    <string name="action_previous">Anterior</string>
+    <string name="action_reset">Reiniciar</string>
+    <string name="action_share_text">Compartir como texto</string>
+    <string name="action_undo">Deshacer</string>
+    <string name="copied">Copiado</string>
+    <string name="position_of">%1$s de %2$s</string>
+    <string name="english_only_note">Los significados de los hadices y las súplicas están en inglés.</string>
+
+    <!-- Duas -->
+    <string name="duas_search_hint">Buscar súplicas</string>
+    <string name="duas_search_empty">Ninguna súplica tiene estas palabras. Prueba otra palabra.</string>
+    <string name="duas_offline_message">Las súplicas llegan con la primera conexión y luego se quedan en el teléfono.</string>
+    <plurals name="dua_times">
+        <item quantity="one">%1$s vez</item>
+        <item quantity="many">%1$s veces</item>
+        <item quantity="other">%1$s veces</item>
+    </plurals>
+    <string name="dua_note_mark">Nota sobre su fuente</string>
+    <string name="dua_note_title">Sobre su fuente</string>
+    <string name="dua_counter_description">Contadas %1$s de %2$s. Toca para contar</string>
+
+    <!-- Dua topics -->
+    <string name="dua_topic_morning">Adhkar de la mañana</string>
+    <string name="dua_topic_evening">Adhkar de la tarde</string>
+    <string name="dua_topic_wudu">Wudu y purificación</string>
+    <string name="dua_topic_prayer">Durante la oración</string>
+    <string name="dua_topic_after_prayer">Después de la oración</string>
+    <string name="dua_topic_sleep">Sueño</string>
+    <string name="dua_topic_food">Comida y bebida</string>
+    <string name="dua_topic_travel">Viaje</string>
+    <string name="dua_topic_home">Hogar</string>
+    <string name="dua_topic_masjid">Mezquita</string>
+    <string name="dua_topic_distress">Angustia y ansiedad</string>
+    <string name="dua_topic_forgiveness">Perdón</string>
+    <string name="dua_topic_illness">Enfermedad y curación</string>
+    <string name="dua_topic_weather">Tiempo</string>
+    <string name="dua_topic_knowledge">Conocimiento</string>
+    <string name="dua_topic_parents">Padres</string>
+    <string name="dua_topic_guidance">Guía</string>
+    <string name="dua_topic_gratitude">Gratitud</string>
+    <string name="dua_topic_protection">Protección</string>
+    <string name="dua_topic_dhikr">Dhikr</string>
+    <string name="dua_topic_marriage">Matrimonio y familia</string>
+    <string name="dua_topic_hajj">Hajj y Umrah</string>
+    <string name="dua_topic_grief">Duelo y pérdida</string>
+    <string name="dua_topic_children">Hijos</string>
+    <string name="dua_topic_business">Trabajo y sustento</string>
+    <string name="dua_topic_night_prayer">Oración nocturna</string>
+    <string name="dua_topic_quran">Recitación del Corán</string>
+
+    <!-- Hadith -->
+    <string name="hadith_count">%1$s hadices</string>
+    <string name="hadith_grade">Grado: %1$s</string>
+    <string name="hadith_title">Hadiz %1$s</string>
+    <string name="hadith_search">Buscar hadices</string>
+    <string name="hadith_search_hint">Buscar en inglés</string>
+    <string name="hadith_jump">Ir</string>
+    <string name="hadith_jump_hint">Ir al número</string>
+    <string name="hadith_jump_offline">Ir a un número no abierto antes necesita internet.</string>
+    <string name="hadith_missing">%2$s no tiene el hadiz número %1$s.</string>
+    <string name="hadith_not_found_title">Hadiz no encontrado</string>
+    <string name="hadith_not_found_message">Esta colección no tiene ningún hadiz con este número.</string>
+    <string name="hadith_offline_message">Los hadices llegan por internet. Las páginas abiertas se quedan en el teléfono.</string>
+    <string name="hadith_page_offline">Sin internet. Estos hadices no se han abierto antes.</string>
+    <string name="hadith_page_failed">Estos hadices no se cargaron.</string>
+
+    <!-- 99 Names -->
+    <string name="names_title">Los 99 Nombres</string>
+    <string name="names_search_hint">Buscar un nombre</string>
+    <string name="names_search_empty">Ningún nombre tiene estas palabras.</string>
+    <string name="names_offline_message">Los 99 Nombres llegan con la primera conexión y luego se quedan en el teléfono.</string>
+    <string name="name_reference">%1$s de los %2$s Nombres de Alá</string>
+
+    <!-- Saved -->
+    <string name="saved_all">Todo</string>
+    <string name="saved_ayahs">Aleyas</string>
+    <string name="saved_duas">Súplicas</string>
+    <string name="saved_hadith">Hadices</string>
+    <string name="saved_names">Nombres</string>
+    <string name="saved_kind_ayah">Aleya</string>
+    <string name="saved_kind_dua">Súplica</string>
+    <string name="saved_kind_hadith">Hadiz</string>
+    <string name="saved_kind_name">Nombre</string>
+    <string name="saved_removed">Quitado de guardados</string>
+    <string name="saved_empty_title">Aún no hay nada guardado</string>
+    <string name="saved_empty_message">Toca el marcador de una aleya, súplica, hadiz o nombre para guardarlo aquí.</string>
+    <string name="saved_empty_ayahs">No hay aleyas guardadas</string>
+    <string name="saved_empty_ayahs_message">Toca una aleya al leer y elige Guardar.</string>
+    <string name="saved_empty_duas">No hay súplicas guardadas</string>
+    <string name="saved_empty_duas_message">Abre una súplica y toca el marcador de arriba.</string>
+    <string name="saved_empty_hadith">No hay hadices guardados</string>
+    <string name="saved_empty_hadith_message">Abre un hadiz y toca el marcador de arriba.</string>
+    <string name="saved_empty_names">No hay nombres guardados</string>
+    <string name="saved_empty_names_message">Abre uno de los 99 Nombres y toca el marcador de arriba.</string>
+
+    <!-- Share as picture -->
+    <string name="share_picture">Compartir como imagen</string>
+    <string name="share_save">Guardar en la galería</string>
+    <string name="share_save_failed">No se pudo guardar la imagen.</string>
+    <string name="share_square">Cuadrado</string>
+    <string name="share_status">Estado</string>
+    <string name="share_both">Ambos</string>
+    <string name="share_arabic">Árabe</string>
+    <string name="share_meaning">Significado</string>
+    <string name="share_plain">Liso</string>
+    <string name="share_part">%1$s · %2$s/%3$s</string>
+    <string name="share_pictures_count">Imagen %1$s de %2$s</string>
+    <string name="share_preview_description">Imagen %1$s de %2$s</string>
+
+    <!-- Zakat -->
+    <string name="zakat_by_silver">Nisab de plata</string>
+    <string name="zakat_by_gold">Nisab de oro</string>
+    <string name="zakat_nisab_note">Los sabios difieren sobre si el nisab se mide con oro o con plata.</string>
+    <string name="zakat_wealth">Tus bienes</string>
+    <string name="zakat_currency">Moneda</string>
+    <string name="zakat_currency_search">Buscar moneda</string>
+    <string name="zakat_cash">Efectivo y ahorros (%1$s)</string>
+    <string name="zakat_gold">Oro (%1$s)</string>
+    <string name="zakat_silver">Plata (%1$s)</string>
+    <string name="zakat_other">Otros bienes (%1$s)</string>
+    <string name="zakat_other_hint">Mercancías, acciones, dinero que te deben</string>
+    <string name="zakat_debts">Deudas vencidas (%1$s)</string>
+    <string name="zakat_debts_hint">Lo que debes y tienes que pagar pronto</string>
+    <string name="zakat_grams">Gramos</string>
+    <string name="zakat_tola">Tola</string>
+    <string name="zakat_unit_grams">gramos</string>
+    <string name="zakat_unit_tola">tola</string>
+    <string name="zakat_prices">Precios del oro y la plata</string>
+    <string name="zakat_gold_price">Precio del oro por gramo (%1$s)</string>
+    <string name="zakat_silver_price">Precio de la plata por gramo (%1$s)</string>
+    <string name="zakat_live_price">Volver al precio actual</string>
+    <string name="zakat_prices_info">Precios del mercado mundial del %1$s. Los precios donde vives difieren: puedes cambiarlos.</string>
+    <string name="zakat_prices_info_undated">Precios del mercado mundial. Los precios donde vives difieren: puedes cambiarlos.</string>
+    <string name="zakat_prices_loading">Cargando los precios de hoy…</string>
+    <string name="zakat_prices_none">Aún no hay precio. Escribe el precio por gramo del oro y la plata donde vives.</string>
+    <string name="zakat_prices_no_currency">No hay precio en esta moneda. Escribe los precios o elige otra moneda.</string>
+    <string name="zakat_prices_fallback">Son precios guardados, no los de hoy. Consulta los precios de hoy y escríbelos.</string>
+    <string name="zakat_prices_old">Estos precios son antiguos. Consulta los precios de hoy y escríbelos.</string>
+    <string name="zakat_due">Zakat a pagar</string>
+    <string name="zakat_not_due">No hay zakat a pagar</string>
+    <string name="zakat_result_no_price">Escribe un precio para ver el resultado</string>
+    <string name="zakat_net">Patrimonio neto: %1$s</string>
+    <string name="zakat_result_details">Patrimonio neto %1$s · Nisab %2$s (%3$s)</string>
+    <string name="zakat_rate">El %1$s %% de tu patrimonio neto</string>
+    <string name="zakat_below_nisab">Por debajo del nisab. Por encima, el zakat es el %1$s %% del patrimonio neto.</string>
+    <string name="zakat_year_note">El zakat es obligatorio cuando tus bienes han estado por encima del nisab durante un año lunar completo.</string>
+    <string name="zakat_scholar_note">Para tu caso concreto, consulta a un sabio.</string>
+    <string name="zakat_private_note">Lo que escribes aquí se queda en este teléfono: no se envía, ni se copia, ni se comparte.</string>
+    <string name="zakat_clear">Borrar todo</string>
+    <string name="zakat_clear_title">¿Borrar todo lo escrito?</string>
+    <string name="zakat_clear_message">Los importes y precios escritos se borran de este teléfono.</string>
+
+    <!-- Counts -->
+    <plurals name="dua_count">
+        <item quantity="one">%1$s súplica</item>
+        <item quantity="many">%1$s súplicas</item>
+        <item quantity="other">%1$s súplicas</item>
+    </plurals>
+    <plurals name="saved_count">
+        <item quantity="one">%1$s guardado</item>
+        <item quantity="many">%1$s guardados</item>
+        <item quantity="other">%1$s guardados</item>
+    </plurals>
+    <plurals name="share_saved">
+        <item quantity="one">%1$s imagen guardada en la galería</item>
+        <item quantity="many">%1$s imágenes guardadas en la galería</item>
+        <item quantity="other">%1$s imágenes guardadas en la galería</item>
+    </plurals>
+
+    <!-- N8: share, settings, sources -->
+    <string name="share_many_title">Un texto largo</string>
+    <string name="share_many_message">Hacen falta %1$s imágenes. El texto completo con su referencia puede ser más fácil de leer.</string>
+    <string name="share_all_pictures">Compartir todas las imágenes</string>
+
+    <!-- Settings -->
+    <string name="settings_section_app">Aplicación</string>
+    <string name="settings_language">Idioma de la aplicación</string>
+    <string name="settings_storage">Almacenamiento</string>
+    <string name="settings_storage_audio">Recitaciones</string>
+    <string name="settings_storage_quran">Corán sin conexión</string>
+    <string name="settings_storage_texts">Otros textos guardados</string>
+    <string name="settings_counting">Calculando…</string>
+    <string name="settings_clear_texts">Borrar textos guardados</string>
+    <string name="settings_clear_texts_hint">Hadices, tafsir, significado de las palabras, súplicas y los 99 Nombres</string>
+    <string name="settings_clear_title">¿Borrar los textos guardados?</string>
+    <string name="settings_clear_message">Se cargan de nuevo, con internet, al abrirlos. Tus guardados, tu última lectura, tus metas, tus cuentas de tasbih, el Corán sin conexión y las descargas se mantienen.</string>
+    <string name="settings_cleared">Textos guardados borrados</string>
+    <string name="settings_section_about">Acerca de</string>
+    <string name="settings_share_app">Compartir la aplicación</string>
+    <string name="settings_share_app_text">Noor Quran: el Corán con traducciones y recitaciones, horarios de oración, Qibla y más. %1$s</string>
+    <string name="settings_rate">Valorar la aplicación</string>
+    <string name="settings_feedback">Enviar comentarios</string>
+    <string name="settings_feedback_subject">Comentarios sobre Noor Quran</string>
+    <string name="settings_feedback_body">\n\n—\nAplicación: %1$s\nAndroid: %2$s\nTeléfono: %3$s</string>
+    <string name="settings_no_app">Ninguna aplicación de este teléfono puede abrirlo.</string>
+    <string name="settings_privacy">Política de privacidad</string>
+    <string name="settings_terms">Condiciones de uso</string>
+    <string name="settings_credits">Fuentes y créditos</string>
+    <string name="settings_credits_hint">Texto del Corán, traducciones, recitaciones, fuentes</string>
+    <string name="settings_version">Versión %1$s (%2$s)</string>
+
+    <!-- Sources and credits -->
+    <string name="credits_quran">Texto del Corán</string>
+    <string name="credits_quran_body">De Tanzil.net, con licencia Creative Commons Atribución 3.0. Se muestra tal cual: no se cambia ni una letra.</string>
+    <string name="credits_translations">Traducciones</string>
+    <string name="credits_translations_body">A través de UmmahAPI, que indica quran.com como su fuente. La API las llama con estos nombres; para la mayoría solo da el idioma. La traducción urdu es la de Maududi, identificada al compararla con quran.com.</string>
+    <string name="credits_tafsir">Tafsir</string>
+    <string name="credits_through_api">A través de UmmahAPI, con estos nombres:</string>
+    <string name="credits_recitations">Recitaciones</string>
+    <string name="credits_recitations_body">Recitadas por los recitadores que aparecen en Escuchar. Los enlaces llegan a través de UmmahAPI; los archivos están en estos sitios:</string>
+    <string name="credits_hadith">Hadices</string>
+    <string name="credits_hadith_body">Árabe e inglés a través de UmmahAPI, que indica esta fuente. No nombra al traductor de cada colección.</string>
+    <string name="credits_duas_names">Súplicas y los 99 Nombres</string>
+    <string name="credits_duas_names_body">A través de UmmahAPI. Cada súplica muestra la fuente que da. Sobre los nombres dice: tomados del Corán y de hadices auténticos.</string>
+    <string name="credits_service_body">Los horarios de oración, las fechas de la Hégira, los precios del oro y la plata y todos los textos anteriores llegan a través de este servicio gratuito. La Qibla se calcula en el teléfono.</string>
+    <string name="credits_cities">Ciudades</string>
+    <string name="credits_cities_body">Las coordenadas y zonas horarias de la lista de ciudades se comprobaron con GeoNames.</string>
+    <string name="credits_fonts">Fuentes</string>
+    <string name="credits_fonts_body">Las cinco son fuentes libres con la SIL Open Font License 1.1.</string>
+    <string name="credits_libraries">Bibliotecas de código abierto</string>
+    <string name="credits_libraries_body">La aplicación está hecha con estas, según sus licencias:</string>
+    <string name="credits_show_licence">Mostrar el texto de la licencia</string>
+    <string name="credits_hide_licence">Ocultar el texto de la licencia</string>
+</resources>

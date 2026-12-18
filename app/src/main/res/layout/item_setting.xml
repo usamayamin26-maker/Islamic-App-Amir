@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A row of settings that opens or does something. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/shape_row_middle"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/_49sdp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_12sdp"
+    android:paddingVertical="@dimen/_6sdp">
+
+    <ImageView
+        android:id="@+id/setting_lead"
+        android:layout_width="@dimen/_18sdp"
+        android:layout_height="@dimen/_18sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:importantForAccessibility="no"
+        android:visibility="gone"
+        app:tint="@color/brand"
+        tools:src="@drawable/ic_globe"
+        tools:visibility="visible" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/setting_title"
+            style="@style/Text.Noor.RowTitle"
+            android:layout_width="match_parent"
+            tools:text="Send a test" />
+
+        <TextView
+            android:id="@+id/setting_hint"
+            style="@style/Text.Noor.Secondary"
+            android:layout_width="match_parent"
+            tools:text="Check sound and permission" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/setting_icon"
+        android:layout_width="@dimen/_18sdp"
+        android:layout_height="@dimen/_18sdp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:importantForAccessibility="no"
+        app:tint="@color/brand"
+        tools:src="@drawable/ic_bell" />
+</LinearLayout>

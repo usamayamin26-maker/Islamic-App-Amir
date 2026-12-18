@@ -1,0 +1,41 @@
+package com.jhw.noorquran.presentation.adapters
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.annotation.StringRes
+import androidx.recyclerview.widget.RecyclerView
+import com.jhw.noorquran.R
+import com.jhw.noorquran.databinding.ItemOnboardingPageBinding
+import com.jhw.noorquran.domain.entities.Prayer
+
+/** Each page under the sky of another prayer. [sunX] and [sunY] are parts of the sky's width and height. */
+enum class OnboardingPage(
+    val sky: Prayer,
+    val sunX: Float,
+    val sunY: Float,
+    @param:StringRes val title: Int,
+    @param:StringRes val text: Int,
+) {
+    READ(Prayer.DHUHR, 0.55f, 0.2f, R.string.onboarding_read_title, R.string.onboarding_read_text),
+    PRAYER(Prayer.MAGHRIB, 0.83f, 0.47f, R.string.onboarding_prayer_title, R.string.onboarding_prayer_text),
+    GOAL(Prayer.ISHA, 0.8f, 0.36f, R.string.onboarding_goal_title, R.string.onboarding_goal_text),
+}
+
+class OnboardingAdapter : RecyclerView.Adapter<OnboardingAdapter.Holder>() {
+
+    override fun getItemCount(): Int = OnboardingPage.entries.size
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        Holder(ItemOnboardingPageBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+    override fun onBindViewHolder(holder: Holder, position: Int) = holder.bind(OnboardingPage.entries[position])
+
+    class Holder(private val binding: ItemOnboardingPageBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(page: OnboardingPage) = with(binding) {
+            pageSky.setSunPlace(page.sunX, page.sunY)
+            pageSky.show(page.sky)
+            pageTitle.setText(page.title)
+            pageText.setText(page.text)
+        }
+    }
+}

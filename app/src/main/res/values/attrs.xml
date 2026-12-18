@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- components/SkyView. Without skyArc the sun stands still at skySunX / skySunY, parts of the
+         view's width and height. -->
+    <declare-styleable name="SkyView">
+        <attr name="skyPalette" format="enum">
+            <enum name="fajr" value="0" />
+            <enum name="dhuhr" value="1" />
+            <enum name="asr" value="2" />
+            <enum name="maghrib" value="3" />
+            <enum name="isha" value="4" />
+        </attr>
+        <attr name="skyArc" format="boolean" />
+        <attr name="skySunX" format="float" />
+        <attr name="skySunY" format="float" />
+    </declare-styleable>
+</resources>

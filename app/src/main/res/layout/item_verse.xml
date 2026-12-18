@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A saved ayah or a search result. The ayah is always whole: no ellipsis, no line limit. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/shape_row_middle"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/_11sdp"
+    android:paddingVertical="@dimen/_9sdp">
+
+    <TextView
+        android:id="@+id/verse_number"
+        style="@style/Text.Noor"
+        android:layout_width="@dimen/_33sdp"
+        android:layout_height="@dimen/_33sdp"
+        android:background="@drawable/ic_ayah_badge"
+        android:fontFamily="@font/ui_bold"
+        android:gravity="center"
+        android:textAlignment="gravity"
+        android:textColor="@color/brand"
+        android:textSize="@dimen/_10ssp"
+        tools:text="255" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/verse_title"
+            style="@style/Text.Noor.RowTitle"
+            android:layout_width="match_parent"
+            tools:text="Al-Baqarah 2:255" />
+
+        <TextView
+            android:id="@+id/verse_arabic"
+            style="@style/Text.Noor.Ayah"
+            android:layout_width="match_parent"
+            android:paddingVertical="@dimen/_4sdp"
+            android:textSize="@dimen/_16ssp" />
+
+        <TextView
+            android:id="@+id/verse_text"
+            style="@style/Text.Noor"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:ellipsize="end"
+            android:maxLines="5"
+            android:textColor="@color/text_body" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A day with an event. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple_on_light">
+    <item>
+        <shape>
+            <solid android:color="@color/accent_soft" />
+            <corners android:radius="@dimen/_11sdp" />
+        </shape>
+    </item>
+</ripple>

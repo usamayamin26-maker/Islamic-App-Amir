@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The share pictures: one folder per drawing, a shared set kept for a day (utils/ShareSets). -->
+<paths>
+    <cache-path
+        name="share"
+        path="share/" />
+</paths>

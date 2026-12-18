@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="action_back">Geri</string>
+    <string name="action_done">Tamam</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_skip">Geç</string>
+    <string name="action_next">İleri</string>
+    <string name="action_start">Başla</string>
+    <string name="action_more">Daha fazla</string>
+    <string name="action_try_again">Tekrar dene</string>
+    <string name="action_clear">Temizle</string>
+    <string name="action_search">Ara</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_play">Oynat</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_unsave">Kaydedilenlerden çıkar</string>
+
+    <!-- Tabs -->
+    <string name="nav_home">Ana sayfa</string>
+    <string name="nav_quran">Kuran</string>
+    <string name="nav_prayer">Namaz</string>
+    <string name="nav_listen">Dinle</string>
+    <string name="nav_more">Diğer</string>
+
+    <!-- Language -->
+    <string name="language_title">Dil seçin</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_read_title">Oku, dinle, anla</string>
+    <string name="onboarding_read_text">12 meal, kelime anlamları ve tefsirle Kuran. Açtığınız sureler internetsiz okumak için telefonda kalır.</string>
+    <string name="onboarding_prayer_title">Her namaz vaktinde</string>
+    <string name="onboarding_prayer_text">Şehriniz için doğru vakitler, her namazda bildirim ve her yerden kıble yönü.</string>
+    <string name="onboarding_goal_title">Her gün biraz</string>
+    <string name="onboarding_goal_text">Günlük hedef koyun, tesbihinizi sayın ve tam kaldığınız yerden devam edin.</string>
+
+    <!-- Location and alerts -->
+    <string name="setup_title">Namaz vakitlerini ayarla</string>
+    <string name="setup_intro">Namaz vakitleri ve kıble bulunduğunuz yere bağlıdır.</string>
+    <string name="setup_location_title">Konumunuz</string>
+    <string name="setup_location_hint">Namaz vakitleri ve kıble için</string>
+    <string name="setup_location_set">Vakitler bu şehre göre</string>
+    <string name="setup_use_gps">GPS kullan</string>
+    <string name="setup_found">Bulundu</string>
+    <string name="setup_city_title">Ya da bir şehir seçin</string>
+    <string name="setup_city_hint">İzin gerekmez</string>
+    <string name="setup_alerts_title">Namaz bildirimleri</string>
+    <string name="setup_alerts_hint">Her namazın başında bir tane</string>
+    <string name="setup_allow">İzin ver</string>
+    <string name="setup_allowed">İzin verildi</string>
+    <string name="setup_open">Noor Quran\'ı aç</string>
+    <string name="permission_location_title">Bu uygulama için konum kapalı</string>
+    <string name="permission_location_message">Ayarlar\'ı, ardından İzinler\'i açıp Konum\'a izin verin. Yaklaşık konum yeterlidir. Listeden bir şehir de seçebilirsiniz.</string>
+    <string name="permission_alerts_title">Bildirimler kapalı</string>
+    <string name="permission_alerts_message">Namaz vakti girince haber almak için Ayarlar\'ı, ardından Bildirimler\'i açıp izin verin.</string>
+    <string name="permission_open_settings">Ayarları aç</string>
+
+    <!-- City -->
+    <string name="city_title">Şehir seçin</string>
+    <string name="city_search_hint">Şehir ara</string>
+    <string name="city_use_location">Konumumu kullan</string>
+    <string name="city_use_location_hint">Bir kez izin ister</string>
+    <string name="city_list_title">Şehirler</string>
+    <string name="city_not_found_title">Bu şehir listede yok</string>
+    <string name="city_not_found_message">Konumunuzu kullanın ya da en yakın büyük şehri seçin: vakitler bir iki dakika oynar.</string>
+    <string name="location_off">Bu telefonda konum kapalı. Açın ya da bir şehir seçin.</string>
+    <string name="location_not_found">Konumunuz bulunamadı. Tekrar deneyin ya da bir şehir seçin.</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Sabah</string>
+    <string name="prayer_sunrise">Güneş</string>
+    <string name="prayer_dhuhr">Öğle</string>
+    <string name="prayer_asr">İkindi</string>
+    <string name="prayer_maghrib">Akşam</string>
+    <string name="prayer_isha">Yatsı</string>
+
+    <!-- Home. %1$s a prayer, %2$s its time -->
+    <string name="home_next_at">%1$s %2$s</string>
+    <string name="home_no_city">Şehir yok</string>
+    <string name="home_needs_city">Vakitler için yer gerekli</string>
+    <string name="home_choose_city">Şehrinizi seçin</string>
+    <string name="home_times_offline">İnternet yok, vakitler yüklenmedi</string>
+    <string name="home_times_failed">Vakitler yüklenemedi</string>
+    <string name="home_continue_reading">Okumaya devam et</string>
+    <string name="home_last_read">%1$s, %2$s. ayet</string>
+    <string name="home_every_day">Her gün</string>
+    <string name="home_all_tools">Tüm araçlar</string>
+    <string name="home_ayah_of_day">Günün ayeti</string>
+    <string name="home_dua_of_day">Günün duası</string>
+    <string name="home_hadith_of_day">Günün hadisi</string>
+    <string name="goal_progress">Bugün %1$s / %2$s ayet</string>
+    <string name="goal_left">Hedefe %1$s kaldı</string>
+    <string name="goal_reached">Hedefe ulaşıldı</string>
+
+    <!-- More -->
+    <string name="tool_qibla">Kıble</string>
+    <string name="tool_qibla_hint">Yönü bulun</string>
+    <string name="tool_duas">Dualar</string>
+    <string name="tool_duas_hint">27 konuda 127</string>
+    <string name="tool_hadith">Hadis</string>
+    <string name="tool_hadith_hint">10 derleme</string>
+    <string name="tool_names">99 İsim</string>
+    <string name="tool_names_hint">Esmaül Hüsna</string>
+    <string name="tool_tasbeeh">Tesbih</string>
+    <string name="tool_tasbeeh_hint">Dijital sayaç</string>
+    <string name="tool_calendar">Takvim</string>
+    <string name="tool_calendar_hint">Hicri ve desi</string>
+    <string name="tool_ramadan">Ramazan</string>
+    <string name="tool_ramadan_hint">Sahur ve iftar</string>
+    <string name="tool_zakat">Zekât</string>
+    <string name="tool_zakat_hint">Hesaplayıcı</string>
+    <string name="tool_saved">Kaydedilenler</string>
+    <string name="tool_saved_hint">Ayet, dua, hadis</string>
+    <string name="tool_goal">Günlük hedef</string>
+    <string name="tool_goal_hint">%1$s / %2$s ayet</string>
+
+    <!-- No internet and errors -->
+    <string name="offline_banner">İnternet yok. Kayıtlı içerik gösteriliyor.</string>
+    <string name="offline_title">İnternet bağlantısı yok</string>
+    <string name="offline_home_message">Günün ayeti, duası ve hadisi henüz telefonunuzda değil. Bir kez bağlanın, burada kalsınlar.</string>
+    <string name="error_title">Yüklenemedi</string>
+    <string name="error_message">Hizmet şu anda yanıt vermiyor. Biraz sonra tekrar deneyin.</string>
+
+    <!-- Exit sheet -->
+    <string name="exit_title">Noor Quran kapatılsın mı?</string>
+    <string name="exit_message">Kuran\'da kaldığınız yer ve günlük hedefiniz kayıtlı.</string>
+    <string name="exit_stay">Kal</string>
+    <string name="exit_confirm">Kapat</string>
+
+    <!-- Quran -->
+    <string name="quran_surah">Sure</string>
+    <string name="quran_juz">Cüz</string>
+    <string name="quran_saved">Kaydedilen</string>
+    <string name="quran_search_hint">Sure adı veya numarası</string>
+    <string name="quran_search_ayahs">Ayetlerde ara</string>
+    <string name="quran_no_surah_title">Böyle bir sure yok</string>
+    <string name="quran_no_surah_message">İngilizce adını, Arapça adını veya 1 ile 114 arası bir sayı deneyin.</string>
+    <string name="quran_nothing_saved_title">Henüz kayıt yok</string>
+    <string name="quran_nothing_saved_message">Okurken bir ayete dokunup Kaydet\'i seçin.</string>
+    <string name="quran_offline_message">Bir kez bağlanın. Açtıklarınız sonra telefonda kalır.</string>
+    <string name="place_makkah">Mekke</string>
+    <string name="place_madinah">Medine</string>
+    <string name="ayah_count">%1$s ayet</string>
+    <string name="juz_title">%1$s. Cüz</string>
+    <string name="juz_starts">Başlangıç: %1$s</string>
+
+    <!-- Reader -->
+    <string name="reader_settings">Okuma ayarları</string>
+    <string name="reader_by_ayah">Ayet ayet</string>
+    <string name="reader_page_view">Sayfa</string>
+    <string name="reader_light">Açık</string>
+    <string name="reader_sepia">Sepya</string>
+    <string name="reader_dark">Koyu</string>
+    <string name="reader_arabic_size">Arapça yazı boyutu</string>
+    <string name="reader_translation_missing">Bu meal henüz telefonda değil. Yüklemek için internete bağlanın.</string>
+    <string name="reader_next">Sonraki: %1$s</string>
+    <string name="reader_previous">Önceki: %1$s</string>
+    <string name="ayah_saved">Kaydedildi</string>
+    <string name="ayah_play">Buradan oynat</string>
+    <string name="ayah_copy">Kaynağıyla kopyala</string>
+    <string name="ayah_copied">Kopyalandı</string>
+    <string name="ayah_share">Resim olarak paylaş</string>
+    <string name="ayah_next">Sonraki ayet</string>
+    <string name="ayah_previous">Önceki ayet</string>
+
+    <!-- Whole Quran on the phone -->
+    <string name="download_title">Tüm Kuran çevrimdışı</string>
+    <string name="download_progress">%2$s surenin %1$s tanesi telefonda</string>
+    <string name="download_done">Tüm sureler bu mealle telefonda</string>
+    <string name="download_waiting">İnternet bekleniyor. %2$s surenin %1$s tanesi geldi.</string>
+    <string name="download_failed">%2$s surenin %1$s tanesinde durdu. Oradan sürdürmek için yeniden başlatın.</string>
+
+    <!-- Translations -->
+    <string name="translations_title">Mealler</string>
+    <string name="translation_first">Birinci</string>
+    <string name="translation_second">İkinci</string>
+    <string name="translation_none">Yok</string>
+    <string name="translation_none_hint">Her ayetin altında yalnızca birincisi</string>
+
+    <!-- Word by word and tafsir -->
+    <string name="words_title">Kelime kelime</string>
+    <string name="tafsir_title">Tefsir</string>
+    <string name="tafsir_ibn_kathir">İbn Kesir</string>
+    <string name="tafsir_maarif">Meariful Kuran</string>
+    <string name="tafsir_muyassar">Müyesser</string>
+    <string name="tafsir_note">Öğrenmek içindir. Dini hükümler için bir âlime danışın.</string>
+    <string name="tafsir_empty_title">Bu ayet için metin yok</string>
+    <string name="tafsir_empty_message">Yukarıdan başka bir tefsir deneyin.</string>
+
+    <!-- Search -->
+    <string name="search_hint">Bir kelime veya ifade</string>
+    <plurals name="search_count">
+        <item quantity="one">%1$s sonuç</item>
+        <item quantity="other">%1$s sonuç</item>
+    </plurals>
+    <string name="search_count_most">İlk %1$s sonuç</string>
+    <string name="search_recent">Son aramalar</string>
+    <string name="search_recent_clear">Tümünü sil</string>
+    <string name="search_recent_delete">Son aramalardan kaldır</string>
+    <string name="search_start_title">Kuran ve hadislerde ara</string>
+    <string name="search_start_message">Kuran\'da: birinci mealiniz, Arapça metin ve Latin harfli okunuşu. Hadiste: İngilizce.</string>
+    <string name="search_empty_title">Sonuç yok</string>
+    <string name="search_empty_message">Tek bir kelime ya da başka bir yazım deneyin.</string>
+    <string name="search_empty_arabic">Harekesiz Arapça yalnızca telefondaki surelerde bulunur. Hepsinde aramak için okuma ayarlarından tüm Kuran\'ı kaydedin.</string>
+    <string name="search_offline_message">Arama için internet gerekir.</string>
+
+    <!-- Audio -->
+    <string name="action_download">İndir</string>
+    <string name="action_delete">Sil</string>
+    <string name="player_channel">Tilavet</string>
+    <string name="audio_pause">Duraklat</string>
+    <string name="audio_stop">Durdur</string>
+    <string name="audio_previous">Önceki</string>
+    <string name="audio_next">Sonraki</string>
+    <string name="audio_repeat">Tekrarla</string>
+    <string name="audio_speed">Hız</string>
+    <string name="audio_speed_value">%1$sx</string>
+    <string name="audio_position">Konum</string>
+    <string name="audio_error_missing">Bu okuyucunun burada ses kaydı yok. Başka bir okuyucu seçin.</string>
+    <string name="audio_error_offline">İnternet yok. Bağlanınca devam eder.</string>
+    <string name="audio_error">Ses yüklenemedi. Tekrar denemek için oynata dokunun.</string>
+    <string name="audio_continue">Sonraki sureyle devam et</string>
+    <string name="sleep_title">Uyku zamanlayıcısı</string>
+    <string name="sleep_off">Kapalı</string>
+    <string name="sleep_minutes">%1$s dakika</string>
+    <string name="sleep_end">Sure sonu</string>
+    <string name="sleep_left">%1$s dk sonra durur</string>
+    <string name="reciter_label">Okuyucu</string>
+    <string name="reciters_title">Okuyucular</string>
+    <string name="reciters_ayah_title">Okuyucular, ayet ayet</string>
+    <string name="reciter_whole_only">yalnızca tam sureler</string>
+    <string name="style_murattal">Murattal</string>
+    <string name="style_mujawwad">Mücevved</string>
+    <string name="listen_offline_message">Sureleri ve okuyucuları yüklemek için bir kez bağlanın. İndirilen sureler sonra internetsiz çalar.</string>
+    <string name="downloads_title">İndirilenler</string>
+    <string name="downloads_empty_title">Henüz indirme yok</string>
+    <string name="downloads_empty_message">Dinle bölümünde surenin yanındaki oka dokunun.</string>
+    <string name="downloads_used">Bu telefonda: %1$s</string>
+    <string name="downloads_wifi">Yalnızca Wi-Fi ile</string>
+    <string name="downloads_wifi_hint">Uzun bir sure 200 MB\'ı geçebilir.</string>
+    <string name="downloads_ask_title">%1$s indirilsin mi?</string>
+    <string name="downloads_ask_message">%1$s\n%2$s</string>
+    <string name="downloads_ask_wifi">Telefon Wi-Fi\'ye bağlanınca başlar.</string>
+    <string name="downloads_delete_title">%1$s silinsin mi?</string>
+    <string name="downloads_delete_message">İnternetle yine dinleyebilir ya da tekrar indirebilirsiniz.</string>
+    <string name="downloads_done">İndirildi</string>
+    <string name="downloads_waiting">Bekliyor</string>
+    <string name="downloads_waiting_wifi">Wi-Fi bekleniyor</string>
+    <string name="downloads_waiting_internet">İnternet bekleniyor</string>
+    <string name="downloads_progress">%1$s / %2$s</string>
+    <string name="downloads_failed">Başarısız oldu. Tekrar denemek için dokunun.</string>
+    <string name="downloads_no_space">Telefonda yeterli alan yok</string>
+    <string name="reader_to_playing">Çalan ayete git</string>
+
+    <string-array name="hijri_months">
+        <item>Muharrem</item>
+        <item>Safer</item>
+        <item>Rebiülevvel</item>
+        <item>Rebiülahir</item>
+        <item>Cemaziyelevvel</item>
+        <item>Cemaziyelahir</item>
+        <item>Recep</item>
+        <item>Şaban</item>
+        <item>Ramazan</item>
+        <item>Şevval</item>
+        <item>Zilkade</item>
+        <item>Zilhicce</item>
+    </string-array>
+
+    <string-array name="desi_months">
+        <item>Çet</item>
+        <item>Vaisakh</item>
+        <item>Ceth</item>
+        <item>Harh</item>
+        <item>Savan</item>
+        <item>Bhadon</item>
+        <item>Assu</item>
+        <item>Katak</item>
+        <item>Maghar</item>
+        <item>Poh</item>
+        <item>Magh</item>
+        <item>Phagun</item>
+    </string-array>
+
+    <!-- Prayer tab -->
+    <string name="list_two">%1$s, %2$s</string>
+    <string name="prayer_now">Şimdi</string>
+    <string name="prayer_today">Bugün</string>
+    <string name="prayer_previous_day">Önceki gün</string>
+    <string name="prayer_next_day">Sonraki gün</string>
+    <string name="prayer_alert_for">%1$s bildirimi</string>
+    <string name="prayer_alerts_off">Bildirimler kapalı</string>
+    <string name="prayer_alerts_off_hint">Namaz bildirimlerine izin vermek için dokunun</string>
+    <string name="prayer_moved">Başka bir yerde misiniz?</string>
+    <string name="prayer_moved_hint">Telefonun saat dilimi değişti. Konumu güncelle</string>
+    <string name="prayer_moved_finding">Konumunuz bulunuyor…</string>
+    <string name="prayer_saved_until">Kayıtlı namaz vakitleri bitiyor</string>
+    <string name="prayer_saved_until_hint">Bu telefonda %1$s tarihine kadar var. Sonrakiler için internete bağlanın.</string>
+    <string name="prayer_no_times">Çizgi, bugün böyle bir vakit olmadığını gösterir: bu kadar kuzeyde veya güneyde güneş bazı günler doğmaz ya da batmaz. Lütfen en yakın camiye uyun.</string>
+    <string name="prayer_method_line">%1$s. İkindi: %2$s</string>
+    <string name="offline_prayer_message">Bir kez bağlanın: bu ay ve sonraki ay telefonunuzda kalır.</string>
+
+    <!-- Monthly timetable -->
+    <string name="month_title">Aylık vakitler</string>
+    <string name="month_previous">Önceki ay</string>
+    <string name="month_next">Sonraki ay</string>
+    <string name="month_day">Gün</string>
+    <string name="month_hijri">Hicri gün</string>
+    <string name="month_sunrise">Güneş</string>
+    <string name="month_share_title">Namaz vakitleri, %1$s, %2$s</string>
+
+    <!-- Ramadan -->
+    <string name="ramadan_title">Ramazan %1$s</string>
+    <string name="ramadan_expected">Tahmini %1$s</string>
+    <string name="ramadan_until">beklenen ilk oruca kadar</string>
+    <string name="ramadan_day">%1$s. gün</string>
+    <string name="ramadan_today">İmsak %1$s, iftar %2$s</string>
+    <string name="ramadan_fast">Oruç</string>
+    <string name="ramadan_date">Tarih</string>
+    <string name="ramadan_suhoor">İmsak</string>
+    <string name="ramadan_iftar">İftar</string>
+    <string name="ramadan_moon">Kesin tarihi hilal belirler. Bulunduğunuz yerde gün farklıysa namaz ayarlarından Hicri tarihi değiştirin.</string>
+    <string name="ramadan_partial">%2$s günden %1$s tanesinin vakitleri yüklendi</string>
+
+    <!-- Prayer settings -->
+    <string name="prayer_settings_title">Namaz ayarları</string>
+    <string name="settings_method">Hesaplama yöntemi</string>
+    <string name="settings_method_usual">%1$s için alışılmış</string>
+    <string name="settings_asr">İkindi vakti</string>
+    <string name="settings_asr_hint">Şafii, Maliki ve Hanbeli erken vakti, Hanefi geç vakti kullanır.</string>
+    <string name="asr_hanafi">Hanefi</string>
+    <string name="asr_shafi">Şafii</string>
+    <string name="settings_hijri">Hicri tarih</string>
+    <string name="settings_hijri_today">Bugün %1$s. Bulunduğunuz yerde hilal başka gün görüldüyse değiştirin.</string>
+    <string name="settings_rule">Kuzey ülkelerinde yaz vakitleri</string>
+    <string name="settings_rule_hint">Yazın orada gece tam kararmaz; bu yüzden sabah ve yatsı için bir kural gerekir. Caminiz başka bir kural kullanıyorsa buradan seçin.</string>
+    <string name="rule_recommended">Önerilen</string>
+    <string name="rule_recommended_hint">Gecenin yedide biri</string>
+    <string name="rule_middle">Gece yarısı</string>
+    <string name="rule_middle_hint">Yatsı gece yarısına kadar, sabah gece yarısından sonra</string>
+    <string name="rule_seventh">Gecenin yedide biri</string>
+    <string name="rule_seventh_hint">Yatsı ilk yedide birden sonra, sabah son yedide birde</string>
+    <string name="rule_twilight">Alacakaranlığa göre</string>
+    <string name="rule_twilight_hint">Gecenin payını yöntemin açısı belirler</string>
+    <string name="settings_alerts">Bildirimler</string>
+    <string name="settings_exact">Tam vaktinde</string>
+    <string name="settings_exact_on">İzin verildi: bildirimler tam dakikasında gelir</string>
+    <string name="settings_exact_off">İzin yok: bildirimler gecikebilir. İzin vermek için dokunun</string>
+    <string name="settings_test">Deneme gönder</string>
+    <string name="settings_test_hint">Sesi ve izni denetleyin</string>
+    <string name="settings_late">Bildirimler geç mi geliyor?</string>
+    <string name="settings_late_hint">Telefonun pil ayarlarını açın ve uygulamanın kısıtlamasız çalışmasına izin verin</string>
+    <string name="exact_title">Tam namaz vaktinde bildirim</string>
+    <string name="exact_message">Android bunu elle izin vermenizi ister. Sonraki sayfada Noor Quran için alarmlar ve hatırlatıcıları açın. Bu olmadan da bildirim gelir ama gecikebilir.</string>
+    <string name="action_not_now">Şimdi değil</string>
+
+    <!-- Prayer alerts -->
+    <string name="alert_channel">Namaz bildirimleri</string>
+    <string name="alert_text">%2$s için %1$s vakti girdi</string>
+    <string name="alert_test_title">Deneme bildirimi</string>
+    <string name="alert_test_text">Namaz bildirimi böyle görünür ve duyulur.</string>
+
+    <!-- Calculation methods -->
+    <string name="method_karachi">İslami İlimler Üniversitesi, Karaçi</string>
+    <string name="method_world_league">Dünya İslam Birliği</string>
+    <string name="method_umm_al_qura">Ümmü\'l-Kura Üniversitesi, Mekke</string>
+    <string name="method_egyptian">Mısır Genel Ölçme Kurumu</string>
+    <string name="method_isna">Kuzey Amerika İslam Cemiyeti</string>
+    <string name="method_turkey">Diyanet İşleri Başkanlığı</string>
+    <string name="method_dubai">Dubai (BAE)</string>
+    <string name="method_kuwait">Kuveyt</string>
+    <string name="method_qatar">Katar</string>
+    <string name="method_singapore">Singapur</string>
+    <string name="method_jakim">JAKIM, Malezya</string>
+    <string name="method_uoif">Fransa İslam Kuruluşları</string>
+
+    <!-- From north, clockwise -->
+    <string-array name="compass_points">
+        <item>K</item>
+        <item>KD</item>
+        <item>D</item>
+        <item>GD</item>
+        <item>G</item>
+        <item>GB</item>
+        <item>B</item>
+        <item>KB</item>
+    </string-array>
+
+    <!-- Alerts, a late one and the question in the first set-up -->
+    <string name="alert_text_late">%1$s vakti %2$s itibarıyla başladı</string>
+    <string name="setup_exact_message">Her bildirimin tam namaz vaktinin girdiği dakikada gelmesi için sonraki sayfada Noor Quran\'a alarm ve hatırlatıcı izni verin.</string>
+
+    <!-- Qibla -->
+    <string name="qibla_facing">Kıbleye dönüksünüz</string>
+    <string name="qibla_turn_right">%1$s sağa dönün</string>
+    <string name="qibla_turn_left">%1$s sola dönün</string>
+    <string name="qibla_details">Kuzeyden %1$s · Mekke\'ye %2$s km</string>
+    <string name="qibla_lay_flat">Telefonu yatay tutun</string>
+    <string name="qibla_calibrate">Pusula şu anda emin değil</string>
+    <string name="qibla_calibrate_hint">Telefonu metalden ve mıknatıstan uzakta sekiz çizerek hareket ettirin.</string>
+    <string name="qibla_no_compass">Bu telefonda pusula yok</string>
+    <string name="qibla_no_compass_hint">Önce kuzeyi bulun. Kıble, oradan saat yönünde %1$s açısındadır.</string>
+    <string name="qibla_sun_left">Güneş kıblenin %1$s solunda</string>
+    <string name="qibla_sun_right">Güneş kıblenin %1$s sağında</string>
+    <string name="qibla_sun_there">Güneş şu anda kıble yönünde</string>
+    <string name="qibla_close">Kâbe\'ye çok yakınsınız</string>
+    <string name="qibla_close_hint">Burada açı kesin değildir. İşaretlere veya caminin saflarına uyun.</string>
+    <string name="qibla_needs_city">Kıble için bir yer gerekli</string>
+
+    <!-- Tasbeeh -->
+    <string name="dhikr_subhan_allah">Sübhanallah</string>
+    <string name="dhikr_alhamdulillah">Elhamdülillah</string>
+    <string name="dhikr_allahu_akbar">Allahu Ekber</string>
+    <string name="dhikr_astaghfirullah">Estağfirullah</string>
+    <string name="dhikr_la_ilaha">Lâ ilâhe illallah</string>
+    <string name="dhikr_durood">Salavat</string>
+    <string name="dhikr_add">+ Ekle</string>
+    <string name="dhikr_own">Kendi zikriniz</string>
+    <string name="dhikr_text_hint">Neyi saymak istiyorsunuz?</string>
+    <string name="dhikr_target">Hedef</string>
+    <string name="dhikr_delete_title">Bu zikir silinsin mi?</string>
+    <string name="dhikr_delete_message">Sayıları da silinir.</string>
+    <string name="tasbeeh_of">/ %1$s</string>
+    <string name="tasbeeh_count">%1$s / %2$s. Saymak için dokunun</string>
+    <string name="tasbeeh_today">Bugün: %1$s · Tur: %2$s</string>
+    <string name="tasbeeh_target">Hedef: %1$s</string>
+    <string name="tasbeeh_reset">Sıfırla</string>
+    <string name="tasbeeh_reset_title">Sayaç sıfırlansın mı?</string>
+    <string name="tasbeeh_reset_message">Bugünkü sayı sıfıra döner.</string>
+    <string name="tasbeeh_vibration">Titreşim</string>
+    <string name="tasbeeh_vibration_hint">Her sayımda kısa, hedefte daha uzun</string>
+    <string name="tasbeeh_volume">Ses tuşlarıyla say</string>
+    <string name="tasbeeh_volume_hint">Yalnızca bu ekran açıkken</string>
+    <string name="last_seven_days">Son 7 gün</string>
+
+    <!-- Calendar -->
+    <string name="calendar_adjust">Hicri tarihi ayarla</string>
+    <string name="calendar_adjust_hint">Bulunduğunuz yerdeki hilale göre</string>
+    <string name="calendar_day_back">Bir gün geri</string>
+    <string name="calendar_day_forward">Bir gün ileri</string>
+    <string name="calendar_events">%1$s yılının özel günleri</string>
+    <string name="calendar_converter">Tarih çevirici</string>
+    <string name="calendar_gregorian">Miladi</string>
+    <string name="calendar_hijri">Hicri</string>
+    <string name="weekday_comma">%1$s, %2$s</string>
+    <string name="event_new_year">Hicri Yılbaşı</string>
+    <string name="event_ashura">Aşure Günü</string>
+    <string name="event_mawlid">Mevlid Kandili</string>
+    <string name="event_isra_miraj">Miraç Kandili</string>
+    <string name="event_mid_shaban">Berat Kandili</string>
+    <string name="event_ramadan">Ramazan başlangıcı</string>
+    <string name="event_laylat_al_qadr">Kadir Gecesi\'nin arandığı geceler başlar</string>
+    <string name="event_eid_al_fitr">Ramazan Bayramı</string>
+    <string name="event_hajj">Hac başlangıcı</string>
+    <string name="event_arafah">Arefe Günü</string>
+    <string name="event_eid_al_adha">Kurban Bayramı</string>
+
+    <!-- Daily goal -->
+    <string name="goal_each_day">Günlük ayet: %1$s</string>
+    <string name="goal_each_day_label">Günlük ayet</string>
+    <string name="goal_from_today">Yeni hedef bugünden itibaren geçerlidir. Önceki günlerin hedefi değişmez.</string>
+    <string name="goal_streak">Art arda gün</string>
+    <string name="goal_best">En uzun seri</string>
+    <string name="goal_month">Bu ay okunan ayet</string>
+    <string name="goal_rule">Bir ayet, okuma ekranında 2 saniye kaldığında günde bir kez sayılır.</string>
+
+    <!-- Shared actions -->
+    <string name="action_copy">Kopyala</string>
+    <string name="action_previous">Önceki</string>
+    <string name="action_reset">Sıfırla</string>
+    <string name="action_share_text">Metin olarak paylaş</string>
+    <string name="action_undo">Geri al</string>
+    <string name="copied">Kopyalandı</string>
+    <string name="position_of">%1$s / %2$s</string>
+    <string name="english_only_note">Hadis ve duaların anlamları İngilizcedir.</string>
+
+    <!-- Duas -->
+    <string name="duas_search_hint">Dua ara</string>
+    <string name="duas_search_empty">Bu kelimeleri içeren dua yok. Başka bir kelime deneyin.</string>
+    <string name="duas_offline_message">Dualar ilk bağlantıda gelir, sonra telefonda kalır.</string>
+    <plurals name="dua_times">
+        <item quantity="one">%1$s kez</item>
+        <item quantity="other">%1$s kez</item>
+    </plurals>
+    <string name="dua_note_mark">Kaynağı hakkında not</string>
+    <string name="dua_note_title">Kaynağı hakkında</string>
+    <string name="dua_counter_description">%2$s içinden %1$s sayıldı. Saymak için dokunun</string>
+
+    <!-- Dua topics -->
+    <string name="dua_topic_morning">Sabah zikirleri</string>
+    <string name="dua_topic_evening">Akşam zikirleri</string>
+    <string name="dua_topic_wudu">Abdest ve temizlik</string>
+    <string name="dua_topic_prayer">Namaz sırasında</string>
+    <string name="dua_topic_after_prayer">Namazdan sonra</string>
+    <string name="dua_topic_sleep">Uyku</string>
+    <string name="dua_topic_food">Yeme ve içme</string>
+    <string name="dua_topic_travel">Yolculuk</string>
+    <string name="dua_topic_home">Ev</string>
+    <string name="dua_topic_masjid">Cami</string>
+    <string name="dua_topic_distress">Sıkıntı ve kaygı</string>
+    <string name="dua_topic_forgiveness">Bağışlanma</string>
+    <string name="dua_topic_illness">Hastalık ve şifa</string>
+    <string name="dua_topic_weather">Hava</string>
+    <string name="dua_topic_knowledge">İlim</string>
+    <string name="dua_topic_parents">Anne baba</string>
+    <string name="dua_topic_guidance">Hidayet</string>
+    <string name="dua_topic_gratitude">Şükür</string>
+    <string name="dua_topic_protection">Korunma</string>
+    <string name="dua_topic_dhikr">Zikir</string>
+    <string name="dua_topic_marriage">Evlilik ve aile</string>
+    <string name="dua_topic_hajj">Hac ve umre</string>
+    <string name="dua_topic_grief">Keder ve kayıp</string>
+    <string name="dua_topic_children">Çocuklar</string>
+    <string name="dua_topic_business">İş ve rızık</string>
+    <string name="dua_topic_night_prayer">Gece namazı</string>
+    <string name="dua_topic_quran">Kur\'an tilaveti</string>
+
+    <!-- Hadith -->
+    <string name="hadith_count">%1$s hadis</string>
+    <string name="hadith_grade">Derece: %1$s</string>
+    <string name="hadith_title">Hadis %1$s</string>
+    <string name="hadith_search">Hadis ara</string>
+    <string name="hadith_search_hint">Hadisleri İngilizce arayın</string>
+    <string name="hadith_jump">Git</string>
+    <string name="hadith_jump_hint">Numaraya git</string>
+    <string name="hadith_jump_offline">Daha önce açılmamış bir numaraya gitmek için internet gerekir.</string>
+    <string name="hadith_missing">%2$s içinde %1$s numaralı hadis yok.</string>
+    <string name="hadith_not_found_title">Hadis bulunamadı</string>
+    <string name="hadith_not_found_message">Bu derlemede bu numarada hadis yok.</string>
+    <string name="hadith_offline_message">Hadisler internetten gelir. Açtığınız sayfalar telefonda kalır.</string>
+    <string name="hadith_page_offline">İnternet yok. Bu hadisler daha önce açılmadı.</string>
+    <string name="hadith_page_failed">Bu hadisler yüklenemedi.</string>
+
+    <!-- 99 Names -->
+    <string name="names_title">Esmâ-ül Hüsnâ</string>
+    <string name="names_search_hint">İsim ara</string>
+    <string name="names_search_empty">Bu kelimeleri içeren isim yok.</string>
+    <string name="names_offline_message">99 isim ilk bağlantıda gelir, sonra telefonda kalır.</string>
+    <string name="name_reference">Allah\'ın %2$s isminden %1$s.</string>
+
+    <!-- Saved -->
+    <string name="saved_all">Tümü</string>
+    <string name="saved_ayahs">Ayetler</string>
+    <string name="saved_duas">Dualar</string>
+    <string name="saved_hadith">Hadisler</string>
+    <string name="saved_names">İsimler</string>
+    <string name="saved_kind_ayah">Ayet</string>
+    <string name="saved_kind_dua">Dua</string>
+    <string name="saved_kind_hadith">Hadis</string>
+    <string name="saved_kind_name">İsim</string>
+    <string name="saved_removed">Kaydedilenlerden kaldırıldı</string>
+    <string name="saved_empty_title">Henüz kaydedilen yok</string>
+    <string name="saved_empty_message">Burada tutmak için bir ayet, dua, hadis veya isimdeki yer işaretine dokunun.</string>
+    <string name="saved_empty_ayahs">Kaydedilen ayet yok</string>
+    <string name="saved_empty_ayahs_message">Okurken bir ayete dokunun ve Kaydet\'i seçin.</string>
+    <string name="saved_empty_duas">Kaydedilen dua yok</string>
+    <string name="saved_empty_duas_message">Bir dua açın ve üstteki yer işaretine dokunun.</string>
+    <string name="saved_empty_hadith">Kaydedilen hadis yok</string>
+    <string name="saved_empty_hadith_message">Bir hadis açın ve üstteki yer işaretine dokunun.</string>
+    <string name="saved_empty_names">Kaydedilen isim yok</string>
+    <string name="saved_empty_names_message">99 isimden birini açın ve üstteki yer işaretine dokunun.</string>
+
+    <!-- Share as picture -->
+    <string name="share_picture">Resim olarak paylaş</string>
+    <string name="share_save">Galeriye kaydet</string>
+    <string name="share_save_failed">Resim kaydedilemedi.</string>
+    <string name="share_square">Kare</string>
+    <string name="share_status">Durum</string>
+    <string name="share_both">İkisi</string>
+    <string name="share_arabic">Arapça</string>
+    <string name="share_meaning">Anlam</string>
+    <string name="share_plain">Sade</string>
+    <string name="share_part">%1$s · %2$s/%3$s</string>
+    <string name="share_pictures_count">Resim %1$s / %2$s</string>
+    <string name="share_preview_description">Resim %1$s / %2$s</string>
+
+    <!-- Zakat -->
+    <string name="zakat_by_silver">Gümüş nisabı</string>
+    <string name="zakat_by_gold">Altın nisabı</string>
+    <string name="zakat_nisab_note">Âlimler nisabın altınla mı gümüşle mi ölçüleceği konusunda farklı görüştedir.</string>
+    <string name="zakat_wealth">Varlığınız</string>
+    <string name="zakat_currency">Para birimi</string>
+    <string name="zakat_currency_search">Para birimi ara</string>
+    <string name="zakat_cash">Nakit ve birikim (%1$s)</string>
+    <string name="zakat_gold">Altın (%1$s)</string>
+    <string name="zakat_silver">Gümüş (%1$s)</string>
+    <string name="zakat_other">Diğer varlıklar (%1$s)</string>
+    <string name="zakat_other_hint">Ticari mal, hisse, alacaklarınız</string>
+    <string name="zakat_debts">Vadesi gelmiş borçlar (%1$s)</string>
+    <string name="zakat_debts_hint">Borçlu olduğunuz ve yakında ödemeniz gereken</string>
+    <string name="zakat_grams">Gram</string>
+    <string name="zakat_tola">Tola</string>
+    <string name="zakat_unit_grams">gram</string>
+    <string name="zakat_unit_tola">tola</string>
+    <string name="zakat_prices">Altın ve gümüş fiyatları</string>
+    <string name="zakat_gold_price">Altının gram fiyatı (%1$s)</string>
+    <string name="zakat_silver_price">Gümüşün gram fiyatı (%1$s)</string>
+    <string name="zakat_live_price">Güncel fiyata dön</string>
+    <string name="zakat_prices_info">%1$s tarihli dünya piyasası fiyatları. Bulunduğunuz yerdeki fiyatlar farklıdır; değiştirebilirsiniz.</string>
+    <string name="zakat_prices_info_undated">Dünya piyasası fiyatları. Bulunduğunuz yerdeki fiyatlar farklıdır; değiştirebilirsiniz.</string>
+    <string name="zakat_prices_loading">Bugünün fiyatları yükleniyor…</string>
+    <string name="zakat_prices_none">Henüz fiyat yok. Bulunduğunuz yerdeki altın ve gümüşün gram fiyatını yazın.</string>
+    <string name="zakat_prices_no_currency">Bu para biriminde fiyat yok. Fiyatları yazın veya başka bir para birimi seçin.</string>
+    <string name="zakat_prices_fallback">Bunlar bugünün değil, kayıtlı fiyatlardır. Bugünün fiyatlarını kontrol edip yazın.</string>
+    <string name="zakat_prices_old">Bu fiyatlar eski. Bugünün fiyatlarını kontrol edip yazın.</string>
+    <string name="zakat_due">Ödenecek zekât</string>
+    <string name="zakat_not_due">Zekât gerekmiyor</string>
+    <string name="zakat_result_no_price">Sonucu görmek için bir fiyat yazın</string>
+    <string name="zakat_net">Net varlık: %1$s</string>
+    <string name="zakat_result_details">Net varlık %1$s · Nisab %2$s (%3$s)</string>
+    <string name="zakat_rate">Net varlığınızın %%%1$s kadarı</string>
+    <string name="zakat_below_nisab">Nisabın altında. Nisabı aşarsa zekât net varlığın %%%1$s kadarıdır.</string>
+    <string name="zakat_year_note">Zekât, malınız tam bir kameri yıl nisabın üzerinde kaldığında farz olur.</string>
+    <string name="zakat_scholar_note">Kendi durumunuz için bir âlime danışın.</string>
+    <string name="zakat_private_note">Buraya yazdıklarınız bu telefonda kalır: gönderilmez, yedeklenmez, paylaşılmaz.</string>
+    <string name="zakat_clear">Tümünü temizle</string>
+    <string name="zakat_clear_title">Yazılanların hepsi silinsin mi?</string>
+    <string name="zakat_clear_message">Yazdığınız tutarlar ve fiyatlar bu telefondan silinir.</string>
+
+    <!-- Counts -->
+    <plurals name="dua_count">
+        <item quantity="one">%1$s dua</item>
+        <item quantity="other">%1$s dua</item>
+    </plurals>
+    <plurals name="saved_count">
+        <item quantity="one">%1$s kayıtlı</item>
+        <item quantity="other">%1$s kayıtlı</item>
+    </plurals>
+    <plurals name="share_saved">
+        <item quantity="one">%1$s resim galeriye kaydedildi</item>
+        <item quantity="other">%1$s resim galeriye kaydedildi</item>
+    </plurals>
+
+    <!-- N8: share, settings, sources -->
+    <string name="share_many_title">Uzun bir metin</string>
+    <string name="share_many_message">%1$s resim gerekiyor. Kaynağıyla birlikte metnin tamamını okumak daha kolay olabilir.</string>
+    <string name="share_all_pictures">Tüm resimleri paylaş</string>
+
+    <!-- Settings -->
+    <string name="settings_section_app">Uygulama</string>
+    <string name="settings_language">Uygulama dili</string>
+    <string name="settings_storage">Depolama</string>
+    <string name="settings_storage_audio">Tilavetler</string>
+    <string name="settings_storage_quran">Çevrimdışı Kur\'an</string>
+    <string name="settings_storage_texts">Diğer kayıtlı metinler</string>
+    <string name="settings_counting">Hesaplanıyor…</string>
+    <string name="settings_clear_texts">Kayıtlı metinleri temizle</string>
+    <string name="settings_clear_texts_hint">Hadis, tefsir, kelime anlamları, dualar ve 99 İsim</string>
+    <string name="settings_clear_title">Kayıtlı metinler temizlensin mi?</string>
+    <string name="settings_clear_message">İnternetle açtığınızda yeniden yüklenirler. Kaydettikleriniz, son okuma yeriniz, hedefleriniz, tesbih sayılarınız, çevrimdışı Kur\'an ve indirmeler kalır.</string>
+    <string name="settings_cleared">Kayıtlı metinler temizlendi</string>
+    <string name="settings_section_about">Hakkında</string>
+    <string name="settings_share_app">Uygulamayı paylaş</string>
+    <string name="settings_share_app_text">Noor Quran: Mealleri ve tilavetleriyle Kur\'an, namaz vakitleri, kıble ve daha fazlası. %1$s</string>
+    <string name="settings_rate">Uygulamayı değerlendir</string>
+    <string name="settings_feedback">Geri bildirim gönder</string>
+    <string name="settings_feedback_subject">Noor Quran geri bildirimi</string>
+    <string name="settings_feedback_body">\n\n—\nUygulama: %1$s\nAndroid: %2$s\nTelefon: %3$s</string>
+    <string name="settings_no_app">Bu telefonda bunu açabilecek bir uygulama yok.</string>
+    <string name="settings_privacy">Gizlilik politikası</string>
+    <string name="settings_terms">Kullanım koşulları</string>
+    <string name="settings_credits">Kaynaklar ve emeği geçenler</string>
+    <string name="settings_credits_hint">Kur\'an metni, mealler, tilavetler, yazı tipleri</string>
+    <string name="settings_version">Sürüm %1$s (%2$s)</string>
+
+    <!-- Sources and credits -->
+    <string name="credits_quran">Kur\'an metni</string>
+    <string name="credits_quran_body">Tanzil.net\'ten, Creative Commons Atıf 3.0 lisansıyla. Verildiği gibi gösterilir: tek bir harf değiştirilmez.</string>
+    <string name="credits_translations">Mealler</string>
+    <string name="credits_translations_body">UmmahAPI aracılığıyla; UmmahAPI kaynak olarak quran.com\'u gösteriyor. API onları bu adlarla anıyor, çoğu için yalnızca dili belirtiyor. Urduca meal Mevdudi\'ye aittir; quran.com ile karşılaştırılarak bulundu.</string>
+    <string name="credits_tafsir">Tefsir</string>
+    <string name="credits_through_api">UmmahAPI aracılığıyla, şu adlarla:</string>
+    <string name="credits_recitations">Tilavetler</string>
+    <string name="credits_recitations_body">Dinle bölümünde adı geçen kurralar okudu. Bağlantılar UmmahAPI\'den gelir; dosyalar şu sitelerdedir:</string>
+    <string name="credits_hadith">Hadis</string>
+    <string name="credits_hadith_body">Arapça ve İngilizce, bu kaynağı belirten UmmahAPI aracılığıyla. Her koleksiyonun çevirmeni belirtilmiyor.</string>
+    <string name="credits_duas_names">Dualar ve 99 İsim</string>
+    <string name="credits_duas_names_body">UmmahAPI aracılığıyla. Her dua, verdiği kaynağı gösterir. İsimler için şöyle der: Kur\'an\'dan ve sahih hadislerden alınmıştır.</string>
+    <string name="credits_service_body">Namaz vakitleri, Hicri tarihler, altın ve gümüş fiyatları ve yukarıdaki tüm metinler bu ücretsiz hizmetten gelir. Kıble telefonda hesaplanır.</string>
+    <string name="credits_cities">Şehirler</string>
+    <string name="credits_cities_body">Şehir listesinin koordinatları ve saat dilimleri GeoNames ile karşılaştırıldı.</string>
+    <string name="credits_fonts">Yazı tipleri</string>
+    <string name="credits_fonts_body">Beşi de SIL Open Font License 1.1 kapsamında ücretsiz yazı tipleridir.</string>
+    <string name="credits_libraries">Açık kaynak kütüphaneler</string>
+    <string name="credits_libraries_body">Uygulama, lisanslarına uygun olarak bunlarla yapıldı:</string>
+    <string name="credits_show_licence">Lisans metnini göster</string>
+    <string name="credits_hide_licence">Lisans metnini gizle</string>
+</resources>

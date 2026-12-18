@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one back button. Include it with its own id; the root takes the click. -->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.NoorQuran.IconButton"
+    android:contentDescription="@string/action_back"
+    android:src="@drawable/ic_arrow_back"
+    app:tint="@color/text_primary"
+    tools:ignore="UnusedAttribute" />

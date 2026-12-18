@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Over the selected day, whatever its ground. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="@dimen/_1sdp">
+    <shape>
+        <stroke
+            android:width="@dimen/_2sdp"
+            android:color="@color/accent" />
+        <corners android:radius="@dimen/_10sdp" />
+    </shape>
+</inset>

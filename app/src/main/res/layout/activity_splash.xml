@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".presentation.onboarding.SplashActivity">
+
+    <com.jhw.noorquran.presentation.components.SkyView
+        android:id="@+id/sky"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:skyPalette="fajr"
+        app:skySunX="0.24"
+        app:skySunY="0.62" />
+
+    <LinearLayout
+        android:id="@+id/splash_brand"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_69sdp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="@dimen/_85sdp"
+            android:layout_height="@dimen/_85sdp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_logo" />
+
+        <TextView
+            style="@style/Text.Noor"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:fontFamily="@font/manrope_bold"
+            android:text="@string/app_name"
+            android:textColor="@color/on_brand"
+            android:textSize="@dimen/_26ssp" />
+
+        <TextView
+            style="@style/Text.Noor.Arabic"
+            android:text="@string/app_name_arabic"
+            android:textColor="@color/on_brand"
+            android:textSize="@dimen/_23ssp" />
+    </LinearLayout>
+</FrameLayout>

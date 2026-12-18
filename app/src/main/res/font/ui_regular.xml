@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The interface font. font-ur/ has the Urdu one under the same name: Manrope has no Arabic letters. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <font
+        android:font="@font/manrope_regular"
+        android:fontStyle="normal"
+        android:fontWeight="400"
+        app:font="@font/manrope_regular"
+        app:fontStyle="normal"
+        app:fontWeight="400" />
+</font-family>

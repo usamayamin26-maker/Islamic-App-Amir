@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Hijri day with the Gregorian one under it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="@dimen/_40sdp"
+    android:layout_margin="@dimen/_1sdp"
+    android:layout_weight="1"
+    android:background="@drawable/shape_day"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/day_hijri"
+        style="@style/Text.Noor.Cell"
+        android:fontFamily="@font/manrope_bold"
+        android:textSize="@dimen/_12ssp"
+        tools:text="8" />
+
+    <TextView
+        android:id="@+id/day_gregorian"
+        style="@style/Text.Noor.Cell"
+        android:fontFamily="@font/manrope_regular"
+        android:textColor="@color/text_secondary"
+        tools:text="17" />
+</LinearLayout>

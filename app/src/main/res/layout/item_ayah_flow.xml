@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A piece of the page view: several ayahs in one text. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Text.Noor.Ayah"
+    android:layout_width="match_parent"
+    android:background="?attr/selectableItemBackground"
+    android:breakStrategy="simple"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:hyphenationFrequency="none"
+    android:paddingHorizontal="@dimen/_18sdp"
+    android:textAlignment="center"
+    tools:ignore="MissingPrefix" />
