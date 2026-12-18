@@ -21,16 +21,28 @@ enum class SkyPalette(
     @param:ColorRes val far: Int,
     @param:ColorRes val near: Int,
     @param:ColorRes val sun: Int,
+    /** A fourth colour between [middle] and [bottom], at 80 % of the height; most skies have none. */
+    @param:ColorRes val lower: Int? = null,
 ) {
     FAJR(R.color.sky_fajr_top, R.color.sky_fajr_middle, R.color.sky_fajr_bottom, R.color.sky_fajr_far, R.color.sky_fajr_near, R.color.sky_fajr_sun),
     DHUHR(R.color.sky_dhuhr_top, R.color.sky_dhuhr_middle, R.color.sky_dhuhr_bottom, R.color.sky_dhuhr_far, R.color.sky_dhuhr_near, R.color.sky_dhuhr_sun),
     ASR(R.color.sky_asr_top, R.color.sky_asr_middle, R.color.sky_asr_bottom, R.color.sky_asr_far, R.color.sky_asr_near, R.color.sky_asr_sun),
     MAGHRIB(R.color.sky_maghrib_top, R.color.sky_maghrib_middle, R.color.sky_maghrib_bottom, R.color.sky_maghrib_far, R.color.sky_maghrib_near, R.color.sky_maghrib_sun),
-    ISHA(R.color.sky_isha_top, R.color.sky_isha_middle, R.color.sky_isha_bottom, R.color.sky_isha_far, R.color.sky_isha_near, R.color.sky_isha_sun);
+    ISHA(R.color.sky_isha_top, R.color.sky_isha_middle, R.color.sky_isha_bottom, R.color.sky_isha_far, R.color.sky_isha_near, R.color.sky_isha_sun),
+
+    /** The share pictures only (ShareCardRenderer): Dhuhr and Asr deep enough for white text, with no shade. */
+    DHUHR_PICTURE(
+        R.color.sky_dhuhr_picture_top, R.color.sky_dhuhr_picture_middle, R.color.sky_dhuhr_picture_bottom,
+        R.color.sky_dhuhr_picture_far, R.color.sky_dhuhr_picture_near, R.color.sky_dhuhr_sun,
+    ),
+    ASR_PICTURE(
+        R.color.sky_asr_picture_top, R.color.sky_asr_picture_middle, R.color.sky_asr_picture_bottom,
+        R.color.sky_asr_picture_far, R.color.sky_asr_picture_near, R.color.sky_asr_sun, lower = R.color.sky_asr_picture_lower,
+    );
 
     val hasStars: Boolean get() = this == FAJR || this == ISHA
 
-    /** Dhuhr and Asr are light behind the text: a shade under it keeps white text readable (WCAG 4.5:1). */
+    /** Home's and Prayer's Dhuhr and Asr are light behind the text: SkyView lays a shade under it (WCAG 4.5:1). */
     val hasTextShade: Boolean get() = this == DHUHR || this == ASR
 }
 
@@ -56,12 +68,22 @@ class SkyPainter(private val context: Context, val palette: SkyPalette) {
         withStars: Boolean = true,
     ) {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG)
-        paint.shader = LinearGradient(
-            0f, 0f, 0f, height,
-            intArrayOf(color(palette.top), color(palette.middle), color(palette.bottom)),
-            floatArrayOf(0f, 0.55f, 1f),
-            Shader.TileMode.CLAMP,
-        )
+        val lower = palette.lower
+        paint.shader = if (lower == null) {
+            LinearGradient(
+                0f, 0f, 0f, height,
+                intArrayOf(color(palette.top), color(palette.middle), color(palette.bottom)),
+                floatArrayOf(0f, MIDDLE_AT, 1f),
+                Shader.TileMode.CLAMP,
+            )
+        } else {
+            LinearGradient(
+                0f, 0f, 0f, height,
+                intArrayOf(color(palette.top), color(palette.middle), color(lower), color(palette.bottom)),
+                floatArrayOf(0f, MIDDLE_AT, LOWER_AT, 1f),
+                Shader.TileMode.CLAMP,
+            )
+        }
         canvas.drawRect(0f, 0f, width, height, paint)
         if (withStars) drawStars(canvas, starsClearOf(width, height, unit, clear, margin))
     }
@@ -156,6 +178,8 @@ class SkyPainter(private val context: Context, val palette: SkyPalette) {
 
     companion object {
         const val DESIGN_WIDTH = 390f
+        private const val MIDDLE_AT = 0.55f
+        private const val LOWER_AT = 0.8f
         const val SCENE_HEIGHT = 300f
 
         /** From the bottom to the tips of the near minarets. */

@@ -116,7 +116,7 @@ class ShareCardRenderer(private val context: Context) {
         val width = format.width.toFloat()
         val height = format.height.toFloat()
         val unit = width / SkyPainter.DESIGN_WIDTH
-        val painter = SkyPainter(context, SkyPalette.entries[background.ordinal])
+        val painter = SkyPainter(context, paletteOf(background))
         val stars = painter.starsClearOf(width, height, unit, areas, TEXT_MARGIN)
         // The sun or moon only on a Status picture, above the text, and only where its glow keeps clear of it.
         val sun = SkyStars.Star(width * SUN_X, height * SUN_Y, SkyPainter.GLOW_RADIUS * unit * SUN_SCALE, 255)
@@ -277,7 +277,7 @@ class ShareCardRenderer(private val context: Context) {
             canvas.drawRect(0f, height - PLAIN_BAND, width, height, paint)
             return
         }
-        val painter = SkyPainter(context, SkyPalette.entries[background.ordinal])
+        val painter = SkyPainter(context, paletteOf(background))
         val unit = width / SkyPainter.DESIGN_WIDTH
         painter.drawSky(canvas, width, height, unit, withStars = false)
         painter.drawStars(canvas, scene.stars)
@@ -290,40 +290,31 @@ class ShareCardRenderer(private val context: Context) {
             scale(skylineUnit, skylineUnit)
             painter.drawSkyline(this)
         }
-        if (painter.palette.hasTextShade) drawAppNameShade(canvas, format)
-    }
-
-    /** The app's name stands on the far skyline, which is light on the daylight skies: a soft band darkens it there. */
-    private fun drawAppNameShade(canvas: Canvas, format: ShareFormat) {
-        val height = format.height.toFloat()
-        val top = height - format.height * APP_NAME_BOTTOM - APP_NAME_SIZE * APP_NAME_SHADE_ROOM
-        val shade = color(R.color.sky_text_shade)
-        val paint = Paint().apply {
-            shader = LinearGradient(
-                0f, top, 0f, height,
-                ColorUtils.setAlphaComponent(shade, 0), ColorUtils.setAlphaComponent(shade, APP_NAME_SHADE),
-                Shader.TileMode.CLAMP,
-            )
-        }
-        canvas.drawRect(0f, top, format.width.toFloat(), height, paint)
     }
 
     /**
-     * As SkyView's shade: the sky grows lighter downwards, so a shade darkening towards the text's bottom keeps every
-     * line at 4.5:1 or more (SkyTextContrastTest). Strong on the two daylight skies, light on the others for the
-     * reference's softer colour.
+     * The night skies' lightest part, low down (Fajr's rose, Maghrib's orange), takes the reference's softer colour below
+     * 4.5:1: a light shade darkening towards the text's bottom keeps it readable (SkyTextContrastTest). The day pictures
+     * have their own deep colours instead and get none.
      */
     private fun drawTextShade(canvas: Canvas, palette: SkyPalette, format: ShareFormat, background: ShareBackground) {
-        val (top, bottom) = if (palette.hasTextShade) SHADE_DAY_TOP to SHADE_DAY_BOTTOM else 0 to SHADE_NIGHT_BOTTOM
+        if (palette == SkyPalette.DHUHR_PICTURE || palette == SkyPalette.ASR_PICTURE) return
         val shade = color(R.color.sky_text_shade)
         val paint = Paint().apply {
             shader = LinearGradient(
                 0f, 0f, 0f, textBox(format, background).bottom.toFloat(),
-                ColorUtils.setAlphaComponent(shade, top), ColorUtils.setAlphaComponent(shade, bottom),
+                ColorUtils.setAlphaComponent(shade, 0), ColorUtils.setAlphaComponent(shade, SHADE_ALPHA),
                 Shader.TileMode.CLAMP,
             )
         }
         canvas.drawRect(0f, 0f, format.width.toFloat(), format.height.toFloat(), paint)
+    }
+
+    /** The screen's sky, except at Dhuhr and Asr: the pictures have their own deeper ones. */
+    private fun paletteOf(background: ShareBackground): SkyPalette = when (background) {
+        ShareBackground.DHUHR -> SkyPalette.DHUHR_PICTURE
+        ShareBackground.ASR -> SkyPalette.ASR_PICTURE
+        else -> SkyPalette.entries[background.ordinal]
     }
 
     /** Where the app's name stands: a wide band, its exact width does not matter. */
@@ -357,11 +348,7 @@ class ShareCardRenderer(private val context: Context) {
         const val APP_NAME_BOTTOM = 0.028f
         const val PLAIN_BAND = 84f
         const val VEIL_ALPHA = 46
-        const val SHADE_DAY_TOP = 40
-        const val SHADE_DAY_BOTTOM = 130
-        const val SHADE_NIGHT_BOTTOM = 40
-        const val APP_NAME_SHADE = 200
-        const val APP_NAME_SHADE_ROOM = 4f
+        const val SHADE_ALPHA = 40
         const val SUN_X = 0.83f
         const val SUN_Y = 0.055f
         const val SUN_SCALE = 1.2f

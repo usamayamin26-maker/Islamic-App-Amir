@@ -164,6 +164,9 @@ below and one skyline. Everything under it is quiet: white cards on a pale groun
 | Maghrib | 39265F, B34A74, F59D58 | 7C3A68 | 2C1A47 | FFCF8A |
 | Isha | 081029, 13264F, 2B4A78 | 1C3560 | 060D22 | F3EDD2 (moon) |
 
+Share pictures only (`SkyPalette.DHUHR_PICTURE`, `ASR_PICTURE`): Dhuhr 0A4A7A, 0F5A8C, 17699C, skyline 0B3D63 / 06304F;
+Asr 1B4F66, 3F6670, 5A4A5E (at 80 %), 7A4A1E, skyline 2D2628 / 1F1A1C. Deep enough for white text without a shade.
+
 Colours (names by role in colors.xml): `brand` 0B5D4B, `brand_soft` E3F1EB, `brand_selected` D8EFE5,
 `accent` F0A93B, `accent_soft` FFE6BD, `on_accent_soft` 744700, `screen_background` F4F7F3,
 `card_surface` FFFFFF, `text_primary` 12211C, `text_secondary` 5A6A63, `divider` EDF1ED, `ayah_mark`

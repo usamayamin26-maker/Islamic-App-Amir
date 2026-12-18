@@ -89,6 +89,19 @@
     <color name="sky_asr_far">#6D93A0</color>
     <color name="sky_asr_near">#1D4A5F</color>
     <color name="sky_asr_sun">#FFE9A8</color>
+    <!-- The share pictures' own Dhuhr and Asr: deeper than the screen's skies, so white text reads without a
+         shade. Asr passes through a dusky mauve ("lower"), never through olive, to a warm brown. -->
+    <color name="sky_dhuhr_picture_top">#0A4A7A</color>
+    <color name="sky_dhuhr_picture_middle">#0F5A8C</color>
+    <color name="sky_dhuhr_picture_bottom">#17699C</color>
+    <color name="sky_dhuhr_picture_far">#0B3D63</color>
+    <color name="sky_dhuhr_picture_near">#06304F</color>
+    <color name="sky_asr_picture_top">#1B4F66</color>
+    <color name="sky_asr_picture_middle">#3F6670</color>
+    <color name="sky_asr_picture_lower">#5A4A5E</color>
+    <color name="sky_asr_picture_bottom">#7A4A1E</color>
+    <color name="sky_asr_picture_far">#2D2628</color>
+    <color name="sky_asr_picture_near">#1F1A1C</color>
     <color name="sky_maghrib_top">#39265F</color>
     <color name="sky_maghrib_middle">#B34A74</color>
     <color name="sky_maghrib_bottom">#F59D58</color>
