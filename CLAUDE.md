@@ -224,7 +224,7 @@ short and plain, no mention of Claude or AI, no trailers.
 - **Ads (since UI1):** `ads/` is the package shared by the JH apps, copied from All Media Player: do not change it for
   this app alone. Ours are `ads/AppAds.kt` (Remote Config parameter `NoorQuranAds`, debug `NoorQuranAdsDebug`, default
   JSON) and `presentation/ads/ScreenAds.kt` (the app's rules, `AdPlace`). docs/NoorQuranAds.json is the console's value,
-  the same keys as the default (AdPlacesTest). Test ids only until the marketer's come: release-checklist item 9b.
+  the same keys as the default (AdPlacesTest). The ids are the marketer's; debug builds always ask for Google's test ads: release-checklist item 9b.
 - **Placement, as in the other JH apps:** the top slot is fixed above the app bar and the bottom slot fixed at the
   screen's end, both in `components/AdFrame`, never inside the scroll. Only a mid slot scrolls. The top ad lies over the
   screen's own ground: sky and header go on behind it up to the edge, never a strip of another colour. Every ad screen has top

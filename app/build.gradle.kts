@@ -29,9 +29,6 @@ android {
 
         // Firebase Analytics and Crashlytics: release builds only.
         manifestPlaceholders["FIREBASE_COLLECTION"] = "false"
-
-        // The AdMob app id for the manifest: Google's test app id until the marketer sends ours.
-        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
     }
 
     buildFeatures {

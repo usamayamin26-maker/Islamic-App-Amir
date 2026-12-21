@@ -87,16 +87,12 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>() {
         )
     }
 
-    /** One top and one bottom slot, with keys of its own for each page. */
+    /** One top and one bottom slot, with keys and ad units of its own for each page. */
     private fun showSlots(position: Int) {
         val page = slotKey(position)
-        // The page's own units; without them the shared onboarding ones.
-        val config = AdsController.config()
-        val hasUnits = listOf("banner", "native").any { config.string("admob_${page}_${it}_id").isNotBlank() }
-        val units = if (hasUnits) page else SCREEN_KEY
         val isCurrent = { shownPage == position }
-        AdsController.slot(this, binding.adSlotTop, "${page}_top", units = units, isCurrent = isCurrent)
-        AdsController.slot(this, binding.adSlotBottom, "${page}_bottom", units = units, isCurrent = isCurrent)
+        AdsController.slot(this, binding.adSlotTop, "${page}_top", units = page, isCurrent = isCurrent)
+        AdsController.slot(this, binding.adSlotBottom, "${page}_bottom", units = page, isCurrent = isCurrent)
     }
 
     private fun showPage(position: Int) = with(binding) {

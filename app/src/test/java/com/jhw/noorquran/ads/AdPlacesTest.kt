@@ -27,9 +27,13 @@ class AdPlacesTest {
     }
 
     @Test
-    fun `only Google's test ids until the marketer sends ours`() {
-        val ids = defaults.filterKeys { it.endsWith("_id") }.values.map { it.jsonPrimitive.content }
-        assertTrue(ids.isNotEmpty() && ids.all { it.startsWith("ca-app-pub-3940256099942544") })
+    fun `every id is ours and used once`() {
+        val ids = defaults.filterKeys { it.endsWith("_id") }.mapValues { it.value.jsonPrimitive.content }
+        val units = ids - "app_id"
+        units.forEach { (key, id) -> assertTrue(key, Regex("ca-app-pub-7110216306365136/\\d{10}").matches(id)) }
+        assertEquals(units.size, units.values.toSet().size)
+        // The manifest's app id is the same one.
+        assertTrue(ids.getValue("app_id") in File(main, "AndroidManifest.xml").readText())
     }
 
     @Test
@@ -76,7 +80,7 @@ class AdPlacesTest {
             }
         }
         val own = defaults.keys.filter { it.endsWith("_banner_id") }.map { it.removePrefix("admob_").removeSuffix("_banner_id") }
-        assertEquals(listOf("app", "splash", "language", "onboarding", "onboarding_1", "onboarding_2", "onboarding_3"), own)
+        assertEquals(listOf("app", "splash", "language", "onboarding_1", "onboarding_2", "onboarding_3"), own)
         assertEquals(listOf(AdPlace.LANGUAGE), AdPlace.entries.filter { it.units != null })
     }
 

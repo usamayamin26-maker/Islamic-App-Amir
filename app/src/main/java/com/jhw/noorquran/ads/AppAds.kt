@@ -7,9 +7,9 @@ package com.jhw.noorquran.ads
  * [DEFAULT_JSON] lists **every** ads key the app reads and is what runs until the console has the parameter.
  * It is docs/NoorQuranAds.json without its headings; AdPlacesTest keeps the two the same.
  *
- * **Test ads.** Every id is Google's public test id and the flags are on, so that QA sees the ads. Before
- * the release the flags here go to 0 (`all_ads_on` stays 1: it is read before the first fetch) and the ids become
- * the marketer's; see docs/release-checklist.md.
+ * **Ids.** The ids are the marketer's. Debug builds never ask for them: [AdUnitIds] puts
+ * Google's test ids in their place. The flags are still on for QA; before the release they go to 0
+ * (`all_ads_on` stays 1: it is read before the first fetch), see docs/release-checklist.md.
  *
  * Key shapes: `<screen>_<top|mid|bottom>_banner` (0..5) / `_native` (0..8), `is_show_<screen>_btn_inter` (forward,
  * counter_screen_buttons; the bottom bar uses is_show_home_btn_inter with counter_bottom_nav),
@@ -135,31 +135,27 @@ object AppAds {
           "native_button_bg_color": "",
           "native_ad_bg_color": "",
           "native_ad_border_color": "",
-          "app_id": "ca-app-pub-3940256099942544~3347511713",
-          "admob_app_banner_id": "ca-app-pub-3940256099942544/6300978111",
-          "admob_app_native_id": "ca-app-pub-3940256099942544/2247696110",
-          "admob_app_inter_id": "ca-app-pub-3940256099942544/1033173712",
-          "admob_app_rewarded_id": "ca-app-pub-3940256099942544/5224354917",
-          "admob_app_rewarded_inter_id": "ca-app-pub-3940256099942544/5354046379",
-          "admob_splash_app_open_id": "ca-app-pub-3940256099942544/9257395921",
-          "admob_splash_inter_id": "ca-app-pub-3940256099942544/1033173712",
-          "admob_splash_banner_id": "ca-app-pub-3940256099942544/6300978111",
-          "admob_splash_native_id": "ca-app-pub-3940256099942544/2247696110",
-          "admob_splash_second_time_inter_id": "ca-app-pub-3940256099942544/1033173712",
-          "admob_resume_app_open_id": "ca-app-pub-3940256099942544/9257395921",
-          "admob_language_done_btn_inter_id": "ca-app-pub-3940256099942544/1033173712",
-          "admob_language_banner_id": "ca-app-pub-3940256099942544/6300978111",
-          "admob_language_native_id": "ca-app-pub-3940256099942544/2247696110",
-          "admob_onboarding_banner_id": "ca-app-pub-3940256099942544/6300978111",
-          "admob_onboarding_native_id": "ca-app-pub-3940256099942544/2247696110",
-          "admob_onboarding_1_banner_id": "ca-app-pub-3940256099942544/6300978111",
-          "admob_onboarding_1_native_id": "ca-app-pub-3940256099942544/2247696110",
-          "admob_onboarding_2_banner_id": "ca-app-pub-3940256099942544/6300978111",
-          "admob_onboarding_2_native_id": "ca-app-pub-3940256099942544/2247696110",
-          "admob_onboarding_3_banner_id": "ca-app-pub-3940256099942544/6300978111",
-          "admob_onboarding_3_native_id": "ca-app-pub-3940256099942544/2247696110",
-          "admob_onboarding_full_screen_native_id": "ca-app-pub-3940256099942544/2247696110",
-          "admob_onboarding_get_started_inter_id": "ca-app-pub-3940256099942544/1033173712"
+          "app_id": "ca-app-pub-7110216306365136~3675215493",
+          "admob_app_banner_id": "ca-app-pub-7110216306365136/2133059800",
+          "admob_app_native_id": "ca-app-pub-7110216306365136/2170562139",
+          "admob_app_inter_id": "ca-app-pub-7110216306365136/4074349942",
+          "admob_splash_app_open_id": "ca-app-pub-7110216306365136/8676774085",
+          "admob_splash_inter_id": "ca-app-pub-7110216306365136/3198729467",
+          "admob_splash_banner_id": "ca-app-pub-7110216306365136/1181427448",
+          "admob_splash_native_id": "ca-app-pub-7110216306365136/3616019093",
+          "admob_splash_second_time_inter_id": "ca-app-pub-7110216306365136/6242182436",
+          "admob_resume_app_open_id": "ca-app-pub-7110216306365136/5918235457",
+          "admob_language_done_btn_inter_id": "ca-app-pub-7110216306365136/7193814792",
+          "admob_language_banner_id": "ca-app-pub-7110216306365136/8506896464",
+          "admob_language_native_id": "ca-app-pub-7110216306365136/3483643807",
+          "admob_onboarding_1_banner_id": "ca-app-pub-7110216306365136/7011825276",
+          "admob_onboarding_1_native_id": "ca-app-pub-7110216306365136/2513856262",
+          "admob_onboarding_2_banner_id": "ca-app-pub-7110216306365136/4385661933",
+          "admob_onboarding_2_native_id": "ca-app-pub-7110216306365136/4796725472",
+          "admob_onboarding_3_banner_id": "ca-app-pub-7110216306365136/4759223149",
+          "admob_onboarding_3_native_id": "ca-app-pub-7110216306365136/9254845237",
+          "admob_onboarding_full_screen_native_id": "ca-app-pub-7110216306365136/9558610916",
+          "admob_onboarding_get_started_inter_id": "ca-app-pub-7110216306365136/8735970489"
         }
     """
 }

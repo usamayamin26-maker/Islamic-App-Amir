@@ -2,26 +2,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- The Quran API, the audio, the ads and Remote Config; the connection state before a request. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Approximate only: prayer times need a city, not a street. -->
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- The recitation goes on with the screen off. -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- Facing the Qibla, and each count of the tasbeeh. -->
-    <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- Prayer alerts at the exact minute. From Android 14 on the person allows it by hand; without it they
-         still come, a little late. Never USE_EXACT_ALARM: Play keeps that for alarm clocks and calendars. -->
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- The advertising ID, for the ads only: Analytics does not collect it (see the end of this file). -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
-    <!-- The app also works with a city from the list. -->
+    <!-- Approximate only: prayer times need a city, not a street. The app also works with a city from
+         the list. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-feature
         android:name="android.hardware.location"
         android:required="false" />
@@ -29,7 +19,21 @@
         android:name="android.hardware.location.network"
         android:required="false" />
 
-    <!-- Without a compass the Qibla is shown as an angle. -->
+    <!-- Prayer alerts at the exact minute. From Android 14 on the person allows it by hand; without it
+         they still come, a little late. Never USE_EXACT_ALARM: Play keeps that for alarm clocks and
+         calendars. Planned again after a boot. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- The recitation goes on with the screen off. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Facing the Qibla, and each count of the tasbeeh. Without a compass the Qibla is shown as an
+         angle. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-feature
         android:name="android.hardware.sensor.compass"
         android:required="false" />
@@ -46,6 +50,21 @@
         android:theme="@style/Theme.NoorQuran"
         tools:ignore="DiscouragedApi,LockedOrientationActivity">
 
+        <!-- Portrait only, as every JointHashWorks app: every activity locks its orientation, so no
+             screen and no ad slot is ever laid out in landscape. -->
+
+        <!-- AdMob app id: the Mobile Ads SDK reads it from here (not Remote Config) and stops the app
+             without it. The same as app_id in ads/AppAds (AdPlacesTest). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-7110216306365136~3675215493" />
+
+        <!-- Google's own popup over native test ads: it takes the next tap, wherever it was meant to go. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.NATIVE_AD_DEBUGGER_ENABLED"
+            android:value="false" />
+
+        <!-- The launcher: splash, then language, onboarding and location on the first run (LaunchFlow). -->
         <activity
             android:name=".presentation.onboarding.SplashActivity"
             android:exported="true"
@@ -57,145 +76,186 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity
             android:name=".presentation.onboarding.LanguageActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.onboarding.OnboardingActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.onboarding.SetupActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
+        <!-- The tab host (Home, Quran, Prayer, Listen, More). Opened by the launch flow, never launched. -->
         <activity
             android:name=".presentation.MainActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-        <activity
-            android:name=".presentation.prayer.CityPickerActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="stateHidden|adjustResize" />
-        <activity
-            android:name=".presentation.prayer.MonthTimesActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".presentation.prayer.PrayerSettingsActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".presentation.prayer.RamadanActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".presentation.prayer.QiblaActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+
+        <!-- Home: the daily goal, the share picture. -->
         <activity
             android:name=".presentation.home.GoalActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
-            android:name=".presentation.tasbeeh.TasbeehActivity"
+            android:name=".presentation.home.ShareCardActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-        <activity
-            android:name=".presentation.calendar.CalendarActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+
+        <!-- Quran. -->
         <activity
             android:name=".presentation.quran.ReaderActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.quran.TranslationActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.quran.WordByWordActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.quran.TafsirActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.quran.SearchActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <!-- Prayer. -->
+        <activity
+            android:name=".presentation.prayer.CityPickerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <activity
+            android:name=".presentation.prayer.MonthTimesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".presentation.prayer.PrayerSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".presentation.prayer.RamadanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".presentation.prayer.QiblaActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Listen. The player is also opened from its notification. -->
         <activity
             android:name=".presentation.listen.PlayerActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.listen.ReciterActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.listen.DownloadsActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
+        <!-- Duas, hadith and the 99 Names. -->
         <activity
             android:name=".presentation.duas.DuasActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden|adjustResize" />
+
         <activity
             android:name=".presentation.duas.DuaListActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.duas.DuaDetailActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.hadith.HadithActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.hadith.HadithListActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden|adjustResize" />
+
         <activity
             android:name=".presentation.hadith.HadithDetailActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.names.NamesActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden|adjustResize" />
+
         <activity
             android:name=".presentation.names.NameDetailActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
+        <!-- The other tools of More. -->
         <activity
-            android:name=".presentation.saved.SavedActivity"
+            android:name=".presentation.tasbeeh.TasbeehActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
         <activity
-            android:name=".presentation.home.ShareCardActivity"
+            android:name=".presentation.calendar.CalendarActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-        <activity
-            android:name=".presentation.settings.SettingsActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".presentation.settings.CreditsActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+
         <activity
             android:name=".presentation.zakat.ZakatActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <activity
+            android:name=".presentation.saved.SavedActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Settings. -->
+        <activity
+            android:name=".presentation.settings.SettingsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".presentation.settings.CreditsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
 
         <!-- Share pictures in the cache, lent to the app they are shared with and to no other. -->
         <provider
@@ -208,10 +268,13 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!-- Prayer alerts, from the alarms of PrayerAlarmScheduler. -->
         <receiver
             android:name=".presentation.service.PrayerAlarmReceiver"
             android:exported="false" />
-        <!-- All of these come from the system itself, which an unexported receiver still hears. -->
+
+        <!-- Plans the alerts again after a boot, an update or a change of the clock. All of
+             these come from the system itself, which an unexported receiver still hears. -->
         <receiver
             android:name=".presentation.service.BootReceiver"
             android:exported="false">
@@ -224,7 +287,8 @@
             </intent-filter>
         </receiver>
 
-        <!-- Exported, as headsets, Bluetooth and the lock screen are other apps; onConnect lets in only the system's. -->
+        <!-- The recitation. Exported, as headsets, Bluetooth and the lock screen are other apps; onConnect
+             lets in only the system's. -->
         <service
             android:name=".presentation.service.PlayerService"
             android:exported="true"
@@ -234,6 +298,8 @@
                 <action android:name="androidx.media3.session.MediaSessionService" />
             </intent-filter>
         </service>
+
+        <!-- Headset buttons, also after the player was closed. -->
         <receiver
             android:name="androidx.media3.session.MediaButtonReceiver"
             android:exported="true"
@@ -242,20 +308,35 @@
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
         </receiver>
-        <!-- AdMob app id (build.gradle.kts: admobAppId). The SDK stops the app without it. -->
-        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${admobAppId}" />
-        <!-- Google's own popup over native test ads: it takes the next tap, wherever it was meant to go. -->
-        <meta-data android:name="com.google.android.gms.ads.flag.NATIVE_AD_DEBUGGER_ENABLED" android:value="false" />
-        <!-- Analytics and Crashlytics: on in release builds only (build.gradle.kts); no advertising or device id, no
-             ad use of the analytics data; screens are named by AppAnalytics, not automatically. -->
-        <meta-data android:name="firebase_analytics_collection_enabled" android:value="${FIREBASE_COLLECTION}" />
-        <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="${FIREBASE_COLLECTION}" />
-        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
-        <meta-data android:name="google_analytics_ssaid_collection_enabled" android:value="false" />
-        <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" />
-        <meta-data android:name="google_analytics_default_allow_ad_storage" android:value="false" />
-        <meta-data android:name="google_analytics_default_allow_ad_user_data" android:value="false" />
-        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
+
+        <!-- Analytics and Crashlytics: on in release builds only (build.gradle.kts). No advertising or
+             device id and no ad use of the analytics data. -->
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="${FIREBASE_COLLECTION}" />
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="${FIREBASE_COLLECTION}" />
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_ssaid_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_storage"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_user_data"
+            android:value="false" />
+        <meta-data
+            android:name="google_analytics_default_allow_ad_personalization_signals"
+            android:value="false" />
+
+        <!-- Screens are named by analytics/AppAnalytics; the automatic one would count each twice. -->
+        <meta-data
+            android:name="google_analytics_automatic_screen_reporting_enabled"
+            android:value="false" />
     </application>
 
 </manifest>
