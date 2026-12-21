@@ -3,14 +3,12 @@ package com.jhw.noorquran.presentation.onboarding
 import android.app.LocaleManager
 import android.content.Context
 import android.content.Intent
-import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
 import android.os.LocaleList
 import android.view.LayoutInflater
 import androidx.activity.addCallback
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.ConfigurationCompat
 import androidx.core.os.LocaleListCompat
 import com.jhw.noorquran.R
 import com.jhw.noorquran.ads.AdsController
@@ -30,8 +28,8 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
- * The app's language. A tap only moves the tick; Done stores and applies it. On the first run there is
- * no way back and Done goes on to the onboarding; from Settings ([fromSettings]) Done returns there and
+ * The app's language. A tap only moves the tick; Done stores and applies it. On the first run nothing has
+ * the tick and Done waits for a choice; there is no way back and Done goes on to the onboarding; from Settings ([fromSettings]) Done returns there and
  * the Quran translation stays as it is.
  *
  * Applying a locale recreates the activity, and the new instance cannot tell why it was created:
@@ -87,21 +85,15 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
     }
 
     override fun observeState() {
-        viewModel.start(phoneLanguages())
-        viewModel.selected.collectState { adapter.selected = it }
+        viewModel.selected.collectState {
+            adapter.selected = it
+            binding.header.headerAction.isEnabled = it != null
+            binding.header.headerAction.alpha = if (it != null) 1f else DONE_OFF_ALPHA
+        }
     }
 
-    /** The phone's languages, not the one this app is in. */
-    private fun phoneLanguages(): List<String> {
-        val locales = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            getSystemService(LocaleManager::class.java)?.systemLocales?.let(LocaleListCompat::wrap)
-        } else {
-            null
-        } ?: ConfigurationCompat.getLocales(Resources.getSystem().configuration)
-        return (0 until locales.size()).mapNotNull { locales[it]?.toLanguageTag() }
-    }
-
-    private fun apply(tag: String) {
+    private fun apply(tag: String?) {
+        if (tag == null) return
         if (currentLocaleTags() == tag) {
             leave()
             return
@@ -126,6 +118,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
     }
 
     companion object {
+        private const val DONE_OFF_ALPHA = 0.45f
         private const val EXTRA_FROM_SETTINGS = "extra_from_settings"
 
         fun fromSettings(context: Context): Intent =

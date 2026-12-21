@@ -11,6 +11,7 @@ import com.jhw.noorquran.data.remote.ApiError
 import com.jhw.noorquran.domain.entities.QuranScript
 import com.jhw.noorquran.domain.entities.QuranTranslation
 import com.jhw.noorquran.domain.repository.QuranRepository
+import com.jhw.noorquran.utils.RateUs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
@@ -32,6 +33,7 @@ class SurahDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
         val answer = get<QuranRepository>().saveWholeQuran(script, translations)
         if (answer.data != null) {
             AppAnalytics.downloadDone()
+            get<RateUs>().onSuccess()
             return Result.success()
         }
         Log.w(TAG, "Stopped: ${answer.message}, attempt $runAttemptCount")

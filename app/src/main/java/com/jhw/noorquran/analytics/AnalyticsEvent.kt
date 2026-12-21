@@ -47,6 +47,8 @@ enum class AnalyticsEvent(val id: String, val params: Set<AnalyticsParam> = empt
     PRAYER_ALERTS_CHANGED("prayer_alerts_changed", setOf(AnalyticsParam.STATE)),
     SHARE_PICTURE("share_picture", setOf(AnalyticsParam.KIND, AnalyticsParam.FORMAT)),
     TOOL_OPENED("tool_opened", setOf(AnalyticsParam.TOOL)),
+    RATE_US_SHOWN("rate_us_shown", setOf(AnalyticsParam.TRIGGER)),
+    RATE_US_SUBMIT("rate_us_submit", setOf(AnalyticsParam.STARS)),
 }
 
 /** Parameter names. Their values: [AppAnalytics] builds them from enums and numbers only. */
@@ -71,6 +73,12 @@ enum class AnalyticsParam(val id: String) {
 
     /** [AnalyticsTool]. */
     TOOL("tool"),
+
+    /** RateUsPrompt.Trigger: auto, exit. */
+    TRIGGER("trigger"),
+
+    /** 1 to 5. */
+    STARS("stars"),
 }
 
 /** The tools counted by `tool_opened`, each by its screen. */

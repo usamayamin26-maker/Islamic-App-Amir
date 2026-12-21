@@ -742,4 +742,14 @@
     <string name="credits_libraries_body">The app is built with these, under their licences:</string>
     <string name="credits_show_licence">Show the licence text</string>
     <string name="credits_hide_licence">Hide the licence text</string>
+
+    <!-- Rate Us, in-app update, push messages -->
+    <string name="rate_title">How do you like Noor Quran?</string>
+    <string name="rate_message">Your rating helps others find the app and tells us what to improve.</string>
+    <string name="rate_submit">Rate</string>
+    <string name="rate_later">Maybe later</string>
+    <string name="rate_stars">Stars: %1$s of %2$s</string>
+    <string name="update_downloaded">An update has been downloaded.</string>
+    <string name="update_restart">Restart</string>
+    <string name="general_channel">General messages</string>
 </resources>

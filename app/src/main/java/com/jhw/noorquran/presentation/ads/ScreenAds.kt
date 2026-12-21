@@ -61,7 +61,7 @@ class ScreenAds(private val player: AudioPlayer) {
 
     private val isReciting: Boolean get() = player.state.value.isPlaying
 
-    /** The veto on the app open ad of a return to the app. */
+    /** The veto on the app open ad of a return to the app, and on the Rate Us sheet. */
     fun mayShowOnReturn(): Boolean = !isReciting && !isPrayerAlertFresh()
 
     /**

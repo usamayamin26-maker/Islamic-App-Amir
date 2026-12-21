@@ -687,4 +687,14 @@
     <string name="credits_libraries_body">ایپ انہی کے ساتھ بنی ہے، ان کے اپنے لائسنس کے تحت:</string>
     <string name="credits_show_licence">لائسنس کا متن دکھائیں</string>
     <string name="credits_hide_licence">لائسنس کا متن چھپائیں</string>
+
+    <!-- Rate Us, in-app update, push messages -->
+    <string name="rate_title">آپ کو Noor Quran کیسا لگا؟</string>
+    <string name="rate_message">آپ کی ریٹنگ سے دوسروں کو ایپ ملتی ہے اور ہمیں پتا چلتا ہے کہ کیا بہتر کریں۔</string>
+    <string name="rate_submit">ریٹ کریں</string>
+    <string name="rate_later">شاید بعد میں</string>
+    <string name="rate_stars">ستارے: %2$s میں سے %1$s</string>
+    <string name="update_downloaded">اپ ڈیٹ ڈاؤن لوڈ ہو گئی ہے۔</string>
+    <string name="update_restart">دوبارہ شروع کریں</string>
+    <string name="general_channel">عمومی پیغامات</string>
 </resources>

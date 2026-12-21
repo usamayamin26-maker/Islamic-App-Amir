@@ -707,4 +707,14 @@
     <string name="credits_libraries_body">بُني التطبيق بهذه المكتبات، بموجب رخصها:</string>
     <string name="credits_show_licence">عرض نص الرخصة</string>
     <string name="credits_hide_licence">إخفاء نص الرخصة</string>
+
+    <!-- Rate Us, in-app update, push messages -->
+    <string name="rate_title">ما رأيك في Noor Quran؟</string>
+    <string name="rate_message">تقييمك يساعد الآخرين على العثور على التطبيق ويخبرنا بما ينبغي تحسينه.</string>
+    <string name="rate_submit">قيّم</string>
+    <string name="rate_later">ربما لاحقًا</string>
+    <string name="rate_stars">النجوم: %1$s من %2$s</string>
+    <string name="update_downloaded">تم تنزيل تحديث.</string>
+    <string name="update_restart">إعادة التشغيل</string>
+    <string name="general_channel">رسائل عامة</string>
 </resources>

@@ -14,11 +14,9 @@ class LanguageViewModel(private val sharedPref: SharedPref) : ViewModel() {
     private val _selected = MutableStateFlow<AppLanguage?>(null)
     val selected: StateFlow<AppLanguage?> = _selected.asStateFlow()
 
-    /** The first run suggests the phone's own language when the app has it. */
-    fun start(phoneLanguages: List<String>) {
-        if (_selected.value != null) return
-        val stored = if (sharedPref.isLanguageChosen) AppLanguage.of(sharedPref.languageTag) else null
-        _selected.value = stored ?: phoneLanguages.firstNotNullOfOrNull(AppLanguage::of) ?: AppLanguage.ENGLISH
+    /** The language chosen before; on the first run none, so that the person picks one, as in the other JH apps. */
+    init {
+        if (sharedPref.isLanguageChosen) _selected.value = AppLanguage.of(sharedPref.languageTag)
     }
 
     fun onLanguageSelected(language: AppLanguage) {
@@ -26,11 +24,11 @@ class LanguageViewModel(private val sharedPref: SharedPref) : ViewModel() {
     }
 
     /**
-     * Stores the choice and answers its tag. The Quran translation follows by itself (SharedPref.translation) until
+     * Stores the choice and answers its tag, or null before a choice. The Quran translation follows by itself (SharedPref.translation) until
      * the person picks one by hand; a translation picked by hand stays.
      */
-    fun store(): String {
-        val language = _selected.value ?: AppLanguage.ENGLISH
+    fun store(): String? {
+        val language = _selected.value ?: return null
         if (language.tag != sharedPref.languageTag) AppAnalytics.languageChanged(language)
         sharedPref.languageTag = language.tag
         return language.tag

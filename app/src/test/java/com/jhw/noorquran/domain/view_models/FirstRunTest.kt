@@ -42,20 +42,21 @@ class FirstRunTest {
     // ---- language ----
 
     @Test
-    fun `the first run suggests the phone's language and its translation follows`() {
+    fun `the first run has no language chosen, and stores none`() {
         val viewModel = LanguageViewModel(sharedPref)
-        viewModel.start(listOf("sv-SE", "ur-PK", "en-US"))
-        assertEquals(AppLanguage.URDU, viewModel.selected.value)
-        assertEquals("ur", viewModel.store())
-        assertEquals("urdu", sharedPref.translation)
-        assertFalse(sharedPref.isTranslationChosen)
+        assertNull(viewModel.selected.value)
+        assertNull(viewModel.store())
+        assertFalse(sharedPref.isLanguageChosen)
     }
 
     @Test
-    fun `an unknown phone language falls back to English`() {
+    fun `the picked language is stored, its translation follows, and it has the tick the next time`() {
         val viewModel = LanguageViewModel(sharedPref)
-        viewModel.start(listOf("sv-SE"))
-        assertEquals(AppLanguage.ENGLISH, viewModel.selected.value)
+        viewModel.onLanguageSelected(AppLanguage.URDU)
+        assertEquals("ur", viewModel.store())
+        assertEquals("urdu", sharedPref.translation)
+        assertFalse(sharedPref.isTranslationChosen)
+        assertEquals(AppLanguage.URDU, LanguageViewModel(sharedPref).selected.value)
     }
 
     @Test
@@ -97,7 +98,6 @@ class FirstRunTest {
     }
 
     private fun chooseLanguage(language: AppLanguage) = LanguageViewModel(sharedPref).run {
-        start(emptyList())
         onLanguageSelected(language)
         store()
     }

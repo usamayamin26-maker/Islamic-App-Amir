@@ -92,7 +92,7 @@ Status: `todo`, or the stage that built it (`N2` ...).
 
 - Reader: ayah actions sheet, reading settings sheet (Ayah by ayah / Page view, page colour, translations, Arabic size, whole Quran offline; no script choice until checklist 4).
 - Player: sleep timer (15, 30, 45, 60 minutes, end of surah).
-- Tasbeeh: reset dialog. Downloads: delete dialog. Home: exit sheet. Settings: "Clear saved texts" dialog.
+- Tasbeeh: reset dialog. Downloads: delete dialog. Home: exit sheet; Rate Us sheet (after 3 successes, once per start; once more before the exit sheet when declined). Settings: "Clear saved texts" dialog.
 - Share as picture: more than 10 pictures, a dialog offers "Share as text" first, then "Share all pictures".
 - Permission dialogs (location, notifications, exact alarms): explain, ask, then open Settings after a permanent no.
 

@@ -30,6 +30,7 @@ import com.jhw.noorquran.presentation.components.ShareCardRenderer
 import com.jhw.noorquran.presentation.components.setUp
 import com.jhw.noorquran.presentation.components.showChips
 import com.jhw.noorquran.presentation.components.showSpinner
+import com.jhw.noorquran.utils.RateUs
 import com.jhw.noorquran.utils.SerializingHelper
 import com.jhw.noorquran.utils.applyNavigationBarBottomPadding
 import com.jhw.noorquran.utils.formatNumber
@@ -40,6 +41,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import com.jhw.noorquran.presentation.components.AppDialog
 import com.jhw.noorquran.presentation.components.plainText
@@ -60,6 +62,7 @@ class ShareCardActivity : BaseActivity<ActivityShareCardBinding>() {
     override val applyDefaultInsets: Boolean = false
 
     private val viewModel: ShareCardViewModel by viewModel()
+    private val rateUs: RateUs by inject()
     private val adapter = PreviewAdapter()
     private var rendered: Rendered? = null
     private var renderJob: Job? = null
@@ -181,6 +184,7 @@ class ShareCardActivity : BaseActivity<ActivityShareCardBinding>() {
             // Marked before the other app can read it, and before another look could drop it.
             withContext(fileWork) { ShareSets.markShared(done.set, System.currentTimeMillis()) }
             startActivity(Intent.createChooser(send, getString(R.string.action_share)))
+            rateUs.onSuccess()
         }
     }
 
@@ -191,6 +195,7 @@ class ShareCardActivity : BaseActivity<ActivityShareCardBinding>() {
         reportPicture()
         lifecycleScope.launch {
             val saved = withContext(Dispatchers.IO) { files.count(::saveOne) }
+            if (saved == files.size) rateUs.onSuccess()
             toast(
                 if (saved == files.size) {
                     resources.getQuantityString(R.plurals.share_saved, saved, formatNumber(saved))

@@ -146,10 +146,14 @@ dependencies {
     implementation(libs.intuit.sdp)
     implementation(libs.intuit.ssp)
 
-    // Firebase Analytics and Crashlytics
+    // Firebase Analytics, Crashlytics and push messages
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.messaging)
+
+    // Google Play in-app update
+    implementation(libs.play.app.update)
 
     // Ads (ads/): Remote Config holds the ads JSON, UMP asks for consent. As in the other JH apps.
     implementation(libs.firebase.config)

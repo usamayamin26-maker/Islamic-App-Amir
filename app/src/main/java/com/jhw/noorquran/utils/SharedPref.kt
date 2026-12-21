@@ -29,7 +29,7 @@ class SharedPref(context: Context) {
         get() = sharedPref.getString("languageTag", "en") ?: "en"
         set(value) = prefEdit.putString("languageTag", value).apply()
 
-    /** False until the person has chosen a language: the first run then suggests the phone's own. */
+    /** False until the person has chosen a language: LanguageActivity then has no tick. */
     val isLanguageChosen: Boolean
         get() = sharedPref.contains("languageTag")
 
@@ -42,6 +42,18 @@ class SharedPref(context: Context) {
     var onboardingSeen: Boolean
         get() = sharedPref.getBoolean("onboardingSeen", false)
         set(value) = prefEdit.putBoolean("onboardingSeen", value).apply()
+
+    // ---- rate us (RateUsPrompt) ----
+
+    /** Goals reached, downloads done and pictures shared since the sheet was last shown by itself. */
+    var rateUsCount: Int
+        get() = sharedPref.getInt("rateUsCount", 0)
+        set(value) = prefEdit.putInt("rateUsCount", value).apply()
+
+    /** True once the person has rated, from the sheet or from Settings: it never comes by itself again. */
+    var isAppRated: Boolean
+        get() = sharedPref.getBoolean("isAppRated", false)
+        set(value) = prefEdit.putBoolean("isAppRated", value).apply()
 
     // ---- location: no default city. All are null until the person gives a place. ----
 

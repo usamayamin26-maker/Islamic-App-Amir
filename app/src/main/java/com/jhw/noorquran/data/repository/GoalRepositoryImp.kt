@@ -23,7 +23,7 @@ class GoalRepositoryImp(private val goalDao: GoalDao) : GoalRepository {
     override suspend fun setTarget(date: LocalDate, target: Int) =
         goalDao.setTarget(date.toString(), target.coerceAtLeast(1))
 
-    override suspend fun addRead(date: LocalDate, ayahs: Collection<AyahId>) =
+    override suspend fun addRead(date: LocalDate, ayahs: Collection<AyahId>): Boolean =
         goalDao.addRead(date.toString(), ayahs.map { ReadAyahEntity(date.toString(), it.surah, it.ayah) }, GoalMath.DEFAULT_TARGET)
 
     override fun observeStats(today: LocalDate): Flow<GoalStats> =

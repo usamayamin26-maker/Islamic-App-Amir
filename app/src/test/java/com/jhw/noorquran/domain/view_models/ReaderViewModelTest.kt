@@ -57,6 +57,7 @@ class ReaderViewModelTest : RoomTest() {
     private val goals = GoalRepositoryImp(db.goalDao())
     private val online = MutableStateFlow(true)
     private val today = LocalDate.of(2026, 12, 17)
+    private var goalsReached = 0
     private val created = mutableListOf<ReaderViewModel>()
 
     private val downloads = object : QuranDownloadRepository {
@@ -77,6 +78,7 @@ class ReaderViewModelTest : RoomTest() {
     private fun reader(savedState: SavedStateHandle) = ReaderViewModel(
         savedState, quran, goals, BookmarkRepositoryImp(db.bookmarkDao()), downloads,
         PlaceRepositoryImp(context, sharedPref, CityCatalog(context)), AudioRepositoryImp(api.client, db.audioDao()), sharedPref, online, { today },
+        onGoalReached = { goalsReached++ },
     ).also { created += it }
 
     private fun reader(surah: Int, ayah: Int = 1) = reader(SavedStateHandle(mapOf("surah" to surah, "ayah" to ayah)))
@@ -174,5 +176,17 @@ class ReaderViewModelTest : RoomTest() {
         reader.onAyahsRead(ids)
         val goal = runBlocking { withTimeout(5_000) { goals.observeGoal(today).first { it.read >= 4 } } }
         assertEquals(4, goal.read)
+    }
+
+    @Test
+    fun `reaching the daily goal is told once`() {
+        runBlocking { goals.setTarget(today, 2) }
+        val reader = reader(112)
+        reader.await { it.content != null }
+        (1..4).forEach { read ->
+            reader.onAyahsRead(listOf(AyahId(112, read)))
+            runBlocking { withTimeout(5_000) { goals.observeGoal(today).first { it.read == read } } }
+        }
+        assertEquals(1, goalsReached)
     }
 }

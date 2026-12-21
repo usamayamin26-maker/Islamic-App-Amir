@@ -3,6 +3,7 @@ package com.jhw.noorquran.analytics
 import com.jhw.noorquran.domain.entities.AppLanguage
 import com.jhw.noorquran.domain.entities.ShareFormat
 import com.jhw.noorquran.domain.entities.ShareKind
+import com.jhw.noorquran.utils.RateUsPrompt
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.After
@@ -45,6 +46,7 @@ class AppAnalyticsTest {
         ShareKind.entries.map { it.name.lowercase() } +
         ShareFormat.entries.map { it.name.lowercase() } +
         AnalyticsTool.entries.map { it.id } +
+        RateUsPrompt.Trigger.entries.map { it.name.lowercase() } +
         AnalyticsScreen.entries.map { it.id }
 
     @Before fun record() { AppAnalytics.sink = sent }
@@ -61,6 +63,8 @@ class AppAnalyticsTest {
         AppAnalytics.prayerAlertsChanged(false)
         ShareKind.entries.forEach { kind -> ShareFormat.entries.forEach { AppAnalytics.sharePicture(kind, it) } }
         AnalyticsTool.entries.forEach(AppAnalytics::toolOpened)
+        RateUsPrompt.Trigger.entries.forEach(AppAnalytics::rateUsShown)
+        (1..5).forEach(AppAnalytics::rateUsSubmitted)
         AnalyticsScreen.entries.forEach(AppAnalytics::screen)
     }
 
@@ -92,7 +96,7 @@ class AppAnalyticsTest {
         assertEquals(
             listOf(
                 "onboarding_done", "language_changed", "surah_opened", "audio_started", "download_done",
-                "prayer_alerts_changed", "share_picture", "tool_opened",
+                "prayer_alerts_changed", "share_picture", "tool_opened", "rate_us_shown", "rate_us_submit",
             ),
             AnalyticsEvent.entries.map { it.id },
         )
@@ -119,12 +123,14 @@ class AppAnalyticsTest {
     }
 
     @Test
-    fun `only AppAnalytics and the ads config talk to Firebase, and nobody sets a user, a property, a key or a log`() {
+    fun `only AppAnalytics, the ads config and the push messages talk to Firebase, and nobody sets a user, a property, a key or a log`() {
         val sources = File(main, "java").walkTopDown().filter { it.extension == "kt" }.associate { it.name to it.readText() }
-        assertEquals(setOf("AppAnalytics.kt", "RemoteConfigManager.kt"), sources.filterValues { "com.google.firebase" in it }.keys)
+        assertEquals(setOf("AppAnalytics.kt", "RemoteConfigManager.kt", "AppMessagingService.kt"), sources.filterValues { "com.google.firebase" in it }.keys)
         // The ads read their JSON from Remote Config, and nothing else of Firebase.
         val ads = Regex("import com\\.google\\.firebase\\.(\\w+)").findAll(sources.getValue("RemoteConfigManager.kt"))
         assertEquals(setOf("Firebase", "remoteconfig"), ads.map { it.groupValues[1] }.toSet())
+        val push = Regex("import com\\.google\\.firebase\\.(\\w+)").findAll(sources.getValue("AppMessagingService.kt"))
+        assertEquals(setOf("messaging"), push.map { it.groupValues[1] }.toSet())
         val calls = listOf("setUserId(", "setUserProperty(", "setCustomKey(", "setCustomKeys(", "crashlytics.log(", ".log(\"")
         sources.forEach { (file, text) ->
             calls.forEach { call ->

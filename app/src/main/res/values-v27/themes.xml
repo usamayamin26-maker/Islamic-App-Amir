@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Three-button navigation: dark buttons (possible from Android 8.1) on the sheet's own colour. -->
+    <style name="Theme.NoorQuran.BottomSheet" parent="Base.Theme.NoorQuran.BottomSheet">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

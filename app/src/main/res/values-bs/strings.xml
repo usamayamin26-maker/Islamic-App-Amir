@@ -692,4 +692,14 @@
     <string name="credits_libraries_body">Aplikacija je napravljena s ovim bibliotekama, pod njihovim licencama:</string>
     <string name="credits_show_licence">Prikaži tekst licence</string>
     <string name="credits_hide_licence">Sakrij tekst licence</string>
+
+    <!-- Rate Us, in-app update, push messages -->
+    <string name="rate_title">Kako vam se sviđa Noor Quran?</string>
+    <string name="rate_message">Vaša ocjena pomaže drugima da pronađu aplikaciju i govori nam šta treba poboljšati.</string>
+    <string name="rate_submit">Ocijeni</string>
+    <string name="rate_later">Možda kasnije</string>
+    <string name="rate_stars">Zvjezdice: %1$s od %2$s</string>
+    <string name="update_downloaded">Ažuriranje je preuzeto.</string>
+    <string name="update_restart">Pokreni ponovo</string>
+    <string name="general_channel">Opće poruke</string>
 </resources>

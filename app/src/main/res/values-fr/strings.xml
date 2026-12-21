@@ -692,4 +692,14 @@
     <string name="credits_libraries_body">L\'application est construite avec celles-ci, selon leurs licences :</string>
     <string name="credits_show_licence">Afficher le texte de la licence</string>
     <string name="credits_hide_licence">Masquer le texte de la licence</string>
+
+    <!-- Rate Us, in-app update, push messages -->
+    <string name="rate_title">Que pensez-vous de Noor Quran ?</string>
+    <string name="rate_message">Votre note aide d\'autres personnes à trouver l\'application et nous indique ce qu\'il faut améliorer.</string>
+    <string name="rate_submit">Noter</string>
+    <string name="rate_later">Plus tard</string>
+    <string name="rate_stars">Étoiles : %1$s sur %2$s</string>
+    <string name="update_downloaded">Une mise à jour a été téléchargée.</string>
+    <string name="update_restart">Redémarrer</string>
+    <string name="general_channel">Messages généraux</string>
 </resources>

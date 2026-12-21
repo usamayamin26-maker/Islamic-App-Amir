@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import androidx.activity.addCallback
 import androidx.core.view.WindowCompat
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commitNow
@@ -19,7 +20,9 @@ import com.jhw.noorquran.databinding.ActivityMainBinding
 import com.jhw.noorquran.presentation.ads.AdPlace
 import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.base.BaseActivity
+import com.jhw.noorquran.presentation.components.InAppUpdateManager
 import com.jhw.noorquran.presentation.components.MiniPlayer
+import com.jhw.noorquran.presentation.components.RateUsHost
 import com.jhw.noorquran.presentation.components.SkyTab
 import com.jhw.noorquran.presentation.components.exitBottomSheet
 import com.jhw.noorquran.presentation.components.pop
@@ -29,6 +32,7 @@ import com.jhw.noorquran.presentation.more.MoreFragment
 import com.jhw.noorquran.presentation.prayer.PrayerFragment
 import com.jhw.noorquran.presentation.quran.QuranFragment
 import com.jhw.noorquran.presentation.service.PlayerConnection
+import com.jhw.noorquran.utils.RateUs
 import com.jhw.noorquran.utils.SharedPref
 import com.jhw.noorquran.utils.applyNavigationBarBottomPadding
 import com.jhw.noorquran.utils.fitTogether
@@ -55,12 +59,17 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     private val player: PlayerConnection by inject()
     private val miniPlayer by lazy { MiniPlayer(binding.mini, player) }
     private val screenAds: ScreenAds by inject()
+    private val rateUs: RateUs by inject()
+    private var rateUsHost: RateUsHost? = null
     private var currentTab = MainTab.HOME
     private var shownTab: MainTab? = null
     private var exitSheet: BottomSheetDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Only over Home, never over a recitation or on the way from a prayer alert.
+        rateUsHost = RateUsHost(this, rateUs) { currentTab == MainTab.HOME && screenAds.mayShowOnReturn() }
+        InAppUpdateManager(this) { binding.bottomNav.root.takeIf { it.isVisible } }.checkForUpdate()
         // From now on every start goes from the splash straight to Home.
         if (!sharedPref.onboardingSeen) AppAnalytics.onboardingDone()
         sharedPref.onboardingSeen = true
@@ -97,7 +106,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
             navMore.onClick(0) { onTabClicked(MainTab.MORE) }
         }
         onBackPressedDispatcher.addCallback(this@MainActivity) {
-            if (currentTab != MainTab.HOME) selectTab(MainTab.HOME) else showExitSheet()
+            if (currentTab != MainTab.HOME) selectTab(MainTab.HOME) else rateUsHost?.beforeExit(::showExitSheet)
         }
     }
 
@@ -127,7 +136,9 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     /** Also after a dialog, the notification shade and an alert that was tapped: whatever came in between. */
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) updateStatusBarIcons()
+        if (!hasFocus) return
+        updateStatusBarIcons()
+        rateUsHost?.check()
     }
 
     /** One sheet at a time: Back is easily pressed twice. */
@@ -178,6 +189,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         updateStatusBarIcons()
         val isChange = shownTab != null && shownTab != tab
         shownTab = tab
+        rateUsHost?.check()
         with(binding.bottomNav) {
             navHome.isSelected = tab == MainTab.HOME
             navQuran.isSelected = tab == MainTab.QURAN

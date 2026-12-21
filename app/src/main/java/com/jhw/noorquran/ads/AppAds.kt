@@ -15,6 +15,9 @@ package com.jhw.noorquran.ads
  * counter_screen_buttons; the bottom bar uses is_show_home_btn_inter with counter_bottom_nav),
  * `is_show_<screen>_back_inter` (counter_back_btn). `<screen>` is an `AdPlace` in presentation/ads/ScreenAds.kt.
  *
+ * Not ads, but in the same JSON as in the other JH apps, and not touched by `all_ads_on`: `in_app_update_type`
+ * (InAppUpdateManager), `is_show_rate_us_auto`, `rate_us_after_count`, `is_show_rate_us_on_exit` (RateUs).
+ *
  * Ad ids are the same list as in the other JH apps: splash, language and onboarding (1-3) have their own, every
  * other screen uses the shared `admob_app_banner_id` / `_native_id` / `_inter_id`.
  */
@@ -32,6 +35,10 @@ object AppAds {
         {
           "all_ads_on": 1,
           "is_show_admob_resume_app_open": 1,
+          "in_app_update_type": 1,
+          "is_show_rate_us_auto": 1,
+          "rate_us_after_count": 3,
+          "is_show_rate_us_on_exit": 1,
           "counter_bottom_nav": 4,
           "counter_screen_buttons": 3,
           "counter_back_btn": 3,

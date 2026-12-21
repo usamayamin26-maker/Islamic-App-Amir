@@ -88,6 +88,7 @@ import com.jhw.noorquran.presentation.service.TrackItems
 import com.jhw.noorquran.presentation.service.TrackLinks
 import com.jhw.noorquran.utils.Constants
 import com.jhw.noorquran.utils.NetworkMonitor
+import com.jhw.noorquran.utils.RateUs
 import com.jhw.noorquran.utils.SharedPref
 import com.jhw.noorquran.utils.isInternetAvailable
 import com.jhw.noorquran.data.repository.StorageRepositoryImp
@@ -174,6 +175,7 @@ val SharedModule = module {
     single { TrackItems(androidContext(), get(), get(), get()) }
     single { PlayerConnection(androidContext(), get(), get(), get(), get(), get()) } bind AudioPlayer::class
     single { ScreenAds(get()) }
+    single { RateUs(get()) }
 
     // ---- view models ----
     viewModel { LanguageViewModel(get()) }
@@ -212,6 +214,7 @@ val SharedModule = module {
             audioRepository = get(),
             sharedPref = get(),
             online = get<NetworkMonitor>().isOnline,
+            onGoalReached = { get<RateUs>().onSuccess() },
         )
     }
     viewModel { TranslationViewModel(get()) }

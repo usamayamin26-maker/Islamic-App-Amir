@@ -41,11 +41,18 @@
         <item name="android:colorControlNormal">@color/brand</item>
     </style>
 
-    <style name="Theme.NoorQuran.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+    <!-- Every bottom sheet: edge to edge, so its own colour runs behind the navigation bar; Material pads the
+         content clear of it. -->
+    <style name="Base.Theme.NoorQuran.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.NoorQuran.BottomSheet</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimAmount">0.5</item>
         <item name="enableEdgeToEdge">true</item>
+    </style>
+
+    <!-- Android 7 to 8.0: the navigation buttons are always white, so they get a dark scrim. Later: values-v27. -->
+    <style name="Theme.NoorQuran.BottomSheet" parent="Base.Theme.NoorQuran.BottomSheet">
+        <item name="android:navigationBarColor">@color/navigation_scrim</item>
     </style>
 
     <style name="Widget.NoorQuran.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">

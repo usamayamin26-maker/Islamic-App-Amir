@@ -46,6 +46,7 @@ class PrayerAlarmScheduler(
     suspend fun planOnEveryChange() = sharedPref.alertChanges.debounce(CHANGES_PAUSE_MS).collect {
         try {
             PrayerNotifications.createChannel(context)
+            GeneralNotifications.createChannel(context)
             PrayerRefreshWorker.scheduleDaily(context)
             plan()
         } catch (e: CancellationException) {

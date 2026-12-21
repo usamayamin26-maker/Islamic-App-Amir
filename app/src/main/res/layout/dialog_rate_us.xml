@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rate Us (components/RateUsSheet). Its surface is the sheet container's, behind the gesture bar. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_14sdp"
+    android:paddingTop="@dimen/_9sdp"
+    android:paddingBottom="@dimen/_14sdp">
+
+    <View
+        android:layout_width="@dimen/_33sdp"
+        android:layout_height="@dimen/_3sdp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/shape_sheet_grabber"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/rate_title"
+        style="@style/Text.Noor.TabTitle"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:gravity="center_horizontal"
+        android:text="@string/rate_title"
+        android:textAlignment="gravity" />
+
+    <TextView
+        android:id="@+id/rate_message"
+        style="@style/Text.Noor.Body"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:gravity="center_horizontal"
+        android:text="@string/rate_message"
+        android:textAlignment="gravity" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/star1"
+            style="@style/Widget.NoorQuran.IconButton"
+            android:layout_width="@dimen/_44sdp"
+            android:layout_height="@dimen/_44sdp"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/ic_star"
+            tools:ignore="ContentDescription"
+            tools:tint="@color/accent" />
+
+        <ImageView
+            android:id="@+id/star2"
+            style="@style/Widget.NoorQuran.IconButton"
+            android:layout_width="@dimen/_44sdp"
+            android:layout_height="@dimen/_44sdp"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/ic_star"
+            tools:ignore="ContentDescription"
+            tools:tint="@color/accent" />
+
+        <ImageView
+            android:id="@+id/star3"
+            style="@style/Widget.NoorQuran.IconButton"
+            android:layout_width="@dimen/_44sdp"
+            android:layout_height="@dimen/_44sdp"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/ic_star"
+            tools:ignore="ContentDescription"
+            tools:tint="@color/accent" />
+
+        <ImageView
+            android:id="@+id/star4"
+            style="@style/Widget.NoorQuran.IconButton"
+            android:layout_width="@dimen/_44sdp"
+            android:layout_height="@dimen/_44sdp"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/ic_star"
+            tools:ignore="ContentDescription"
+            tools:tint="@color/accent" />
+
+        <ImageView
+            android:id="@+id/star5"
+            style="@style/Widget.NoorQuran.IconButton"
+            android:layout_width="@dimen/_44sdp"
+            android:layout_height="@dimen/_44sdp"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/ic_star"
+            tools:ignore="ContentDescription"
+            tools:tint="@color/accent" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_rate_later"
+            style="@style/Widget.NoorQuran.Button.Small.Soft"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="@dimen/_40sdp"
+            android:text="@string/rate_later" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_rate"
+            style="@style/Widget.NoorQuran.Button.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:minHeight="@dimen/_40sdp"
+            android:text="@string/rate_submit" />
+    </LinearLayout>
+</LinearLayout>

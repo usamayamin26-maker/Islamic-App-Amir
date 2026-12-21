@@ -98,8 +98,9 @@ object PrayerNotifications {
         }
     }
 
-    private fun Context.inAppLanguage(): Context = withLanguage(languageTag())
-
     /** From the app's one SharedPref (Koin starts in BaseApp, before any receiver runs). */
     private fun languageTag(): String = GlobalContext.get().get<SharedPref>().languageTag
 }
+
+/** Texts of a notification: a receiver or a service has the phone's language, not the app's. */
+internal fun Context.inAppLanguage(): Context = withLanguage(GlobalContext.get().get<SharedPref>().languageTag)

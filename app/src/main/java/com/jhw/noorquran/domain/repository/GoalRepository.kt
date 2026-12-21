@@ -13,8 +13,8 @@ interface GoalRepository {
     /** From [date] on: the days before keep the target they had. */
     suspend fun setTarget(date: LocalDate, target: Int)
 
-    /** Each ayah counts once a day: the ones this day already has change nothing. */
-    suspend fun addRead(date: LocalDate, ayahs: Collection<AyahId>)
+    /** Each ayah counts once a day: the ones this day already has change nothing. True when the goal is reached now. */
+    suspend fun addRead(date: LocalDate, ayahs: Collection<AyahId>): Boolean
 
     /** The last seven days, the streaks (today breaks none while it is not reached) and this month's ayahs. */
     fun observeStats(today: LocalDate): Flow<GoalStats>

@@ -687,4 +687,14 @@
     <string name="credits_libraries_body">অ্যাপটি এগুলো দিয়ে তৈরি, তাদের নিজ নিজ লাইসেন্সে:</string>
     <string name="credits_show_licence">লাইসেন্সের লেখা দেখান</string>
     <string name="credits_hide_licence">লাইসেন্সের লেখা লুকান</string>
+
+    <!-- Rate Us, in-app update, push messages -->
+    <string name="rate_title">Noor Quran আপনার কেমন লেগেছে?</string>
+    <string name="rate_message">আপনার রেটিং অন্যদের অ্যাপটি খুঁজে পেতে সাহায্য করে এবং কী উন্নত করতে হবে তা আমাদের জানায়।</string>
+    <string name="rate_submit">রেটিং দিন</string>
+    <string name="rate_later">হয়তো পরে</string>
+    <string name="rate_stars">তারা: %2$s-এর মধ্যে %1$s</string>
+    <string name="update_downloaded">একটি আপডেট ডাউনলোড হয়েছে।</string>
+    <string name="update_restart">আবার চালু করুন</string>
+    <string name="general_channel">সাধারণ বার্তা</string>
 </resources>

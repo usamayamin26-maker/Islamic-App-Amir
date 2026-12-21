@@ -309,6 +309,25 @@
             </intent-filter>
         </receiver>
 
+        <!-- Push messages from the Firebase console. The channel is made in GeneralNotifications; the icon is a
+             white shape, as Android uses only its outline. -->
+        <service
+            android:name=".presentation.service.AppMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="general" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/brand" />
+
         <!-- Analytics and Crashlytics: on in release builds only (build.gradle.kts). No advertising or
              device id and no ad use of the analytics data. -->
         <meta-data

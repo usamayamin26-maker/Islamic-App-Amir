@@ -107,6 +107,7 @@ class ReaderViewModel(
     private val sharedPref: SharedPref,
     private val online: Flow<Boolean>,
     private val today: (ZoneId) -> LocalDate = { LocalDate.now(it) },
+    private val onGoalReached: () -> Unit = {},
 ) : ViewModel() {
 
     private val script = QuranScript.UTHMANI // IndoPak: docs/release-checklist.md 4
@@ -225,7 +226,7 @@ class ReaderViewModel(
     fun onAyahsRead(ids: List<AyahId>) {
         if (ids.isEmpty()) return
         val zone = placeRepository.getPlace()?.let { ZoneId.of(it.timezone) } ?: ZoneId.systemDefault()
-        viewModelScope.launch { goalRepository.addRead(today(zone), ids) }
+        viewModelScope.launch { if (goalRepository.addRead(today(zone), ids)) onGoalReached() }
     }
 
     fun onSaveClicked(ayah: Ayah, surah: Surah) {

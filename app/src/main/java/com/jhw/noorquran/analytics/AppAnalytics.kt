@@ -9,6 +9,7 @@ import com.jhw.noorquran.BuildConfig
 import com.jhw.noorquran.domain.entities.AppLanguage
 import com.jhw.noorquran.domain.entities.ShareFormat
 import com.jhw.noorquran.domain.entities.ShareKind
+import com.jhw.noorquran.utils.RateUsPrompt
 
 /**
  * The one door to Firebase Analytics and Crashlytics (as in the other JH apps), which never throws. Only the
@@ -76,6 +77,11 @@ object AppAnalytics {
     )
 
     fun toolOpened(tool: AnalyticsTool) = send(AnalyticsEvent.TOOL_OPENED, AnalyticsParam.TOOL to tool.id)
+
+    fun rateUsShown(trigger: RateUsPrompt.Trigger) =
+        send(AnalyticsEvent.RATE_US_SHOWN, AnalyticsParam.TRIGGER to trigger.name.lowercase())
+
+    fun rateUsSubmitted(stars: Int) = send(AnalyticsEvent.RATE_US_SUBMIT, AnalyticsParam.STARS to stars.toLong())
 
     /** The screen in front; the same one again (back from the recents list) counts once. */
     fun screen(screen: AnalyticsScreen) = safely {

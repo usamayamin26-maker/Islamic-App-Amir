@@ -13,6 +13,7 @@ import com.jhw.noorquran.ads.SplashAds
 import com.jhw.noorquran.ads.SplashSession
 import com.jhw.noorquran.databinding.ActivitySplashBinding
 import com.jhw.noorquran.presentation.base.BaseActivity
+import com.jhw.noorquran.utils.RateUs
 import com.jhw.noorquran.utils.SharedPref
 import com.jhw.noorquran.utils.applyNavigationBarBottomPadding
 import com.jhw.noorquran.utils.applyStatusBarTopMargin
@@ -37,6 +38,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     override val darkStatusBarContent: Boolean = true
 
     private val sharedPref: SharedPref by inject()
+    private val rateUs: RateUs by inject()
 
     private var progress: ObjectAnimator? = null
     private var isConsentSettled = false
@@ -62,7 +64,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
             finish()
             return
         }
-        if (savedInstanceState == null) SplashSession.start(this)
+        if (savedInstanceState == null) {
+            SplashSession.start(this)
+            rateUs.prompt.startSession()
+        }
         onBackPressedDispatcher.addCallback(this) { }
         progress = ObjectAnimator.ofInt(binding.splashProgress, "progress", 0, PROGRESS_WHILE_LOADING).apply {
             duration = MAX_AD_WAIT_MS

@@ -687,4 +687,14 @@
     <string name="credits_libraries_body">Uygulama, lisanslarına uygun olarak bunlarla yapıldı:</string>
     <string name="credits_show_licence">Lisans metnini göster</string>
     <string name="credits_hide_licence">Lisans metnini gizle</string>
+
+    <!-- Rate Us, in-app update, push messages -->
+    <string name="rate_title">Noor Quran uygulamasını nasıl buldunuz?</string>
+    <string name="rate_message">Puanınız başkalarının uygulamayı bulmasına yardımcı olur ve bize neyi geliştireceğimizi gösterir.</string>
+    <string name="rate_submit">Puan ver</string>
+    <string name="rate_later">Belki sonra</string>
+    <string name="rate_stars">Yıldız: %1$s / %2$s</string>
+    <string name="update_downloaded">Bir güncelleme indirildi.</string>
+    <string name="update_restart">Yeniden başlat</string>
+    <string name="general_channel">Genel mesajlar</string>
 </resources>

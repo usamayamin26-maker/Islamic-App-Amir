@@ -32,6 +32,7 @@
     <color name="brand_bright">#10805F</color>
     <color name="brand_deep">#063B30</color>
     <color name="icon_gold">#FFD27A</color>
+    <color name="star_off">#D5DDD8</color>
     <color name="badge_line">#B9D9CC</color>
     <color name="card_stroke">#E3EBE5</color>
     <color name="card_peach">#FDEFE8</color>

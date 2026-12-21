@@ -32,13 +32,15 @@ interface GoalDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertRead(ayahs: List<ReadAyahEntity>): List<Long>
 
-    /** Counts only the [ayahs] that this day does not have yet. */
+    /** Counts only the [ayahs] that this day does not have yet. True when they reach the day's target. */
     @Transaction
-    suspend fun addRead(date: String, ayahs: List<ReadAyahEntity>, defaultTarget: Int) {
+    suspend fun addRead(date: String, ayahs: List<ReadAyahEntity>, defaultTarget: Int): Boolean {
         val added = insertRead(ayahs).count { it != -1L }
-        if (added == 0) return
+        if (added == 0) return false
         val row = goal(date) ?: DailyGoalEntity(date, newest(date)?.target ?: defaultTarget, 0)
-        save(row.copy(read = row.read + added))
+        val read = row.read + added
+        save(row.copy(read = read))
+        return row.read < row.target && read >= row.target
     }
 
     @Transaction

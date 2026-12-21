@@ -682,4 +682,14 @@
     <string name="credits_libraries_body">Aplikasi ini dibina dengan pustaka berikut, di bawah lesennya:</string>
     <string name="credits_show_licence">Tunjukkan teks lesen</string>
     <string name="credits_hide_licence">Sembunyikan teks lesen</string>
+
+    <!-- Rate Us, in-app update, push messages -->
+    <string name="rate_title">Apa pendapat anda tentang Noor Quran?</string>
+    <string name="rate_message">Penilaian anda membantu orang lain menemui aplikasi ini dan memberitahu kami apa yang perlu ditambah baik.</string>
+    <string name="rate_submit">Beri penilaian</string>
+    <string name="rate_later">Mungkin nanti</string>
+    <string name="rate_stars">Bintang: %1$s daripada %2$s</string>
+    <string name="update_downloaded">Kemas kini telah dimuat turun.</string>
+    <string name="update_restart">Mula semula</string>
+    <string name="general_channel">Mesej umum</string>
 </resources>

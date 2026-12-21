@@ -55,6 +55,16 @@ class UserRepositoriesTest : RoomTest() {
     }
 
     @Test
+    fun `adding ayahs says once when the day's goal is reached`() = runTest {
+        val repository = GoalRepositoryImp(db.goalDao())
+        repository.setTarget(today, 5)
+        assertFalse(repository.addRead(today, ayahs(4)))
+        assertTrue(repository.addRead(today, ayahs(6)))
+        assertFalse(repository.addRead(today, ayahs(6)))
+        assertFalse(repository.addRead(today, ayahs(9)))
+    }
+
+    @Test
     fun `recent searches are kept once each, the newest twenty`() = runTest {
         val repository = SearchRepositoryImp(FakeApi().client, db.recentSearchDao(), db.quranDao())
         val dao = db.recentSearchDao()

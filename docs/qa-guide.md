@@ -35,7 +35,7 @@ Unless a step says otherwise, the phone is online. "Back" means the back gesture
 
 | Steps | Expected |
 |---|---|
-| Open the app the first time. | A short splash with a sky, then "Choose language". |
+| Open the app the first time. | A short splash with a sky, then "Choose language". No language is ticked and Done is faint until you pick one. |
 | Pick Urdu. | Every screen turns to Urdu and right to left at once. |
 | Go through the three onboarding pages. | Each page has its own sky; Skip works on every page. |
 | On "Location and alerts", allow location. | Your city appears; today's prayer times load. |
@@ -136,6 +136,16 @@ All ads in this version are **test ads** (marked "Test Ad"); tapping them is saf
 | Play a recitation, then use the app, leave it and come back. | No ad of any kind while it plays. |
 | Open the app from a prayer alert. | The Prayer tab, with no full-screen ad before it. |
 
+### Rate Us, updates and messages
+
+| Steps | Expected |
+|---|---|
+| Three times in all: share or save a picture, reach the daily goal, or finish a download. Then go to Home. | "How do you like Noor Quran?" with three of five stars. Only over Home, never while a recitation plays or within an hour of a prayer alert. |
+| 4 or 5 stars, Rate. | The Play Store page. 1 to 3 stars: an email to the company. Afterwards the sheet never comes by itself again. |
+| "Maybe later", then Back on Home. | The sheet once more, then "Close Noor Quran?". Not again until the app is opened anew and three more are done. |
+| A message sent from the Firebase console, app open and app closed. | A notification with the book icon; a tap opens the app. Android's settings show "General messages" apart from "Prayer alerts". |
+| Any bottom sheet on Android 7 to 9 with three buttons. | Back, Home and Recents are clearly visible below it. |
+
 ### Without internet
 
 | Steps | Expected |
@@ -169,7 +179,7 @@ The developers tested on Android emulators. Please test these on real phones:
   language for them yet. Tafsir is in English and Arabic only.
 - The IndoPak script is not offered yet.
 - Arabic search finds words only when typed with the Quran's own vowel marks.
-- Ads are test ads. No purchases and no in-app updates in this version.
+- Ads are test ads. No purchases in this version. In-app updates work only for an app installed from Google Play.
 - Crashes are reported to us by themselves (no personal data in them). Please still report every crash by hand (below),
   with what you were doing: that tells us more than the report.
 - The privacy policy and terms of use have no address yet, so they are not in Settings.

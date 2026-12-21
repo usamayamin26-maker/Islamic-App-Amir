@@ -75,7 +75,7 @@ analytics/                  AppAnalytics (the only door to Analytics and Crashly
 di/SharedModule.kt          the one Koin module
 utils/                      SharedPref, SerializingHelper, Extensions, Constants,
                             QiblaMath, CompassMath, SunMath, GoalMath, HijriDates, DesiCalendar, ZakatMath,
-                            LocalNumbers, HtmlText, HadithPaging, CardText (pure, unit tested)
+                            LocalNumbers, HtmlText, HadithPaging, CardText, RateUsPrompt (pure, unit tested), RateUs
 data/local/                 AppDatabase, dao/, entities/, CityCatalog (assets/cities.json)
 data/remote/                NetworkClient, NetworkUtil, RequestType, ApiData, ApiResult
 data/repository/            *RepositoryImp
@@ -88,7 +88,7 @@ presentation/               MainActivity (tab host), Screens (every intent)
   base/ components/ adapters/ ads/ (ScreenAds)
   onboarding/ home/ quran/ prayer/ listen/ more/ duas/ hadith/ names/ tasbeeh/ calendar/
   zakat/ saved/ settings/
-  service/                  PlayerService, PrayerAlarmScheduler, PrayerAlarmReceiver, BootReceiver
+  service/                  PlayerService, PrayerAlarmScheduler, PrayerAlarmReceiver, BootReceiver, AppMessagingService
 ```
 
 - Kotlin, XML + ViewBinding, Koin, Ktor (OkHttp engine), kotlinx.serialization, Room, WorkManager,
@@ -213,14 +213,16 @@ only when asked in that same message. Read a device setting before changing it a
 `android.util.Log` with a private `TAG` per class, network logs in debug builds only. Commit messages:
 short and plain, no mention of Claude or AI, no trailers.
 
-### Firebase, ads, in-app update, in-app purchase
+### Firebase, ads, in-app update, Rate Us, in-app purchase
 
 - **Firebase:** Analytics and Crashlytics since F1b (project noor-e-quran-d5e6c; collection on in release builds only
-  through the `FIREBASE_COLLECTION` placeholder), Remote Config since UI1 for the ads JSON. Only `analytics/AppAnalytics`
-  and `ads/RemoteConfigManager` import Firebase. Events, parameters and screens are fixed enums in
+  through the `FIREBASE_COLLECTION` placeholder), Remote Config since UI1 for the ads JSON, Cloud Messaging since 21 Dec 2026.
+  Only `analytics/AppAnalytics`, `ads/RemoteConfigManager` and `presentation/service/AppMessagingService` import Firebase. Events, parameters and screens are fixed enums in
   `analytics/AnalyticsEvent`; values are numbers or from fixed lists. Never send location, city, searches, zakat figures,
   own dhikr texts or what someone saved; AppAnalyticsTest checks it. A new event or parameter goes into that test and
-  into release-checklist items 9 and 10.
+  into release-checklist items 9 and 10 and docs/FirebaseEvents.md.
+- **Push messages:** channel `general` (`GeneralNotifications`), apart from the prayer alerts' `prayer`. Nothing of a
+  message is stored or logged; the token goes to Logcat in debug builds only.
 - **Ads (since UI1):** `ads/` is the package shared by the JH apps, copied from All Media Player: do not change it for
   this app alone. Ours are `ads/AppAds.kt` (Remote Config parameter `NoorQuranAds`, debug `NoorQuranAdsDebug`, default
   JSON) and `presentation/ads/ScreenAds.kt` (the app's rules, `AdPlace`). docs/NoorQuranAds.json is the console's value,
@@ -237,7 +239,13 @@ short and plain, no mention of Claude or AI, no trailers.
   `ScreenAds.NO_ADS_OVER`; a new screen of worship goes into it. Never an interstitial on the way to one of them.
 - No ad of any kind while a recitation plays, and no app open ad within an hour of a prayer alert. Screens go through
   `ScreenAds` (`slots`, `forward`, `back`), never straight to `AdsController`; only the splash, language and onboarding do.
-- **Not now:** in-app update, in-app purchase. No dependency and no flag for them until the owner asks.
+- **In-app update:** `components/InAppUpdateManager` from MainActivity, `in_app_update_type` (0 off, 1 flexible, 2 immediate).
+- **Rate Us:** `utils/RateUsPrompt` (the rules, unit tested), `utils/RateUs`, `components/RateUsHost`. A success is a daily
+  goal reached, a download done, a picture shared or saved. The sheet comes over Home only, never while a recitation
+  plays or within an hour of a prayer alert. Keys `is_show_rate_us_auto`, `rate_us_after_count`, `is_show_rate_us_on_exit`.
+  These keys and the update's sit in the ads JSON, but `all_ads_on` does not touch them.
+- **First run:** no language has the tick and Done waits for a choice.
+- **Not now:** in-app purchase. No dependency and no flag for it until the owner asks.
 
 ### Git
 
