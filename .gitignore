@@ -34,11 +34,9 @@ google-services.json.bak
 .DS_Store
 
 # Claude Code: local settings and the per-task report stay local.
-# CLAUDE.md is committed (the global git ignore lists it, hence the "!").
 .claude/
 /docs/prompt-history/
 /docs/last-prompt-result.md
-!/CLAUDE.md
 
 # Local working files: prompts, screenshots and reports from Claude sessions; device dumps.
 /Claude outputs/
