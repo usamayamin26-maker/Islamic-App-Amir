@@ -13,6 +13,7 @@ import com.jhw.noorquran.R
 import com.jhw.noorquran.domain.entities.Place
 import com.jhw.noorquran.domain.entities.Prayer
 import com.jhw.noorquran.presentation.MainActivity
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.MainTab
 import com.jhw.noorquran.presentation.components.label
 import com.jhw.noorquran.utils.SharedPref
@@ -91,6 +92,7 @@ object PrayerNotifications {
             .build()
         try {
             NotificationManagerCompat.from(context).notify(id, notification)
+            ScreenAds.onPrayerAlert()
         } catch (e: SecurityException) {
             Log.w(TAG, "Notifications were switched off meanwhile", e)
         }

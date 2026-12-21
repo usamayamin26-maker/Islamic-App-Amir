@@ -121,6 +121,21 @@ Unless a step says otherwise, the phone is online. "Back" means the back gesture
 | Send feedback. | An email to info@jointhashworks.com with only the app version, Android version and phone model in it. |
 | Sources and credits. | Where every text, recitation, font and library comes from, with the licence texts. Works offline. |
 
+### Ads
+
+All ads in this version are **test ads** (marked "Test Ad"); tapping them is safe. The real ones come later.
+
+| Steps | Expected |
+|---|---|
+| Open the app. | A test ad after the splash screen, then the app. Without internet: no ad, the app opens. |
+| Language and onboarding on a fresh install. | A small ad at the bottom; a full-screen ad after "Start". |
+| Home, More, Settings, Calendar, Zakat, Saved, Downloads, monthly timetable, the exit sheet. | A small ad, marked as an ad, never on top of a button or text. |
+| Move between Home, Prayer and More, open tools such as Zakat, go back from them. | A full-screen ad every few times, never each time. |
+| Leave the app and come back. | Sometimes a full-screen ad, but never over the screens in the next line. |
+| Reader, tafsir, word by word, search, duas, hadith, 99 Names, tasbeeh, Qibla, player, share as picture. | **Never any ad**, and none on the way in. The Quran, Prayer and Listen tabs show none inside. Please report every exception. |
+| Play a recitation, then use the app, leave it and come back. | No ad of any kind while it plays. |
+| Open the app from a prayer alert. | The Prayer tab, with no full-screen ad before it. |
+
 ### Without internet
 
 | Steps | Expected |
@@ -154,7 +169,7 @@ The developers tested on Android emulators. Please test these on real phones:
   language for them yet. Tafsir is in English and Arabic only.
 - The IndoPak script is not offered yet.
 - Arabic search finds words only when typed with the Quran's own vowel marks.
-- No ads, no purchases, no in-app updates in this version.
+- Ads are test ads. No purchases and no in-app updates in this version.
 - Crashes are reported to us by themselves (no personal data in them). Please still report every crash by hand (below),
   with what you were doing: that tells us more than the report.
 - The privacy policy and terms of use have no address yet, so they are not in Settings.

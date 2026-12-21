@@ -31,16 +31,18 @@ import com.jhw.noorquran.domain.view_models.HomeViewModel
 import com.jhw.noorquran.presentation.MainActivity
 import com.jhw.noorquran.presentation.MainTab
 import com.jhw.noorquran.presentation.Screens
+import com.jhw.noorquran.presentation.ads.AdPlace
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.base.BaseFragment
 import com.jhw.noorquran.presentation.components.SkyScrim
 import com.jhw.noorquran.presentation.components.SkyTab
 import com.jhw.noorquran.presentation.components.ayahReference
 import com.jhw.noorquran.presentation.components.enter
 import com.jhw.noorquran.presentation.components.hadithReference
-import com.jhw.noorquran.presentation.components.shareTextOf
 import com.jhw.noorquran.presentation.components.isArabicScript
 import com.jhw.noorquran.presentation.components.label
 import com.jhw.noorquran.presentation.components.prayerTime
+import com.jhw.noorquran.presentation.components.shareTextOf
 import com.jhw.noorquran.presentation.components.surahName
 import com.jhw.noorquran.utils.HomeMoment
 import com.jhw.noorquran.utils.appLocale
@@ -73,6 +75,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), SkyTab {
 
     private val viewModel: HomeViewModel by viewModel()
     private val player: AudioPlayer by inject()
+    private val screenAds: ScreenAds by inject()
     private var skyScrim: SkyScrim? = null
     override val isSkyGone: Boolean get() = skyScrim?.isSkyGone == true
     private val mainActivity: MainActivity get() = requireActivity() as MainActivity
@@ -107,6 +110,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), SkyTab {
         sky.keepClearOf(hero)
         setupSky()
         setupClicks()
+        screenAds.slot(requireActivity(), viewLifecycleOwner, adSlotMid, AdPlace.HOME, ScreenAds.MID)
+        screenAds.slot(requireActivity(), viewLifecycleOwner, adSlotBottom, AdPlace.HOME)
         prayerCells.values.map { it.getChildAt(1) as TextView }.fitTogether()
         listOf(search, settings, ayahPlay, ayahShare, ayahSave, duaShare, hadithShare).forEach { it.expandTouchTarget() }
     }
@@ -120,8 +125,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), SkyTab {
     private fun setupClicks() = with(binding) {
         cityButton.opens { Screens.city(requireContext()) }
         search.opens { Screens.search(requireContext()) }
-        settings.opens { Screens.settings(requireContext()) }
-        dates.opens { Screens.calendar(requireContext()) }
+        settings.opensAfterAd { Screens.settings(requireContext()) }
+        dates.opensAfterAd { Screens.calendar(requireContext()) }
         continueCard.onClick {
             viewModel.state.value.continueReading?.let {
                 Screens.open(requireContext(), Screens.reader(requireContext(), AyahId(it.surah.number, it.ayah)))
@@ -139,7 +144,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), SkyTab {
                 }
             }
         }
-        goalCard.opens { Screens.goal(requireContext()) }
+        goalCard.opensAfterAd { Screens.goal(requireContext()) }
         duaMore.opens { Screens.duas(requireContext()) }
         duaCard.opens { viewModel.state.value.daily?.dua?.let { Screens.dua(requireContext(), it.id) } }
         duaShare.opens { viewModel.state.value.daily?.dua?.let { Screens.shareCard(requireContext(), requireContext().shareTextOf(it)) } }
@@ -159,6 +164,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), SkyTab {
     /** Null while what it opens has not loaded yet: the tap then does nothing. */
     private fun View.opens(screen: () -> Intent?) =
         onClick { screen()?.let { Screens.open(requireContext(), it) } }
+
+    /** Only for screens that are not of the Quran, a dua, a hadith or the Qibla. */
+    private fun View.opensAfterAd(screen: () -> Intent) = onClick {
+        screenAds.forward(requireActivity(), AdPlace.HOME) { if (isAdded) Screens.open(requireContext(), screen()) }
+    }
 
     override fun observeState() {
         viewModel.state.collectState(::show)

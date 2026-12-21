@@ -12,6 +12,8 @@ import com.jhw.noorquran.domain.view_models.DownloadsUiState
 import com.jhw.noorquran.domain.view_models.DownloadsViewModel
 import com.jhw.noorquran.presentation.adapters.RowAdapter
 import com.jhw.noorquran.presentation.adapters.showAsCardRow
+import com.jhw.noorquran.presentation.ads.AdPlace
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.AppDialog
 import com.jhw.noorquran.presentation.components.formatSize
@@ -35,6 +37,7 @@ class DownloadsActivity : BaseActivity<ActivityDownloadsBinding>() {
     override val applyDefaultInsets: Boolean = false
 
     private val viewModel: DownloadsViewModel by viewModel()
+    private val screenAds: ScreenAds by inject()
 
     /** What is paused stays where it is while this is open. */
     private val connection: PlayerConnection by inject()
@@ -45,6 +48,8 @@ class DownloadsActivity : BaseActivity<ActivityDownloadsBinding>() {
         lifecycle.addObserver(connection)
         setNavigationBarGround(getColor(R.color.screen_background))
         header.setUp(R.string.downloads_title, ::finish)
+        adSlotBottom.applyNavigationBarBottomPadding()
+        screenAds.slot(this@DownloadsActivity, this@DownloadsActivity, adSlotBottom, AdPlace.DOWNLOADS)
         list.applyNavigationBarBottomPadding()
         list.itemAnimator = null
         list.adapter = adapter

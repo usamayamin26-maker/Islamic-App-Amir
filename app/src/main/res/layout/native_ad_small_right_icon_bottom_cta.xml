@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Native layout 8 (<screen>_<position>_native = 8): headline / [Ad tag] description / CTA | [icon].
+    No media. Same pattern as layouts 1-5: headline on top, Ad tag + description under it, a 50dp
+    CTA (15sp, 12dp corners); the 60dp icon centred on the right (below the AdChoices corner), the CTA
+    as wide as the text column.
+    Content height is fixed (96dp) to match layout_native_ad_skeleton_small_right_icon_bottom_cta.xml.
+    Colors are applied at runtime by NativeAdStyler; the ones set here are the same defaults.
+-->
+<com.google.android.gms.ads.nativead.NativeAdView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_ad_placeholder"
+    android:padding="10dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="96dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ad_app_icon"
+            android:layout_width="74dp"
+            android:layout_height="74dp"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.NativeAd.Icon" />
+
+        <!-- Without an icon the text reaches the right edge: the 20dp gone margin keeps it clear of AdChoices -->
+        <TextView
+            android:id="@+id/ad_headline"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/manrope_semi_bold"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/native_ad_heading"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toStartOf="@id/ad_app_icon"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_goneMarginEnd="20dp" />
+
+        <TextView
+            android:id="@+id/tvAdBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_native_ad_tag"
+            android:fontFamily="@font/manrope_regular"
+            android:paddingStart="5dp"
+            android:paddingTop="0dp"
+            android:paddingEnd="5dp"
+            android:paddingBottom="0dp"
+            android:text="@string/ad_attribution"
+            android:textColor="@color/native_ad_tag_text"
+            android:textSize="11sp"
+            app:layout_constraintStart_toStartOf="@id/ad_headline"
+            app:layout_constraintTop_toBottomOf="@id/ad_headline" />
+
+        <TextView
+            android:id="@+id/ad_body"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/manrope_regular"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/native_ad_description"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="@id/ad_headline"
+            app:layout_constraintStart_toEndOf="@id/tvAdBadge"
+            app:layout_constraintTop_toTopOf="@id/tvAdBadge" />
+
+        <Button
+            android:id="@+id/ad_call_to_action"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_native_ad_button"
+            android:fontFamily="@font/manrope_semi_bold"
+            android:includeFontPadding="false"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:maxLines="1"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:textAllCaps="false"
+            android:textColor="@color/native_ad_button_text"
+            android:textSize="15sp"
+            app:backgroundTint="@null"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/ad_headline"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.gms.ads.nativead.NativeAdView>

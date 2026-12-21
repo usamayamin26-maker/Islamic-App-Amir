@@ -42,4 +42,53 @@
             android:textColor="@color/on_brand"
             android:textSize="@dimen/_23ssp" />
     </LinearLayout>
+
+    <!-- What the launch is doing, then the button (is_show_splash_continue_btn) or straight on. -->
+    <LinearLayout
+        android:id="@+id/splash_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/splash_progress"
+            android:layout_width="@dimen/_170sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_24sdp"
+            android:importantForAccessibility="no"
+            android:max="1000"
+            app:indicatorColor="@color/accent"
+            app:trackColor="@color/on_sky_track"
+            app:trackCornerRadius="@dimen/_3sdp"
+            app:trackStopIndicatorSize="0dp"
+            app:trackThickness="@dimen/_5sdp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/splash_start"
+            style="@style/Widget.NoorQuran.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_28sdp"
+            android:layout_marginBottom="@dimen/_6sdp"
+            android:text="@string/action_start"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/splash_ads_notice"
+            style="@style/Text.Noor"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:text="@string/splash_may_contain_ads"
+            android:textColor="@color/on_brand"
+            android:textSize="@dimen/_9ssp"
+            android:visibility="gone" />
+
+        <com.jhw.noorquran.ads.AdSlotView
+            android:id="@+id/ad_slot_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:nativeMarginHorizontal="@dimen/_14sdp" />
+    </LinearLayout>
 </FrameLayout>

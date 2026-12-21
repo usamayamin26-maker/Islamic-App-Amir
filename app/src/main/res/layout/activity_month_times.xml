@@ -80,4 +80,12 @@
             android:layout_gravity="center"
             android:visibility="gone" />
     </FrameLayout>
+
+    <com.jhw.noorquran.ads.AdSlotView
+        android:id="@+id/ad_slot_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/card_surface"
+        android:visibility="gone"
+        app:nativeMarginHorizontal="@dimen/_14sdp" />
 </LinearLayout>

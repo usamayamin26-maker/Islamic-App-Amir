@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Light defaults for the ads bundle. Part of the self-contained `ads` package: every colour the
+    ad layouts, drawables and NativeAdStyler need is named here, so the bundle pastes into another
+    project without dragging any of this app's palette with it. This app is light
+    theme only, so there is no values-night copy.
+
+    These are only the fallbacks. When the matching native_ad_* Remote Config parameter holds a
+    valid "#RRGGBB" / "#AARRGGBB" value, NativeAdStyler overrides them at runtime.
+-->
+<resources>
+
+    <!-- Native ad card: fill and 1dp outline (bg_ad_placeholder) -->
+    <color name="native_ad_card_bg">#FFFFFFFF</color>
+    <color name="native_ad_card_border">@color/card_stroke</color>
+
+    <!-- Full-screen native ad: dialog root, the ad's own root and the nav bar strip -->
+    <color name="native_ad_full_screen_bg">#FFFFFFFF</color>
+
+    <!-- "Ad" tag (bg_native_ad_tag); the border takes the tag text colour unless overridden -->
+    <color name="native_ad_tag_text">@color/on_accent_soft</color>
+    <color name="native_ad_tag_bg">@color/accent_soft</color>
+
+    <!-- Headline and description -->
+    <color name="native_ad_heading">@color/text_primary</color>
+    <color name="native_ad_description">@color/text_secondary</color>
+
+    <!-- Call to action (bg_native_ad_button) -->
+    <color name="native_ad_button_text">#FFFFFFFF</color>
+    <color name="native_ad_button_bg">@color/brand</color>
+
+    <!-- Loading placeholders: the shimmer skeleton blocks -->
+    <color name="ad_placeholder_skeleton">@color/card_stroke</color>
+
+    <!-- "Loading ad…" centred on a shimmer placeholder; muted against the skeleton behind it -->
+    <color name="ad_loading_label">#66000000</color>
+
+    <!-- "Ad Loading.." dialog and the full-screen dialog's close button -->
+    <color name="ad_dialog_text">@color/text_primary</color>
+    <color name="ad_dialog_muted">@color/text_secondary</color>
+    <color name="ad_dialog_progress">@color/brand</color>
+
+    <!-- Behind the large ad's 16:9 media, so a letterboxed creative sits on a neutral field -->
+    <color name="ad_media_bg">@color/brand_soft</color>
+
+    <!-- Backdrop drawn under a full-screen app open ad once it is up (it hides the screen around the
+         translucent AdActivity) and kept after a splash ad until the next screen opens. It is the
+         app's own screen background, never black, so that moment never reads as a black frame. -->
+    <color name="ad_backdrop">@color/screen_background</color>
+</resources>

@@ -88,7 +88,7 @@ class CreditsActivity : BaseActivity<ActivityCreditsBinding>() {
         const val LIBRARIES =
             "Apache License 2.0:\n" +
                 "AndroidX (AppCompat, Core, Activity, Fragment, ConstraintLayout, RecyclerView, ViewPager2, Lifecycle, " +
-                "Room, WorkManager, Media3), Material Components for Android: Google\n" +
+                "Room, WorkManager, Media3), Material Components for Android, Firebase: Google\n" +
                 "Kotlin, kotlinx.coroutines, kotlinx.serialization, Ktor: JetBrains\n" +
                 "OkHttp, Okio: Square\n" +
                 "Koin: Kotzilla and the Koin contributors\n\n" +
@@ -96,6 +96,9 @@ class CreditsActivity : BaseActivity<ActivityCreditsBinding>() {
                 "GNU General Public License 2.0 with the Classpath Exception:\n" +
                 "desugar_jdk_libs: Google, from OpenJDK (https://github.com/google/desugar_jdk_libs)\n\n" +
                 "Android Software Development Kit License:\n" +
-                "Google Play services, location (https://developer.android.com/studio/terms)"
+                "Google Play services, location; Google Mobile Ads SDK; User Messaging Platform " +
+                "(https://developer.android.com/studio/terms)\n\n" +
+                "BSD License:\nShimmer for Android: Facebook (https://github.com/facebook/shimmer-android)\n\n" +
+                "The ad partners' own terms:\nUnity Ads, Mintegral, Pangle, Meta Audience Network, AppLovin, Yandex Ads"
     }
 }

@@ -263,6 +263,14 @@
                     android:textAlignment="center"
                     tools:text="4 Poh 2083" />
             </LinearLayout>
+
+            <com.jhw.noorquran.ads.AdSlotView
+                android:id="@+id/ad_slot_bottom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:visibility="gone"
+                app:nativeMarginHorizontal="@dimen/_14sdp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

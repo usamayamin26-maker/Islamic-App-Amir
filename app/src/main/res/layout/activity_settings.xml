@@ -119,6 +119,14 @@
                 android:layout_marginTop="@dimen/_18sdp"
                 android:gravity="center"
                 android:textAlignment="center" />
+
+            <com.jhw.noorquran.ads.AdSlotView
+                android:id="@+id/ad_slot_bottom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:visibility="gone"
+                app:nativeMarginHorizontal="0dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

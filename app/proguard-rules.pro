@@ -11,3 +11,7 @@
 # Crashlytics: line numbers for the uploaded mapping.txt.
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
+
+# AdMob mediation: the adapters bring their own rules. Pangle refers to two nested enums that are not in its AAR.
+-dontwarn com.bytedance.sdk.openadsdk.core.model.NetExtParams$RenderType
+-dontwarn com.bytedance.sdk.openadsdk.core.settings.TTSdkSettings$FETCH_REQUEST_SOURCE

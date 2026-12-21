@@ -1,6 +1,7 @@
 package com.jhw.noorquran.presentation.base
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -16,6 +17,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewbinding.ViewBinding
+import com.jhw.noorquran.ads.AdsController
 import com.jhw.noorquran.analytics.AnalyticsScreen
 import com.jhw.noorquran.analytics.AnalyticsTool
 import com.jhw.noorquran.analytics.AppAnalytics
@@ -84,6 +86,15 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         analyticsScreen?.let(AppAnalytics::screen)
+    }
+
+    /** Sent to another app (share, rate, the phone's settings): the way back shows no app open ad. */
+    @Deprecated("Deprecated in Java")
+    @Suppress("DEPRECATION")
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        val target = intent.component?.packageName ?: intent.`package`
+        if (target != packageName) AdsController.skipNextResume()
+        super.startActivityForResult(intent, requestCode, options)
     }
 
     /** Wire listeners, adapters and static text here. */

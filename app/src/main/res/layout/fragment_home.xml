@@ -831,6 +831,14 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <com.jhw.noorquran.ads.AdSlotView
+            android:id="@+id/ad_slot_mid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:visibility="gone"
+            app:nativeMarginHorizontal="@dimen/_14sdp" />
+
         <LinearLayout
             android:id="@+id/daily_texts"
             android:layout_width="match_parent"
@@ -1038,6 +1046,14 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
+
+        <com.jhw.noorquran.ads.AdSlotView
+            android:id="@+id/ad_slot_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:visibility="gone"
+            app:nativeMarginHorizontal="@dimen/_14sdp" />
     </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

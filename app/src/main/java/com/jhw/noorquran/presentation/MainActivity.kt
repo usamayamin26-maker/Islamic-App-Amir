@@ -12,9 +12,12 @@ import androidx.fragment.app.commitNow
 import androidx.lifecycle.Lifecycle
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.jhw.noorquran.R
+import com.jhw.noorquran.ads.AdsController
 import com.jhw.noorquran.analytics.AnalyticsScreen
 import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.databinding.ActivityMainBinding
+import com.jhw.noorquran.presentation.ads.AdPlace
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.MiniPlayer
 import com.jhw.noorquran.presentation.components.SkyTab
@@ -51,6 +54,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     private val sharedPref: SharedPref by inject()
     private val player: PlayerConnection by inject()
     private val miniPlayer by lazy { MiniPlayer(binding.mini, player) }
+    private val screenAds: ScreenAds by inject()
     private var currentTab = MainTab.HOME
     private var shownTab: MainTab? = null
     private var exitSheet: BottomSheetDialog? = null
@@ -86,11 +90,11 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         }
         with(bottomNav) {
             listOf(navHomeLabel, navQuranLabel, navPrayerLabel, navListenLabel, navMoreLabel).fitTogether()
-            navHome.onClick(0) { selectTab(MainTab.HOME) }
-            navQuran.onClick(0) { selectTab(MainTab.QURAN) }
-            navPrayer.onClick(0) { selectTab(MainTab.PRAYER) }
-            navListen.onClick(0) { selectTab(MainTab.LISTEN) }
-            navMore.onClick(0) { selectTab(MainTab.MORE) }
+            navHome.onClick(0) { onTabClicked(MainTab.HOME) }
+            navQuran.onClick(0) { onTabClicked(MainTab.QURAN) }
+            navPrayer.onClick(0) { onTabClicked(MainTab.PRAYER) }
+            navListen.onClick(0) { onTabClicked(MainTab.LISTEN) }
+            navMore.onClick(0) { onTabClicked(MainTab.MORE) }
         }
         onBackPressedDispatcher.addCallback(this@MainActivity) {
             if (currentTab != MainTab.HOME) selectTab(MainTab.HOME) else showExitSheet()
@@ -98,6 +102,15 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     }
 
     override fun observeState() = player.state.collectState(miniPlayer::show)
+
+    /** The tab interstitial (counter_bottom_nav), but never on the way to the Quran or to a recitation. */
+    private fun onTabClicked(tab: MainTab) {
+        if (tab == currentTab) return
+        if (tab == MainTab.QURAN || tab == MainTab.LISTEN) return selectTab(tab)
+        screenAds.forward(this, AdPlace.HOME, AdsController.Counter.BOTTOM_NAV) {
+            if (!supportFragmentManager.isStateSaved) selectTab(tab)
+        }
+    }
 
     /** Also used by Home: its prayers open Prayer, "All tools" opens More. */
     fun selectTab(tab: MainTab) {
@@ -120,7 +133,12 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     /** One sheet at a time: Back is easily pressed twice. */
     private fun showExitSheet() {
         if (exitSheet?.isShowing == true) return
-        exitSheet = exitBottomSheet(this) { finish() }.also { it.show() }
+        exitSheet = exitBottomSheet(
+            this,
+            // The sheet is its own lifecycle owner: its ad goes with it.
+            onSlot = { sheet, slot -> screenAds.slot(this, sheet, slot, AdPlace.EXIT) },
+            onExit = ::finish,
+        ).also { it.show() }
     }
 
     /** Fragments that came back with the saved state are used again; only missing ones are added. */

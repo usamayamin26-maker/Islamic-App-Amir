@@ -29,6 +29,9 @@ android {
 
         // Firebase Analytics and Crashlytics: release builds only.
         manifestPlaceholders["FIREBASE_COLLECTION"] = "false"
+
+        // The AdMob app id for the manifest: Google's test app id until the marketer sends ours.
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
     }
 
     buildFeatures {
@@ -150,6 +153,21 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
+
+    // Ads (ads/): Remote Config holds the ads JSON, UMP asks for consent. As in the other JH apps.
+    implementation(libs.firebase.config)
+    implementation(libs.play.services.ads)
+    implementation(libs.user.messaging.platform)
+    implementation(libs.shimmer)
+
+    // AdMob mediation, the same adapters as in All Media Player
+    implementation("com.unity3d.ads:unity-ads:4.21.0")
+    implementation("com.google.ads.mediation:unity:4.21.0.0")
+    implementation("com.google.ads.mediation:mintegral:17.1.81.1")
+    implementation("com.google.ads.mediation:pangle:8.4.0.5.0")
+    implementation("com.google.ads.mediation:facebook:6.22.0.1")
+    implementation("com.google.ads.mediation:applovin:13.6.4.2")
+    implementation("com.yandex.ads.adapter:admob-mobileads:8.6.0.0")
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

@@ -18,6 +18,8 @@ class Tool(
     @param:StringRes val hint: Int,
     @param:DrawableRes val ground: Int,
     val screen: (Context) -> Intent,
+    /** False for the screens of worship: they open at once. */
+    val mayFollowAd: Boolean = false,
 )
 
 class ToolAdapter(private val tools: List<Tool>, private val onClick: (Tool) -> Unit) :

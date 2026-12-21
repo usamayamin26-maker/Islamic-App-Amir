@@ -9,8 +9,12 @@ import android.os.StrictMode
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import com.jhw.noorquran.ads.AdsController
+import com.jhw.noorquran.ads.AdsSetup
+import com.jhw.noorquran.ads.AppAds
 import com.jhw.noorquran.analytics.AppAnalytics
 import com.jhw.noorquran.di.SharedModule
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.service.PrayerAlarmScheduler
 import com.jhw.noorquran.utils.SharedPref
 import com.jhw.noorquran.utils.withFixedFontScale
@@ -47,8 +51,23 @@ class BaseApp : Application() {
         }
 
         applyStoredLanguage()
+        setUpAds()
         scope.launch { get<PrayerAlarmScheduler>().planOnEveryChange() }
     }
+
+    /** Registers the ads. Consent, the SDK and Remote Config start from the splash (consent needs an activity). */
+    private fun setUpAds() = AdsController.init(
+        this,
+        AdsSetup(
+            remoteConfigKey = if (BuildConfig.DEBUG) AppAds.REMOTE_CONFIG_KEY_DEBUG else AppAds.REMOTE_CONFIG_KEY,
+            defaultJson = AppAds.DEFAULT_JSON,
+            isDebug = BuildConfig.DEBUG,
+            // Names of this run, so the check also holds where R8 has renamed them.
+            noResumeAdOver = ScreenAds.NO_ADS_OVER.map { it.simpleName }.toSet(),
+            allowResumeAd = { get<ScreenAds>().mayShowOnReturn() },
+            adsDisabled = { !AppAds.ADS_ENABLED || AdsController.config().allAdsOn == 0 },
+        ),
+    )
 
     /** Debug builds only: disk or network work on the main thread is written to the log as "StrictMode". */
     private fun watchMainThread() {

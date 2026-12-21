@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ads bundle strings (see values/strings_ads.xml). -->
+<resources>
+    <string name="ad_attribution">Anzeige</string>
+    <string name="ad_loading_dialog_message">Anzeige wird geladen…</string>
+    <string name="ad_loading_placeholder">Anzeige wird geladen…</string>
+    <string name="ad_close">Schließen</string>
+
+    <!-- Under the splash button, while a full-screen ad may follow. -->
+    <string name="splash_may_contain_ads">Diese Aktion kann Werbung enthalten</string>
+</resources>

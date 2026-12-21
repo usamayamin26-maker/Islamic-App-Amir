@@ -13,6 +13,8 @@ import com.jhw.noorquran.domain.view_models.MonthTimesUiState
 import com.jhw.noorquran.domain.view_models.MonthTimesViewModel
 import com.jhw.noorquran.presentation.Screens
 import com.jhw.noorquran.presentation.adapters.RowAdapter
+import com.jhw.noorquran.presentation.ads.AdPlace
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.hijriMonth
 import com.jhw.noorquran.presentation.components.label
@@ -35,6 +37,7 @@ import com.jhw.noorquran.utils.onClick
 import com.jhw.noorquran.utils.shareText
 import com.jhw.noorquran.utils.visibleIf
 import java.time.YearMonth
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /** A whole month in one table. */
@@ -44,6 +47,7 @@ class MonthTimesActivity : BaseActivity<ActivityMonthTimesBinding>() {
     override val applyDefaultInsets: Boolean = false
 
     private val viewModel: MonthTimesViewModel by viewModel()
+    private val screenAds: ScreenAds by inject()
     private val adapter = MonthAdapter()
 
     /** Today is scrolled to once, not again after every return. */
@@ -51,7 +55,9 @@ class MonthTimesActivity : BaseActivity<ActivityMonthTimesBinding>() {
 
     override fun setupViews(): Unit = with(binding) {
         setNavigationBarGround(getColor(R.color.screen_background))
-        header.setUp(R.string.month_title, ::finish)
+        header.setUp(R.string.month_title, screenAds.back(this@MonthTimesActivity, AdPlace.MONTH_TIMES))
+        adSlotBottom.applyNavigationBarBottomPadding()
+        screenAds.slot(this@MonthTimesActivity, this@MonthTimesActivity, adSlotBottom, AdPlace.MONTH_TIMES)
         header.headerIconSecond.showHeaderIcon(R.drawable.ic_share, R.string.action_share) { share() }
         previousMonth.onClick(0) { viewModel.onMonthChanged(-1) }
         nextMonth.onClick(0) { viewModel.onMonthChanged(1) }

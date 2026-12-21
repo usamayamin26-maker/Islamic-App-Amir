@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ad_attribution">বিজ্ঞাপন</string>
+    <string name="ad_loading_dialog_message">বিজ্ঞাপন লোড হচ্ছে…</string>
+    <string name="ad_loading_placeholder">বিজ্ঞাপন লোড হচ্ছে…</string>
+    <string name="ad_close">বন্ধ করুন</string>
+
+    <!-- Under the splash button, while a full-screen ad may follow. -->
+    <string name="splash_may_contain_ads">এই কাজে বিজ্ঞাপন থাকতে পারে</string>
+</resources>

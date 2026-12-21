@@ -70,7 +70,8 @@ One `:app` module. Layer-first, never feature-first:
 
 ```
 BaseApp.kt                  the only file in the root package: Koin, font scale 1.0, stored language
-analytics/                  AppAnalytics (the only door to Firebase), AnalyticsEvent (events, params, tools, screens), CrashMessages
+ads/                        the JH apps' shared ads package, AppAds (parameter, default JSON)
+analytics/                  AppAnalytics (the only door to Analytics and Crashlytics), AnalyticsEvent (events, params, tools, screens), CrashMessages
 di/SharedModule.kt          the one Koin module
 utils/                      SharedPref, SerializingHelper, Extensions, Constants,
                             QiblaMath, CompassMath, SunMath, GoalMath, HijriDates, DesiCalendar, ZakatMath,
@@ -84,7 +85,7 @@ domain/entities/            @Serializable classes named as in the JSON
 domain/repository/          interfaces
 domain/view_models/         ViewModels + UiState / UiEvent
 presentation/               MainActivity (tab host), Screens (every intent)
-  base/ components/ adapters/
+  base/ components/ adapters/ ads/ (ScreenAds)
   onboarding/ home/ quran/ prayer/ listen/ more/ duas/ hadith/ names/ tasbeeh/ calendar/
   zakat/ saved/ settings/
   service/                  PlayerService, PrayerAlarmScheduler, PrayerAlarmReceiver, BootReceiver
@@ -155,7 +156,9 @@ Arabic are right to left: check every screen in Urdu. Brand name `translatable="
 
 **Design idea:** noor, light. The sky on Home, Prayer, onboarding and the player follows the prayer:
 Fajr, Dhuhr, Asr, Maghrib, Isha. It is one custom view, `components/SkyView`, with the five palettes
-below and one skyline. Everything under it is quiet: white cards on a pale ground.
+below and one skyline. Under it (since UI1): white cards with a fine border and a little depth, soft gradient cards for
+the texts of the day, colourful tool tiles with pictures of our own, and the eight-point star pattern
+(`components/PatternFrame`), always faint and never behind an ayah.
 
 | Sky | top, middle, bottom | far skyline | near skyline | sun |
 |---|---|---|---|---|
@@ -173,6 +176,11 @@ Colours (names by role in colors.xml): `brand` 0B5D4B, `brand_soft` E3F1EB, `bra
 `card_surface` FFFFFF, `text_primary` 12211C, `text_secondary` 5A6A63, `divider` EDF1ED, `ayah_mark`
 C98516. Reader pages: light FFFFFF / 12211C, sepia F9F0DB / 3A2C14, dark 0E1A16 / E6EFE9.
 
+- **UI1 tokens:** `brand_bright` 10805F and `brand_deep` 063B30 (brand gradients), `card_stroke`, `card_*` (soft card
+  gradients), `tool_*_start` / `tool_*_end` (tiles), `pattern_on_brand`, `pattern_behind_text`, `icon_gold`. Styles
+  `Card.Colored`, `ToolTile`. White text on a tile gradient needs 4.5:1 at its lightest end. Entrances only through
+  `components/Entrance` (`enter`, `pop`): they obey "remove animations". Pictures are vectors drawn by us: no people or
+  living beings, no brand, no photo.
 - **Light only**, as every JH app: no `values-night/`. The reader has its own Light / Sepia / Dark page.
 - Sizes: `sdp` only, text `ssp` only, no dimens.xml, no raw dp / sp. The prototype's screen is 368 px
   wide: `sdp = round(px * 300 / 368)`. Screen gutter 14sdp.
@@ -207,15 +215,22 @@ short and plain, no mention of Claude or AI, no trailers.
 
 ### Firebase, ads, in-app update, in-app purchase
 
-- **Version for QA:** complete app, with Firebase Analytics and Crashlytics only (since F1b, project noor-e-quran-d5e6c;
-  collection on in release builds only through the `FIREBASE_COLLECTION` placeholder). Only `analytics/AppAnalytics`
-  imports Firebase. Events, parameters and screens are fixed enums in `analytics/AnalyticsEvent`; values are numbers or
-  from fixed lists. Never send location, city, searches, zakat figures, own dhikr texts or what someone saved;
-  AppAnalyticsTest checks it. A new event or parameter goes into that test and into release-checklist items 9 and 10.
-- **Not now:** ads, Remote Config, in-app update, in-app purchase. No dependency, no placeholder view, no flag for them
-  until the owner asks, after QA.
-- When ads come: never in the reader, tafsir, dua, hadith, names, tasbeeh, Qibla or player screens, and no full-screen ad
-  while audio plays.
+- **Firebase:** Analytics and Crashlytics since F1b (project noor-e-quran-d5e6c; collection on in release builds only
+  through the `FIREBASE_COLLECTION` placeholder), Remote Config since UI1 for the ads JSON. Only `analytics/AppAnalytics`
+  and `ads/RemoteConfigManager` import Firebase. Events, parameters and screens are fixed enums in
+  `analytics/AnalyticsEvent`; values are numbers or from fixed lists. Never send location, city, searches, zakat figures,
+  own dhikr texts or what someone saved; AppAnalyticsTest checks it. A new event or parameter goes into that test and
+  into release-checklist items 9 and 10.
+- **Ads (since UI1):** `ads/` is the package shared by the JH apps, copied from All Media Player: do not change it for
+  this app alone. Ours are `ads/AppAds.kt` (Remote Config parameter `NoorQuranAds`, debug `NoorQuranAdsDebug`, default
+  JSON) and `presentation/ads/ScreenAds.kt` (the app's rules, `AdPlace`). docs/NoorQuranAds.json is the console's value,
+  the same keys as the default (AdPlacesTest). Test ids only until the marketer's come: release-checklist item 9b.
+- **No ad on or over, ever:** Reader, Tafsir, Word by word, Translations, Search, Duas and Dua, Hadith, 99 Names and
+  Name, Tasbeeh, Qibla, Player, Reciter, Share as picture. No slot in the Quran, Prayer and Listen tabs either. They are
+  `ScreenAds.NO_ADS_OVER`; a new screen of worship goes into it. Never an interstitial on the way to one of them.
+- No ad of any kind while a recitation plays, and no app open ad within an hour of a prayer alert. Screens go through
+  `ScreenAds` (`slot`, `forward`, `back`), never straight to `AdsController`; only the splash, language and onboarding do.
+- **Not now:** in-app update, in-app purchase. No dependency and no flag for them until the owner asks.
 
 ### Git
 

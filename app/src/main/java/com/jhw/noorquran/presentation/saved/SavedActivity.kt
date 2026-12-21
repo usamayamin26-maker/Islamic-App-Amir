@@ -17,6 +17,8 @@ import com.jhw.noorquran.domain.view_models.SavedViewModel
 import com.jhw.noorquran.presentation.Screens
 import com.jhw.noorquran.presentation.adapters.RowAdapter
 import com.jhw.noorquran.presentation.adapters.showAsCardRow
+import com.jhw.noorquran.presentation.ads.AdPlace
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.ayahReference
 import com.jhw.noorquran.presentation.components.hadithNumber
@@ -30,6 +32,7 @@ import com.jhw.noorquran.utils.gone
 import com.jhw.noorquran.utils.onClick
 import com.jhw.noorquran.utils.setLanguage
 import com.jhw.noorquran.utils.visibleIf
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /** Ayahs, duas, hadith and names saved anywhere, newest first. A removal can be undone. */
@@ -39,12 +42,15 @@ class SavedActivity : BaseActivity<ActivitySavedBinding>() {
     override val applyDefaultInsets: Boolean = false
 
     private val viewModel: SavedViewModel by viewModel()
+    private val screenAds: ScreenAds by inject()
     private val adapter = SavedAdapter(onOpen = ::open, onRemove = ::remove)
     private val filters = listOf(null, BookmarkType.AYAH, BookmarkType.DUA, BookmarkType.HADITH, BookmarkType.NAME)
 
     override fun setupViews(): Unit = with(binding) {
         setNavigationBarGround(getColor(R.color.screen_background))
-        header.setUp(R.string.tool_saved, ::finish)
+        header.setUp(R.string.tool_saved, screenAds.back(this@SavedActivity, AdPlace.SAVED))
+        adSlotBottom.applyNavigationBarBottomPadding()
+        screenAds.slot(this@SavedActivity, this@SavedActivity, adSlotBottom, AdPlace.SAVED)
         list.applyNavigationBarBottomPadding()
         list.itemAnimator = null
         list.adapter = adapter

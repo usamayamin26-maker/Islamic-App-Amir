@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings of the ads bundle. -->
+<resources>
+    <string name="ad_attribution">Iklan</string>
+    <string name="ad_loading_dialog_message">Memuatkan iklan…</string>
+    <string name="ad_loading_placeholder">Memuatkan iklan…</string>
+    <string name="ad_close">Tutup</string>
+
+    <!-- Under the splash button, while a full-screen ad may follow. -->
+    <string name="splash_may_contain_ads">Tindakan ini mungkin mengandungi iklan</string>
+</resources>

@@ -95,3 +95,25 @@ Status: `todo`, or the stage that built it (`N2` ...).
 - Tasbeeh: reset dialog. Downloads: delete dialog. Home: exit sheet. Settings: "Clear saved texts" dialog.
 - Share as picture: more than 10 pictures, a dialog offers "Share as text" first, then "Share all pictures".
 - Permission dialogs (location, notifications, exact alarms): explain, ask, then open Settings after a permanent no.
+
+## Ad places (UI1)
+
+"Slot" is one banner or native, chosen in the console (`<screen>_<position>_banner` / `_native`). Defaults in brackets.
+
+| Screen | Slot | Full screen |
+|---|---|---|
+| Splash | bottom (off) | app open, else interstitial, after consent (`splash_ad_preference`) |
+| Language, first run | bottom (native) | Done (off) |
+| Onboarding 1-3 | bottom (banner) | Start (on), Skip (off), native between page 2 and 3 (off) |
+| Home | after the daily goal (native), end of the page (banner) | to Calendar, daily goal, Settings; bottom bar to Home, Prayer, More |
+| More | above the bottom bar (banner) | to Calendar, Ramadan, Zakat, Saved, daily goal, Settings |
+| Settings, Calendar, Zakat | end of the page (native) | back |
+| Language from Settings | bottom (banner) | - |
+| Saved, Monthly timetable | bottom (banner) | back (Saved: off) |
+| Downloads | bottom (banner) | - |
+| Exit sheet | bottom (native) | - |
+| Return to the app | - | app open, not over the screens below |
+
+Never: Reader, Tafsir, Word by word, Translations, Search, Duas, Dua, Hadith, 99 Names, Name, Tasbeeh, Qibla, Player,
+Reciter, Share as picture; the Quran, Prayer and Listen tabs have no slot. Nothing while a recitation plays, no app open
+ad within an hour of a prayer alert. Interstitials come every few clicks (`counter_*`), never before a screen of this list.

@@ -20,6 +20,8 @@ import com.jhw.noorquran.domain.view_models.CalendarUiState
 import com.jhw.noorquran.domain.view_models.CalendarViewModel
 import com.jhw.noorquran.domain.view_models.DayDates
 import com.jhw.noorquran.presentation.adapters.showAsCardRow
+import com.jhw.noorquran.presentation.ads.AdPlace
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.desiText
 import com.jhw.noorquran.presentation.components.hijriMonth
@@ -43,6 +45,7 @@ import java.time.LocalDate
 import java.time.YearMonth
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /** A Hijri month with the Gregorian days, the year's events, and a converter. */
@@ -52,12 +55,14 @@ class CalendarActivity : BaseActivity<ActivityCalendarBinding>() {
     override val applyDefaultInsets: Boolean = false
 
     private val viewModel: CalendarViewModel by viewModel()
+    private val screenAds: ScreenAds by inject()
     private var weekStart = DayOfWeek.MONDAY
     private val cells = mutableListOf<ItemCalendarDayBinding>()
 
     override fun setupViews(): Unit = with(binding) {
         setNavigationBarGround(getColor(R.color.screen_background))
-        header.setUp(R.string.tool_calendar, ::finish)
+        header.setUp(R.string.tool_calendar, screenAds.back(this@CalendarActivity, AdPlace.CALENDAR))
+        screenAds.slot(this@CalendarActivity, this@CalendarActivity, adSlotBottom, AdPlace.CALENDAR)
         header.headerAction.setText(R.string.prayer_today)
         header.headerAction.onClick { viewModel.onTodayClicked() }
         scroll.applyNavigationBarBottomPadding()

@@ -13,6 +13,8 @@ import com.jhw.noorquran.databinding.ViewZakatFieldBinding
 import com.jhw.noorquran.domain.entities.ZakatField
 import com.jhw.noorquran.domain.view_models.ZakatUiState
 import com.jhw.noorquran.domain.view_models.ZakatViewModel
+import com.jhw.noorquran.presentation.ads.AdPlace
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.AppDialog
 import com.jhw.noorquran.presentation.components.setUp
@@ -24,12 +26,13 @@ import com.jhw.noorquran.utils.applyNavigationBarBottomPadding
 import com.jhw.noorquran.utils.formatNumber
 import com.jhw.noorquran.utils.onClick
 import com.jhw.noorquran.utils.visibleIf
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.DecimalFormatSymbols
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
  * Zakat on what is typed here, worked out while typing. Only the gold and silver prices come from the internet;
@@ -41,6 +44,7 @@ class ZakatActivity : BaseActivity<ActivityZakatBinding>() {
     override val applyDefaultInsets: Boolean = false
 
     private val viewModel: ZakatViewModel by viewModel()
+    private val screenAds: ScreenAds by inject()
     private val fields by lazy {
         with(binding) {
             mapOf(
@@ -53,7 +57,8 @@ class ZakatActivity : BaseActivity<ActivityZakatBinding>() {
 
     override fun setupViews(): Unit = with(binding) {
         setNavigationBarGround(getColor(R.color.screen_background))
-        header.setUp(R.string.tool_zakat, ::finish)
+        header.setUp(R.string.tool_zakat, screenAds.back(this@ZakatActivity, AdPlace.ZAKAT))
+        screenAds.slot(this@ZakatActivity, this@ZakatActivity, adSlotBottom, AdPlace.ZAKAT)
         scroll.applyNavigationBarBottomPadding()
         nisabChoice.setUp(R.string.zakat_by_silver, R.string.zakat_by_gold) {
             viewModel.choose(if (it == 0) NisabBase.SILVER else NisabBase.GOLD)

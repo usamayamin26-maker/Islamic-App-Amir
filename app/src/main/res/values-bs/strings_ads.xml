@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ad_attribution">Oglas</string>
+    <string name="ad_loading_dialog_message">Učitavanje oglasa…</string>
+    <string name="ad_loading_placeholder">Učitavanje oglasa…</string>
+    <string name="ad_close">Zatvori</string>
+
+    <!-- Under the splash button, while a full-screen ad may follow. -->
+    <string name="splash_may_contain_ads">Ova radnja može sadržavati oglase</string>
+</resources>

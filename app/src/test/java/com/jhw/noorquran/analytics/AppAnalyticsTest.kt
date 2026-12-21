@@ -119,9 +119,12 @@ class AppAnalyticsTest {
     }
 
     @Test
-    fun `only AppAnalytics talks to Firebase, and nobody sets a user, a property, a key or a log`() {
+    fun `only AppAnalytics and the ads config talk to Firebase, and nobody sets a user, a property, a key or a log`() {
         val sources = File(main, "java").walkTopDown().filter { it.extension == "kt" }.associate { it.name to it.readText() }
-        assertEquals(setOf("AppAnalytics.kt"), sources.filterValues { "com.google.firebase" in it }.keys)
+        assertEquals(setOf("AppAnalytics.kt", "RemoteConfigManager.kt"), sources.filterValues { "com.google.firebase" in it }.keys)
+        // The ads read their JSON from Remote Config, and nothing else of Firebase.
+        val ads = Regex("import com\\.google\\.firebase\\.(\\w+)").findAll(sources.getValue("RemoteConfigManager.kt"))
+        assertEquals(setOf("Firebase", "remoteconfig"), ads.map { it.groupValues[1] }.toSet())
         val calls = listOf("setUserId(", "setUserProperty(", "setCustomKey(", "setCustomKeys(", "crashlytics.log(", ".log(\"")
         sources.forEach { (file, text) ->
             calls.forEach { call ->
@@ -132,22 +135,17 @@ class AppAnalyticsTest {
     }
 
     @Test
-    fun `collection follows the build type, and there is no advertising id`() {
+    fun `collection follows the build type, and Analytics takes no advertising id`() {
         val meta = elements("meta-data").associate { it.getAttribute("android:name") to it.getAttribute("android:value") }
         assertEquals("\${FIREBASE_COLLECTION}", meta["firebase_analytics_collection_enabled"])
         assertEquals("\${FIREBASE_COLLECTION}", meta["firebase_crashlytics_collection_enabled"])
         assertEquals("false", meta["google_analytics_adid_collection_enabled"])
         assertEquals("false", meta["google_analytics_ssaid_collection_enabled"])
         assertEquals("false", meta["google_analytics_automatic_screen_reporting_enabled"])
-        val removed = elements("uses-permission").filter { it.getAttribute("tools:node") == "remove" }.map { it.getAttribute("android:name") }
-        assertEquals(
-            setOf(
-                "com.google.android.gms.permission.AD_ID",
-                "android.permission.ACCESS_ADSERVICES_AD_ID",
-                "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
-            ),
-            removed.toSet(),
-        )
+        assertEquals("false", meta["google_analytics_default_allow_ad_personalization_signals"])
+        // The permission is there for the ads (ads/), not for Analytics.
+        val permissions = elements("uses-permission").map { it.getAttribute("android:name") }
+        assertTrue("com.google.android.gms.permission.AD_ID" in permissions)
         val gradle = File(main, "../../build.gradle.kts").readText()
         val release = gradle.substringAfter("release {").substringBefore("proguardFiles")
         assertTrue("[\"FIREBASE_COLLECTION\"] = \"true\"" in release)

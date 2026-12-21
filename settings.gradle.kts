@@ -19,6 +19,14 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+
+        // AdMob mediation: two partner SDKs are in no other repository. Each is limited to its own group.
+        maven("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea") {
+            content { includeGroupByRegex("com\\.mbridge\\.msdk.*") }
+        }
+        maven("https://artifact.bytedance.com/repository/pangle/") {
+            content { includeGroup("com.pangle.global") }
+        }
     }
 }
 

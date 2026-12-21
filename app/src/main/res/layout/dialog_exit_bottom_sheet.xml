@@ -57,4 +57,12 @@
             android:minHeight="@dimen/_40sdp"
             android:text="@string/exit_stay" />
     </LinearLayout>
+
+    <com.jhw.noorquran.ads.AdSlotView
+        android:id="@+id/ad_slot_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_22sdp"
+        android:visibility="gone"
+        app:nativeMarginHorizontal="0dp" />
 </LinearLayout>

@@ -13,9 +13,12 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.ConfigurationCompat
 import androidx.core.os.LocaleListCompat
 import com.jhw.noorquran.R
+import com.jhw.noorquran.ads.AdsController
 import com.jhw.noorquran.databinding.ActivityLanguageBinding
 import com.jhw.noorquran.domain.view_models.LanguageViewModel
 import com.jhw.noorquran.presentation.adapters.AppLanguageAdapter
+import com.jhw.noorquran.presentation.ads.AdPlace
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.setUp
 import com.jhw.noorquran.utils.SharedPref
@@ -42,6 +45,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
 
     private val viewModel: LanguageViewModel by viewModel()
     private val sharedPref: SharedPref by inject()
+    private val screenAds: ScreenAds by inject()
     private val adapter = AppLanguageAdapter { viewModel.onLanguageSelected(it) }
 
     private val isFromSettings: Boolean
@@ -61,7 +65,19 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
         header.headerAction.visible()
         header.headerAction.setText(R.string.action_done)
         header.headerAction.expandTouchTarget()
-        header.headerAction.onClick { apply(viewModel.store()) }
+        header.headerAction.onClick {
+            // Before the language is applied: applying it recreates this screen.
+            if (isFromSettings) apply(viewModel.store()) else {
+                AdsController.launchInterstitial(
+                    this@LanguageActivity,
+                    "is_show_admob_language_done_btn_inter",
+                    unitKey = "admob_language_done_btn_inter_id",
+                ) { if (!isFinishing) apply(viewModel.store()) }
+            }
+        }
+        adSlotBottom.applyNavigationBarBottomPadding()
+        val place = if (isFromSettings) AdPlace.SETTINGS_LANGUAGE else AdPlace.LANGUAGE
+        screenAds.slot(this@LanguageActivity, this@LanguageActivity, adSlotBottom, place)
         // On the first run there is nothing to go back to: Back leaves the app as it is.
         if (!isFromSettings) onBackPressedDispatcher.addCallback(this@LanguageActivity) { moveTaskToBack(true) }
         languages.itemAnimator = null

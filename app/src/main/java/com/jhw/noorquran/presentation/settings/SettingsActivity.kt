@@ -20,6 +20,8 @@ import com.jhw.noorquran.domain.view_models.SettingsUiState
 import com.jhw.noorquran.domain.view_models.SettingsViewModel
 import com.jhw.noorquran.presentation.Screens
 import com.jhw.noorquran.presentation.adapters.showAsCardRow
+import com.jhw.noorquran.presentation.ads.AdPlace
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.AppDialog
 import com.jhw.noorquran.presentation.components.formatSize
@@ -35,6 +37,7 @@ import com.jhw.noorquran.utils.onClick
 import com.jhw.noorquran.utils.shareText
 import com.jhw.noorquran.utils.toast
 import com.jhw.noorquran.utils.visibleIf
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
@@ -47,6 +50,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>() {
     override val applyDefaultInsets: Boolean = false
 
     private val viewModel: SettingsViewModel by viewModel()
+    private val screenAds: ScreenAds by inject()
     private var dialog: Dialog? = null
 
     private lateinit var languageRow: ItemSettingBinding
@@ -61,7 +65,8 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>() {
 
     override fun setupViews(): Unit = with(binding) {
         setNavigationBarGround(getColor(R.color.screen_background))
-        header.setUp(R.string.action_settings, ::finish)
+        header.setUp(R.string.action_settings, screenAds.back(this@SettingsActivity, AdPlace.SETTINGS))
+        screenAds.slot(this@SettingsActivity, this@SettingsActivity, adSlotBottom, AdPlace.SETTINGS)
         scroll.applyNavigationBarBottomPadding()
 
         languageRow = appRows.row(R.string.settings_language, lead = R.drawable.ic_globe) { open(Screens.language(this@SettingsActivity)) }

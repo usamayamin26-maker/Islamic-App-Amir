@@ -32,6 +32,7 @@ import com.jhw.noorquran.data.repository.ZakatRepositoryImp
 import com.jhw.noorquran.data.worker.AudioDownloadWorker
 import com.jhw.noorquran.domain.repository.AudioDownloadRepository
 import com.jhw.noorquran.domain.repository.AudioPlayer
+import com.jhw.noorquran.presentation.ads.ScreenAds
 import com.jhw.noorquran.domain.repository.AudioRepository
 import com.jhw.noorquran.domain.repository.BookmarkRepository
 import com.jhw.noorquran.domain.repository.CalendarRepository
@@ -172,6 +173,7 @@ val SharedModule = module {
     single { TrackLinks(get(), get()) }
     single { TrackItems(androidContext(), get(), get(), get()) }
     single { PlayerConnection(androidContext(), get(), get(), get(), get(), get()) } bind AudioPlayer::class
+    single { ScreenAds(get()) }
 
     // ---- view models ----
     viewModel { LanguageViewModel(get()) }
