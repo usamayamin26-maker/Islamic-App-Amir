@@ -110,8 +110,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), SkyTab {
         sky.keepClearOf(hero)
         setupSky()
         setupClicks()
-        screenAds.slot(requireActivity(), viewLifecycleOwner, adSlotMid, AdPlace.HOME, ScreenAds.MID)
-        screenAds.slot(requireActivity(), viewLifecycleOwner, adSlotBottom, AdPlace.HOME)
+        screenAds.slots(requireActivity(), viewLifecycleOwner, AdPlace.HOME, adSlotTop, adSlotMid, adSlotBottom)
         prayerCells.values.map { it.getChildAt(1) as TextView }.fitTogether()
         listOf(search, settings, ayahPlay, ayahShare, ayahSave, duaShare, hadithShare).forEach { it.expandTouchTarget() }
     }

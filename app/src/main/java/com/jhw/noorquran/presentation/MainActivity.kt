@@ -136,7 +136,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         exitSheet = exitBottomSheet(
             this,
             // The sheet is its own lifecycle owner: its ad goes with it.
-            onSlot = { sheet, slot -> screenAds.slot(this, sheet, slot, AdPlace.EXIT) },
+            onSlot = { sheet, slot -> screenAds.slots(this, sheet, AdPlace.EXIT, bottom = slot) },
             onExit = ::finish,
         ).also { it.show() }
     }

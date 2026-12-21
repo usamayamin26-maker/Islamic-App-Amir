@@ -25,4 +25,9 @@
     <declare-styleable name="SegmentedControl">
         <attr name="segmentOnBrand" format="boolean" />
     </declare-styleable>
+
+    <!-- AdFrame: false where another bar lies between the frame and the navigation bar. -->
+    <declare-styleable name="AdFrame">
+        <attr name="aboveNavigationBar" format="boolean" />
+    </declare-styleable>
 </resources>

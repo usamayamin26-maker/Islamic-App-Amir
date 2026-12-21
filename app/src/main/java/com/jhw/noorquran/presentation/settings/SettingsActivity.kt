@@ -66,14 +66,14 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>() {
     override fun setupViews(): Unit = with(binding) {
         setNavigationBarGround(getColor(R.color.screen_background))
         header.setUp(R.string.action_settings, screenAds.back(this@SettingsActivity, AdPlace.SETTINGS))
-        screenAds.slot(this@SettingsActivity, this@SettingsActivity, adSlotBottom, AdPlace.SETTINGS)
+        screenAds.slots(this@SettingsActivity, this@SettingsActivity, AdPlace.SETTINGS, adSlotTop, adSlotMid, adSlotBottom)
         scroll.applyNavigationBarBottomPadding()
 
-        languageRow = appRows.row(R.string.settings_language, lead = R.drawable.ic_globe) { open(Screens.language(this@SettingsActivity)) }
+        languageRow = appRows.row(R.string.settings_language, lead = R.drawable.ic_globe) { openAfterAd(Screens.language(this@SettingsActivity)) }
         translationsRow = appRows.row(R.string.translations_title, lead = R.drawable.ic_book) { open(Screens.translations(this@SettingsActivity)) }
         reciterRow = appRows.row(R.string.reciter_label, lead = R.drawable.ic_headphones) { open(Screens.reciters(this@SettingsActivity, isForAyahs = false)) }
         prayerRow = appRows.row(R.string.prayer_settings_title, lead = R.drawable.ic_nav_prayer) { open(Screens.prayerSettings(this@SettingsActivity)) }
-        downloadsRow = appRows.row(R.string.downloads_title, lead = R.drawable.ic_download) { open(Screens.downloads(this@SettingsActivity)) }
+        downloadsRow = appRows.row(R.string.downloads_title, lead = R.drawable.ic_download) { openAfterAd(Screens.downloads(this@SettingsActivity)) }
         appRows.showAsCard()
 
         views.setUp(R.string.reader_by_ayah, R.string.reader_page_view) { viewModel.setPageView(it == 1) }
@@ -160,6 +160,9 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>() {
     }
 
     private fun open(screen: Intent) = Screens.open(this, screen)
+
+    /** Not for the translations and the reciters: they belong to the Quran. */
+    private fun openAfterAd(screen: Intent) = screenAds.forward(this, AdPlace.SETTINGS) { open(screen) }
 
     private fun ItemSettingBinding.hint(text: String?) {
         settingHint.text = text

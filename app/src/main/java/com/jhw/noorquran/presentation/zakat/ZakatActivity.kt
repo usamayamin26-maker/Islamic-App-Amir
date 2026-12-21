@@ -58,7 +58,7 @@ class ZakatActivity : BaseActivity<ActivityZakatBinding>() {
     override fun setupViews(): Unit = with(binding) {
         setNavigationBarGround(getColor(R.color.screen_background))
         header.setUp(R.string.tool_zakat, screenAds.back(this@ZakatActivity, AdPlace.ZAKAT))
-        screenAds.slot(this@ZakatActivity, this@ZakatActivity, adSlotBottom, AdPlace.ZAKAT)
+        screenAds.slots(this@ZakatActivity, this@ZakatActivity, AdPlace.ZAKAT, adSlotTop, adSlotMid, adSlotBottom)
         scroll.applyNavigationBarBottomPadding()
         nisabChoice.setUp(R.string.zakat_by_silver, R.string.zakat_by_gold) {
             viewModel.choose(if (it == 0) NisabBase.SILVER else NisabBase.GOLD)

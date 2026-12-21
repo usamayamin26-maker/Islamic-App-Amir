@@ -49,8 +49,7 @@ class SavedActivity : BaseActivity<ActivitySavedBinding>() {
     override fun setupViews(): Unit = with(binding) {
         setNavigationBarGround(getColor(R.color.screen_background))
         header.setUp(R.string.tool_saved, screenAds.back(this@SavedActivity, AdPlace.SAVED))
-        adSlotBottom.applyNavigationBarBottomPadding()
-        screenAds.slot(this@SavedActivity, this@SavedActivity, adSlotBottom, AdPlace.SAVED)
+        screenAds.slots(this@SavedActivity, this@SavedActivity, AdPlace.SAVED, adSlotTop, mid = null, adSlotBottom)
         list.applyNavigationBarBottomPadding()
         list.itemAnimator = null
         list.adapter = adapter

@@ -128,8 +128,8 @@ All ads in this version are **test ads** (marked "Test Ad"); tapping them is saf
 | Steps | Expected |
 |---|---|
 | Open the app. | A test ad after the splash screen, then the app. Without internet: no ad, the app opens. |
-| Language and onboarding on a fresh install. | A small ad at the bottom; a full-screen ad after "Start". |
-| Home, More, Settings, Calendar, Zakat, Saved, Downloads, monthly timetable, the exit sheet. | A small ad, marked as an ad, never on top of a button or text. |
+| Language and onboarding on a fresh install. | A small ad above the title and one at the bottom, neither scrolls; a full-screen ad after "Start". No Skip on the last page. Back never closes the app here. |
+| Home, More, Settings, Calendar, Zakat, Saved, Downloads, monthly timetable, the exit sheet. | One ad fixed above the app bar and one fixed at the bottom (exit sheet: bottom only). Home, More, Settings, Calendar and Zakat have a third one that scrolls with the content. Never on top of a button or text. |
 | Move between Home, Prayer and More, open tools such as Zakat, go back from them. | A full-screen ad every few times, never each time. |
 | Leave the app and come back. | Sometimes a full-screen ad, but never over the screens in the next line. |
 | Reader, tafsir, word by word, search, duas, hadith, 99 Names, tasbeeh, Qibla, player, share as picture. | **Never any ad**, and none on the way in. The Quran, Prayer and Listen tabs show none inside. Please report every exception. |

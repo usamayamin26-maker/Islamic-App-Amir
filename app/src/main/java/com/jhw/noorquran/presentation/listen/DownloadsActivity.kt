@@ -47,9 +47,8 @@ class DownloadsActivity : BaseActivity<ActivityDownloadsBinding>() {
     override fun setupViews(): Unit = with(binding) {
         lifecycle.addObserver(connection)
         setNavigationBarGround(getColor(R.color.screen_background))
-        header.setUp(R.string.downloads_title, ::finish)
-        adSlotBottom.applyNavigationBarBottomPadding()
-        screenAds.slot(this@DownloadsActivity, this@DownloadsActivity, adSlotBottom, AdPlace.DOWNLOADS)
+        header.setUp(R.string.downloads_title, screenAds.back(this@DownloadsActivity, AdPlace.DOWNLOADS))
+        screenAds.slots(this@DownloadsActivity, this@DownloadsActivity, AdPlace.DOWNLOADS, adSlotTop, mid = null, adSlotBottom)
         list.applyNavigationBarBottomPadding()
         list.itemAnimator = null
         list.adapter = adapter

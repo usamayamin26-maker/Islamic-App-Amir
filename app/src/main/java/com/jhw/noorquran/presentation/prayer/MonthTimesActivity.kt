@@ -56,8 +56,7 @@ class MonthTimesActivity : BaseActivity<ActivityMonthTimesBinding>() {
     override fun setupViews(): Unit = with(binding) {
         setNavigationBarGround(getColor(R.color.screen_background))
         header.setUp(R.string.month_title, screenAds.back(this@MonthTimesActivity, AdPlace.MONTH_TIMES))
-        adSlotBottom.applyNavigationBarBottomPadding()
-        screenAds.slot(this@MonthTimesActivity, this@MonthTimesActivity, adSlotBottom, AdPlace.MONTH_TIMES)
+        screenAds.slots(this@MonthTimesActivity, this@MonthTimesActivity, AdPlace.MONTH_TIMES, adSlotTop, mid = null, adSlotBottom)
         header.headerIconSecond.showHeaderIcon(R.drawable.ic_share, R.string.action_share) { share() }
         previousMonth.onClick(0) { viewModel.onMonthChanged(-1) }
         nextMonth.onClick(0) { viewModel.onMonthChanged(1) }

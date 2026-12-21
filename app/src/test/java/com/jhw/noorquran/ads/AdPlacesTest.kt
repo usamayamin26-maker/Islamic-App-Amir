@@ -3,12 +3,14 @@ package com.jhw.noorquran.ads
 import com.jhw.noorquran.presentation.ads.AdPlace
 import com.jhw.noorquran.presentation.ads.ScreenAds
 import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.w3c.dom.Element
 
 /** Where ads may be, and where never (CLAUDE.md, "Ads"). */
 class AdPlacesTest {
@@ -36,6 +38,8 @@ class AdPlacesTest {
             "activity_splash", "activity_language", "activity_onboarding", "dialog_exit_bottom_sheet", "fragment_home",
             "fragment_more", "activity_settings", "activity_calendar", "activity_zakat", "activity_saved",
             "activity_downloads", "activity_month_times",
+            // The mid slot of More.
+            "item_ad_slot",
         )
         val found = File(main, "res/layout").listFiles().orEmpty().filter { slots.containsMatchIn(it.readText()) }
         assertEquals(allowed, found.map { it.nameWithoutExtension }.toSet())
@@ -52,10 +56,31 @@ class AdPlacesTest {
     }
 
     @Test
-    fun `every place has its slot keys and ids`() {
-        AdPlace.entries.forEach { place ->
-            listOf("${place.key}_bottom_banner", "${place.key}_bottom_native", "admob_${place.key}_banner_id", "admob_${place.key}_native_id")
-                .forEach { assertTrue(it, it in defaults) }
+    fun `the top and bottom slots are fixed, only the mid slot scrolls`() {
+        val screens = File(main, "res/layout").listFiles().orEmpty()
+            .filter { slots.containsMatchIn(it.readText()) && it.nameWithoutExtension !in setOf("dialog_exit_bottom_sheet", "item_ad_slot") }
+        screens.forEach { file ->
+            val root = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).documentElement
+            val frame = if (root.tagName.endsWith("AdFrame")) root else root.getElementsByTagName(FRAME).item(0) as Element
+            val children = (0 until frame.childNodes.length).map { frame.childNodes.item(it) }.filterIsInstance<Element>()
+            assertEquals(file.name, "@+id/ad_slot_top", children.first().getAttribute("android:id"))
+            assertEquals(file.name, "@+id/ad_slot_bottom", children.last().getAttribute("android:id"))
         }
+    }
+
+    @Test
+    fun `every place has its slot keys, and only the launch screens have ids of their own`() {
+        (AdPlace.entries - AdPlace.EXIT).forEach { place ->
+            listOf("top", "bottom").forEach { position ->
+                listOf("banner", "native").forEach { assertTrue("${place.key} $position", "${place.key}_${position}_$it" in defaults) }
+            }
+        }
+        val own = defaults.keys.filter { it.endsWith("_banner_id") }.map { it.removePrefix("admob_").removeSuffix("_banner_id") }
+        assertEquals(listOf("app", "splash", "language", "onboarding", "onboarding_1", "onboarding_2", "onboarding_3"), own)
+        assertEquals(listOf(AdPlace.LANGUAGE), AdPlace.entries.filter { it.units != null })
+    }
+
+    private companion object {
+        const val FRAME = "com.jhw.noorquran.presentation.components.AdFrame"
     }
 }

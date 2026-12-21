@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mid slot of a list. The frame stays, without height, while there is no ad. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/_4sdp">
+
+    <com.jhw.noorquran.ads.AdSlotView
+        android:id="@+id/ad_slot_mid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="@dimen/_4sdp"
+        android:visibility="gone"
+        app:nativeMarginHorizontal="0dp" />
+</FrameLayout>

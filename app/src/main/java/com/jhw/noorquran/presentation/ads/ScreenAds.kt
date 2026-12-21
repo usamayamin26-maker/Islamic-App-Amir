@@ -35,9 +35,12 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/** The only screens that may carry an ad. [key] is the `<screen>` of the console's keys. */
-enum class AdPlace(val key: String) {
-    LANGUAGE("language"),
+/**
+ * The only screens that may carry an ad. [key] is the `<screen>` of the console's keys. As in the other JH apps only
+ * the launch screens have ad units of their own ([units]); every other screen shares `admob_app_*_id`.
+ */
+enum class AdPlace(val key: String, val units: String? = null) {
+    LANGUAGE("language", units = "language"),
     SETTINGS_LANGUAGE("settings_language"),
     HOME("home"),
     MORE("more"),
@@ -62,20 +65,31 @@ class ScreenAds(private val player: AudioPlayer) {
     fun mayShowOnReturn(): Boolean = !isReciting && !isPrayerAlertFresh()
 
     /**
-     * Fills [slot] each time [owner] is in front, from `<screen>_<position>_banner` / `_native`. A recitation
-     * empties it; it comes back when the recitation has stopped.
+     * Fills the screen's slots each time [owner] is in front: [top] above the app bar and [bottom] at the screen's
+     * end, both fixed (AdFrame), [mid] in the scrolling content. From `<screen>_<top|mid|bottom>_banner` / `_native`.
+     * A recitation empties them; they come back when it has stopped.
      */
-    fun slot(activity: Activity, owner: LifecycleOwner, slot: AdSlotView, place: AdPlace, position: String = BOTTOM) {
+    fun slots(
+        activity: Activity,
+        owner: LifecycleOwner,
+        place: AdPlace,
+        top: AdSlotView? = null,
+        mid: AdSlotView? = null,
+        bottom: AdSlotView? = null,
+    ) {
+        val slots = listOfNotNull(top?.let { "top" to it }, mid?.let { "mid" to it }, bottom?.let { "bottom" to it })
         owner.lifecycleScope.launch {
             owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 player.state.map { it.isPlaying }.distinctUntilChanged().collect { isPlaying ->
                     if (isPlaying) {
                         AdsController.forgetSlots(place.key)
-                        slot.hide()
+                        slots.forEach { (_, slot) -> slot.hide() }
                     } else {
-                        AdsController.slot(
-                            activity, slot, "${place.key}_$position", units = place.key, isCurrent = { !isReciting },
-                        )
+                        slots.forEach { (position, slot) ->
+                            AdsController.slot(
+                                activity, slot, "${place.key}_$position", units = place.units, isCurrent = { !isReciting },
+                            )
+                        }
                     }
                 }
             }
@@ -112,9 +126,6 @@ class ScreenAds(private val player: AudioPlayer) {
     }
 
     companion object {
-        const val MID = "mid"
-        const val BOTTOM = "bottom"
-
         /** An alert is shown up to an hour late; whoever comes back within the hour came for the prayer. */
         private const val ALERT_IS_FRESH_MS = 60 * 60_000L
 

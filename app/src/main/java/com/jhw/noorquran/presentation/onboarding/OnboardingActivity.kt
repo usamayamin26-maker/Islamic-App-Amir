@@ -1,6 +1,5 @@
 package com.jhw.noorquran.presentation.onboarding
 
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
@@ -13,12 +12,12 @@ import com.jhw.noorquran.databinding.ActivityOnboardingBinding
 import com.jhw.noorquran.presentation.adapters.OnboardingAdapter
 import com.jhw.noorquran.presentation.adapters.OnboardingPage
 import com.jhw.noorquran.presentation.base.BaseActivity
+import com.jhw.noorquran.utils.SharedPref
 import com.jhw.noorquran.utils.applyNavigationBarBottomMargin
-import com.jhw.noorquran.utils.applyNavigationBarBottomPadding
 import com.jhw.noorquran.utils.applyStatusBarTopMargin
 import com.jhw.noorquran.utils.expandTouchTarget
 import com.jhw.noorquran.utils.onClick
-import com.jhw.noorquran.utils.visibleIf
+import org.koin.android.ext.android.inject
 
 /** Three pages, each under the sky of another prayer. */
 class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>() {
@@ -26,6 +25,8 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>() {
     override val bindingInflater: (LayoutInflater) -> ActivityOnboardingBinding = ActivityOnboardingBinding::inflate
     override val applyDefaultInsets: Boolean = false
     override val darkStatusBarContent: Boolean = true
+
+    private val sharedPref: SharedPref by inject()
 
     private val onPage = object : ViewPager2.OnPageChangeCallback() {
         override fun onPageSelected(position: Int) {
@@ -39,9 +40,7 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>() {
 
     override fun setupViews(): Unit = with(binding) {
         skip.applyStatusBarTopMargin()
-        adSlotBottom.applyNavigationBarBottomPadding()
         next.applyNavigationBarBottomMargin()
-        skip.visibleIf(AdsController.config().int("is_show_onboarding_skip_btn", 1) == 1)
         pages.adapter = OnboardingAdapter()
         // All three skies are ready before the first swipe.
         pages.offscreenPageLimit = OnboardingPage.entries.size - 1
@@ -57,34 +56,58 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>() {
             ) { leave() }
         }
         next.onClick(0) {
-            if (pages.currentItem == OnboardingPage.entries.lastIndex) start() else pages.currentItem += 1
+            val page = pages.currentItem
+            when {
+                page == OnboardingPage.entries.lastIndex -> AdsController.launchInterstitial(
+                    this@OnboardingActivity,
+                    "is_show_admob_onboarding_get_started_inter",
+                    unitKey = GET_STARTED_UNIT,
+                ) { leave() }
+                page == FULL_SCREEN_NATIVE_AFTER && !isNativeShown -> showFullScreenNative {
+                    if (!isFinishing) pages.currentItem = page + 1
+                }
+                else -> pages.currentItem = page + 1
+            }
         }
+        // Back goes to the page before and does nothing on the first: it never closes the app.
         onBackPressedDispatcher.addCallback(this@OnboardingActivity) {
-            if (pages.currentItem > 0) pages.currentItem -= 1 else moveTaskToBack(true)
+            if (pages.currentItem > 0) pages.currentItem -= 1
         }
     }
 
-    private fun showPage(position: Int) = with(binding) {
-        // Page 2 to 3, once: the full-screen native, when the console has it on.
-        if (shownPage == FULL_SCREEN_NATIVE_AFTER && position == FULL_SCREEN_NATIVE_AFTER + 1 && !isNativeShown) {
-            isNativeShown = true
-            AdsController.fullScreenNative(
-                this@OnboardingActivity,
-                "is_show_admob_onboarding_full_screen_native",
-                unitKey = "admob_onboarding_full_screen_native_id",
-            )
-        }
-        shownPage = position
-        if (position == OnboardingPage.entries.lastIndex) {
-            AdsController.preloadInterstitial(this@OnboardingActivity, GET_STARTED_FLAG, GET_STARTED_UNIT)
-        }
-        AdsController.slot(
-            this@OnboardingActivity,
-            adSlotBottom,
-            "${slotKey(position)}_bottom",
-            units = slotKey(position),
-            isCurrent = { shownPage == position },
+    /** Once, between page 2 and 3: Next shows it before the page turns, a swipe over page 3. */
+    private fun showFullScreenNative(onDone: () -> Unit) {
+        if (isNativeShown) return onDone()
+        isNativeShown = true
+        AdsController.fullScreenNative(
+            this,
+            "is_show_admob_onboarding_full_screen_native",
+            unitKey = "admob_onboarding_full_screen_native_id",
+            onDone = onDone,
         )
+    }
+
+    /** One top and one bottom slot, with keys of its own for each page. */
+    private fun showSlots(position: Int) {
+        val page = slotKey(position)
+        // The page's own units; without them the shared onboarding ones.
+        val config = AdsController.config()
+        val hasUnits = listOf("banner", "native").any { config.string("admob_${page}_${it}_id").isNotBlank() }
+        val units = if (hasUnits) page else SCREEN_KEY
+        val isCurrent = { shownPage == position }
+        AdsController.slot(this, binding.adSlotTop, "${page}_top", units = units, isCurrent = isCurrent)
+        AdsController.slot(this, binding.adSlotBottom, "${page}_bottom", units = units, isCurrent = isCurrent)
+    }
+
+    private fun showPage(position: Int) = with(binding) {
+        val isSwipedToLast = shownPage == FULL_SCREEN_NATIVE_AFTER && position == FULL_SCREEN_NATIVE_AFTER + 1
+        shownPage = position
+        if (isSwipedToLast) showFullScreenNative {}
+        // Not on the last page: there Start does the same.
+        val hasSkip = position != OnboardingPage.entries.lastIndex &&
+            AdsController.config().int("is_show_onboarding_skip_btn", 1) == 1
+        skip.visibility = if (hasSkip) View.VISIBLE else View.INVISIBLE
+        showSlots(position)
         next.setText(if (position == OnboardingPage.entries.lastIndex) R.string.action_start else R.string.action_next)
         val size = resources.getDimensionPixelSize(SdpR.dimen._7sdp)
         val wide = resources.getDimensionPixelSize(SdpR.dimen._21sdp)
@@ -99,14 +122,11 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>() {
         }
     }
 
-    private fun slotKey(page: Int) = "onboarding_${page + 1}"
-
-    private fun start() = AdsController.launchInterstitial(this, GET_STARTED_FLAG, unitKey = GET_STARTED_UNIT) { leave() }
+    private fun slotKey(page: Int) = "${SCREEN_KEY}_${page + 1}"
 
     private fun leave() {
         if (isFinishing) return
-        startActivity(Intent(this, SetupActivity::class.java))
-        finish()
+        LaunchFlow.openNext(this, sharedPref, LaunchFlow.Step.ONBOARDING)
     }
 
     override fun onDestroy() {
@@ -116,8 +136,8 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>() {
     }
 
     private companion object {
+        const val SCREEN_KEY = "onboarding"
         const val FULL_SCREEN_NATIVE_AFTER = 1
-        const val GET_STARTED_FLAG = "is_show_admob_onboarding_get_started_inter"
         const val GET_STARTED_UNIT = "admob_onboarding_get_started_inter_id"
     }
 }

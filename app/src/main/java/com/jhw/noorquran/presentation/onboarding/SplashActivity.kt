@@ -2,7 +2,6 @@ package com.jhw.noorquran.presentation.onboarding
 
 import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.animation.DecelerateInterpolator
@@ -13,7 +12,6 @@ import com.jhw.noorquran.ads.AdsController
 import com.jhw.noorquran.ads.SplashAds
 import com.jhw.noorquran.ads.SplashSession
 import com.jhw.noorquran.databinding.ActivitySplashBinding
-import com.jhw.noorquran.presentation.MainActivity
 import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.utils.SharedPref
 import com.jhw.noorquran.utils.applyNavigationBarBottomPadding
@@ -105,6 +103,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private fun startAdPhase() {
         if (isFinishing || isDestroyed) return
+        AdsController.slot(this, binding.adSlotTop, "${SCREEN_KEY}_top", units = SCREEN_KEY)
         AdsController.slot(this, binding.adSlotBottom, "${SCREEN_KEY}_bottom", units = SCREEN_KEY)
         AdsController.whenReady(this) { canRequestAds ->
             if (isFinishing || isAdPhaseDone) return@whenReady
@@ -153,9 +152,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private fun openNext() {
         if (isFinishing) return
-        val next = if (sharedPref.onboardingSeen) MainActivity::class.java else LanguageActivity::class.java
-        startActivity(Intent(this, next))
-        finish()
+        LaunchFlow.openNext(this, sharedPref, LaunchFlow.Step.SPLASH)
     }
 
     override fun onDestroy() {

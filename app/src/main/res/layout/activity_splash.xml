@@ -14,6 +14,24 @@
         app:skySunX="0.24"
         app:skySunY="0.62" />
 
+    <com.jhw.noorquran.presentation.components.AdFrame
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.jhw.noorquran.ads.AdSlotView
+            android:id="@+id/ad_slot_top"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/_6sdp"
+            android:paddingBottom="@dimen/_4sdp"
+            android:visibility="gone"
+            app:nativeMarginHorizontal="@dimen/_14sdp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
     <LinearLayout
         android:id="@+id/splash_brand"
         android:layout_width="match_parent"
@@ -83,12 +101,16 @@
             android:textColor="@color/on_brand"
             android:textSize="@dimen/_9ssp"
             android:visibility="gone" />
+    </LinearLayout>
+    </FrameLayout>
 
         <com.jhw.noorquran.ads.AdSlotView
             android:id="@+id/ad_slot_bottom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:paddingTop="@dimen/_4sdp"
+            android:paddingBottom="@dimen/_4sdp"
             android:visibility="gone"
             app:nativeMarginHorizontal="@dimen/_14sdp" />
-    </LinearLayout>
+    </com.jhw.noorquran.presentation.components.AdFrame>
 </FrameLayout>

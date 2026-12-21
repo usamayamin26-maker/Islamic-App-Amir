@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.jhw.noorquran.presentation.components.AdFrame xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:background="@color/screen_background"
+    app:aboveNavigationBar="false">
+
+    <!-- Fixed, above the app bar. -->
+    <com.jhw.noorquran.ads.AdSlotView
+        android:id="@+id/ad_slot_top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/_6sdp"
+        android:paddingBottom="@dimen/_4sdp"
+        android:visibility="gone"
+        app:nativeMarginHorizontal="@dimen/_14sdp" />
+
 
     <com.jhw.noorquran.presentation.components.PatternFrame
         android:layout_width="match_parent"
@@ -29,11 +41,13 @@
         app:spanCount="2"
         tools:listitem="@layout/item_tool" />
 
+    <!-- Fixed, the list ends above it. -->
     <com.jhw.noorquran.ads.AdSlotView
         android:id="@+id/ad_slot_bottom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/card_surface"
+        android:paddingTop="@dimen/_4sdp"
+        android:paddingBottom="@dimen/_4sdp"
         android:visibility="gone"
         app:nativeMarginHorizontal="@dimen/_14sdp" />
-</LinearLayout>
+</com.jhw.noorquran.presentation.components.AdFrame>

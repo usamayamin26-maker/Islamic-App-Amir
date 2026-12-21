@@ -84,7 +84,7 @@ class SetupActivity : BaseActivity<ActivitySetupBinding>() {
             startActivity(Intent(this@SetupActivity, MainActivity::class.java))
             finish()
         }
-        onBackPressedDispatcher.addCallback(this@SetupActivity) { moveTaskToBack(true) }
+        onBackPressedDispatcher.addCallback(this@SetupActivity) { }
     }
 
     override fun observeState() {

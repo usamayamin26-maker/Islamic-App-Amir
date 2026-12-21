@@ -60,7 +60,10 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
     }
 
     override fun setupViews(): Unit = with(binding) {
-        header.setUp(R.string.language_title, onBack = if (isFromSettings) ::finish else null)
+        header.setUp(
+            R.string.language_title,
+            onBack = if (isFromSettings) screenAds.back(this@LanguageActivity, AdPlace.SETTINGS_LANGUAGE) else null,
+        )
         languages.applyNavigationBarBottomPadding()
         header.headerAction.visible()
         header.headerAction.setText(R.string.action_done)
@@ -75,11 +78,10 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
                 ) { if (!isFinishing) apply(viewModel.store()) }
             }
         }
-        adSlotBottom.applyNavigationBarBottomPadding()
         val place = if (isFromSettings) AdPlace.SETTINGS_LANGUAGE else AdPlace.LANGUAGE
-        screenAds.slot(this@LanguageActivity, this@LanguageActivity, adSlotBottom, place)
-        // On the first run there is nothing to go back to: Back leaves the app as it is.
-        if (!isFromSettings) onBackPressedDispatcher.addCallback(this@LanguageActivity) { moveTaskToBack(true) }
+        screenAds.slots(this@LanguageActivity, this@LanguageActivity, place, top = adSlotTop, bottom = adSlotBottom)
+        // On the first run Back does nothing: it must not close the app, as in the other JH apps.
+        if (!isFromSettings) onBackPressedDispatcher.addCallback(this@LanguageActivity) { }
         languages.itemAnimator = null
         languages.adapter = adapter
     }
@@ -120,8 +122,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
         }
 
     private fun leave() {
-        if (!isFromSettings) startActivity(Intent(this, OnboardingActivity::class.java))
-        finish()
+        if (isFromSettings) finish() else LaunchFlow.openNext(this, sharedPref, LaunchFlow.Step.LANGUAGE)
     }
 
     companion object {

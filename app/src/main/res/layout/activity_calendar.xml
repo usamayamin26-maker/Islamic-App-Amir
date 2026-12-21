@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.jhw.noorquran.presentation.components.AdFrame xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
+
+    <!-- Fixed, above the app bar. -->
+    <com.jhw.noorquran.ads.AdSlotView
+        android:id="@+id/ad_slot_top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/_6sdp"
+        android:paddingBottom="@dimen/_4sdp"
+        android:visibility="gone"
+        app:nativeMarginHorizontal="@dimen/_14sdp" />
+
 
     <include
         android:id="@+id/header"
@@ -13,7 +23,8 @@
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false">
 
         <LinearLayout
@@ -179,6 +190,14 @@
                     app:tint="@color/brand" />
             </LinearLayout>
 
+            <com.jhw.noorquran.ads.AdSlotView
+                android:id="@+id/ad_slot_mid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:visibility="gone"
+                app:nativeMarginHorizontal="@dimen/_14sdp" />
+
             <TextView
                 android:id="@+id/events_title"
                 style="@style/Text.Noor.Section"
@@ -263,14 +282,16 @@
                     android:textAlignment="center"
                     tools:text="4 Poh 2083" />
             </LinearLayout>
-
-            <com.jhw.noorquran.ads.AdSlotView
-                android:id="@+id/ad_slot_bottom"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_14sdp"
-                android:visibility="gone"
-                app:nativeMarginHorizontal="@dimen/_14sdp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-</LinearLayout>
+
+    <!-- Fixed, the list ends above it. -->
+    <com.jhw.noorquran.ads.AdSlotView
+        android:id="@+id/ad_slot_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/_4sdp"
+        android:paddingBottom="@dimen/_4sdp"
+        android:visibility="gone"
+        app:nativeMarginHorizontal="@dimen/_14sdp" />
+</com.jhw.noorquran.presentation.components.AdFrame>

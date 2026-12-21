@@ -62,7 +62,7 @@ class CalendarActivity : BaseActivity<ActivityCalendarBinding>() {
     override fun setupViews(): Unit = with(binding) {
         setNavigationBarGround(getColor(R.color.screen_background))
         header.setUp(R.string.tool_calendar, screenAds.back(this@CalendarActivity, AdPlace.CALENDAR))
-        screenAds.slot(this@CalendarActivity, this@CalendarActivity, adSlotBottom, AdPlace.CALENDAR)
+        screenAds.slots(this@CalendarActivity, this@CalendarActivity, AdPlace.CALENDAR, adSlotTop, adSlotMid, adSlotBottom)
         header.headerAction.setText(R.string.prayer_today)
         header.headerAction.onClick { viewModel.onTodayClicked() }
         scroll.applyNavigationBarBottomPadding()

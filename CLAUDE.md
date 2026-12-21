@@ -225,11 +225,18 @@ short and plain, no mention of Claude or AI, no trailers.
   this app alone. Ours are `ads/AppAds.kt` (Remote Config parameter `NoorQuranAds`, debug `NoorQuranAdsDebug`, default
   JSON) and `presentation/ads/ScreenAds.kt` (the app's rules, `AdPlace`). docs/NoorQuranAds.json is the console's value,
   the same keys as the default (AdPlacesTest). Test ids only until the marketer's come: release-checklist item 9b.
+- **Placement, as in the other JH apps:** the top slot is fixed above the app bar and the bottom slot fixed at the
+  screen's end, both in `components/AdFrame`, never inside the scroll. Only a mid slot scrolls. The top ad lies over the
+  screen's own ground: sky and header go on behind it up to the edge, never a strip of another colour. Every ad screen has top
+  and bottom keys. Ad ids are the reference's list: only splash, language and onboarding have their own, every other
+  screen shares `admob_app_*_id`; no new id per screen. AdPlacesTest checks all of it.
+- **Launch screens:** Back never closes the app on Splash, Language, Onboarding and Location; Skip is hidden on the last
+  page.
 - **No ad on or over, ever:** Reader, Tafsir, Word by word, Translations, Search, Duas and Dua, Hadith, 99 Names and
   Name, Tasbeeh, Qibla, Player, Reciter, Share as picture. No slot in the Quran, Prayer and Listen tabs either. They are
   `ScreenAds.NO_ADS_OVER`; a new screen of worship goes into it. Never an interstitial on the way to one of them.
 - No ad of any kind while a recitation plays, and no app open ad within an hour of a prayer alert. Screens go through
-  `ScreenAds` (`slot`, `forward`, `back`), never straight to `AdsController`; only the splash, language and onboarding do.
+  `ScreenAds` (`slots`, `forward`, `back`), never straight to `AdsController`; only the splash, language and onboarding do.
 - **Not now:** in-app update, in-app purchase. No dependency and no flag for them until the owner asks.
 
 ### Git

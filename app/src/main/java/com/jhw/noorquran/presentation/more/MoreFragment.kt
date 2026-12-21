@@ -2,11 +2,15 @@ package com.jhw.noorquran.presentation.more
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.ConcatAdapter
+import androidx.recyclerview.widget.GridLayoutManager
 import com.jhw.noorquran.R
 import com.jhw.noorquran.databinding.FragmentMoreBinding
+import com.jhw.noorquran.databinding.ItemAdSlotBinding
 import com.jhw.noorquran.domain.entities.DailyGoal
 import com.jhw.noorquran.domain.view_models.MoreViewModel
 import com.jhw.noorquran.presentation.Screens
+import com.jhw.noorquran.presentation.adapters.AdSlotAdapter
 import com.jhw.noorquran.presentation.adapters.Tool
 import com.jhw.noorquran.presentation.adapters.ToolAdapter
 import com.jhw.noorquran.presentation.ads.AdPlace
@@ -45,7 +49,8 @@ class MoreFragment : BaseFragment<FragmentMoreBinding>(), SkyTab {
         Tool(R.drawable.ic_tool_saved, R.string.tool_saved, R.string.tool_saved_hint, R.drawable.shape_tool_coral, Screens::saved, mayFollowAd = true),
         Tool(R.drawable.ic_tool_goal, R.string.tool_goal, R.string.tool_goal, R.drawable.shape_tool_green, Screens::goal, mayFollowAd = true),
     )
-    private val adapter = ToolAdapter(tools, ::open)
+    private val firstTools = ToolAdapter(tools.take(TOOLS_ABOVE_AD), ::open)
+    private val moreTools = ToolAdapter(tools.drop(TOOLS_ABOVE_AD), ::open)
 
     override fun setupViews(): Unit = with(binding) {
         header.root.applyStatusBarTopMargin()
@@ -59,8 +64,12 @@ class MoreFragment : BaseFragment<FragmentMoreBinding>(), SkyTab {
         }
         tools.setHasFixedSize(true)
         tools.itemAnimator = null
-        tools.adapter = adapter
-        screenAds.slot(requireActivity(), viewLifecycleOwner, adSlotBottom, AdPlace.MORE)
+        val mid = ItemAdSlotBinding.inflate(layoutInflater, tools, false)
+        tools.adapter = ConcatAdapter(firstTools, AdSlotAdapter(mid.root), moreTools)
+        (tools.layoutManager as GridLayoutManager).spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+            override fun getSpanSize(position: Int) = if (position == TOOLS_ABOVE_AD) 2 else 1
+        }
+        screenAds.slots(requireActivity(), viewLifecycleOwner, AdPlace.MORE, adSlotTop, mid.adSlotMid, adSlotBottom)
     }
 
     private fun open(tool: Tool) {
@@ -83,11 +92,16 @@ class MoreFragment : BaseFragment<FragmentMoreBinding>(), SkyTab {
         val text = getString(
             R.string.tool_goal_hint, context.formatNumber(goal.read), context.formatNumber(goal.target)
         )
-        adapter.hints = mapOf(R.string.tool_goal to text)
+        moreTools.hints = mapOf(R.string.tool_goal to text)
     }
 
     override fun onDestroyView() {
         binding.tools.adapter = null
         super.onDestroyView()
+    }
+
+    private companion object {
+        /** Whole rows of two; the mid ad slot follows them. */
+        const val TOOLS_ABOVE_AD = 6
     }
 }
