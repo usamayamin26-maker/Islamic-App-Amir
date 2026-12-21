@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/card_surface"
+    android:background="@drawable/shape_bottom_nav"
+    android:elevation="@dimen/_6sdp"
     android:orientation="horizontal"
     android:paddingHorizontal="@dimen/_3sdp">
 

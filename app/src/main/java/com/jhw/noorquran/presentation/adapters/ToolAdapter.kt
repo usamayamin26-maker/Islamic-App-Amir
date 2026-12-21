@@ -4,13 +4,11 @@ import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.core.content.ContextCompat
-import androidx.core.widget.ImageViewCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.jhw.noorquran.databinding.ItemToolBinding
+import com.jhw.noorquran.presentation.components.enter
 import com.jhw.noorquran.utils.onClick
 
 /** A tile of More. [screen] answers null while the screen is not built (Screens). */
@@ -18,8 +16,7 @@ class Tool(
     @param:DrawableRes val icon: Int,
     @param:StringRes val title: Int,
     @param:StringRes val hint: Int,
-    @param:ColorRes val background: Int,
-    @param:ColorRes val foreground: Int,
+    @param:DrawableRes val ground: Int,
     val screen: (Context) -> Intent,
 )
 
@@ -34,6 +31,16 @@ class ToolAdapter(private val tools: List<Tool>, private val onClick: (Tool) -> 
             tools.forEachIndexed { index, tool -> if (tool.title in value) notifyItemChanged(index) }
         }
 
+    /** Each tile comes in once, the first time More is seen. */
+    private var entered = 0
+
+    override fun onViewAttachedToWindow(holder: Holder) {
+        val position = holder.bindingAdapterPosition
+        if (position < entered) return
+        entered = position + 1
+        holder.itemView.enter(position)
+    }
+
     override fun getItemCount(): Int = tools.size
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
@@ -43,12 +50,10 @@ class ToolAdapter(private val tools: List<Tool>, private val onClick: (Tool) -> 
 
     inner class Holder(private val binding: ItemToolBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(tool: Tool) = with(binding) {
-            val context = root.context
-            root.setCardBackgroundColor(ContextCompat.getColor(context, tool.background))
+            toolGround.setBackgroundResource(tool.ground)
             toolIcon.setImageResource(tool.icon)
-            ImageViewCompat.setImageTintList(toolIcon, ContextCompat.getColorStateList(context, tool.foreground))
             toolTitle.setText(tool.title)
-            toolHint.text = hints[tool.title] ?: context.getString(tool.hint)
+            toolHint.text = hints[tool.title] ?: root.context.getString(tool.hint)
             root.onClick { onClick(tool) }
         }
     }

@@ -1,0 +1,41 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <path
+        android:fillAlpha="0.12"
+        android:fillColor="@color/on_brand"
+        android:pathData="M10 100a90 90 0 1 0 180 0a90 90 0 1 0 -180 0z" />
+    <path
+        android:strokeAlpha="0.3"
+        android:pathData="M28 100a72 72 0 1 0 144 0a72 72 0 1 0 -144 0z"
+        android:strokeWidth="13"
+        android:strokeColor="@color/on_brand"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M100 28A72 72 0 1 1 29.09 112.5"
+        android:strokeWidth="13"
+        android:strokeColor="@color/icon_gold"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/on_brand"
+        android:pathData="M100 50L114.64 64.66L135.36 64.64L135.34 85.36L150 100L135.34 114.64L135.36 135.36L114.64 135.34L100 150L85.36 135.34L64.64 135.36L64.66 114.64L50 100L64.66 85.36L64.64 64.64L85.36 64.66z" />
+    <path
+        android:fillColor="@color/brand"
+        android:pathData="M100 59L112 71.02L128.99 71.01L128.98 88L141 100L128.98 112L128.99 128.99L112 128.98L100 141L88 128.98L71.01 128.99L71.02 112L59 100L71.02 88L71.01 71.01L88 71.02z" />
+    <path
+        android:pathData="M82 101l13 13 25-27"
+        android:strokeWidth="8"
+        android:strokeColor="@color/on_brand"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/on_brand"
+        android:pathData="M30 16L32.26 23.74L40 26L32.26 28.26L30 36L27.74 28.26L20 26L27.74 23.74zM172 26L173.81 32.19L180 34L173.81 35.81L172 42L170.19 35.81L164 34L170.19 32.19zM168 163L170.04 169.96L177 172L170.04 174.04L168 181L165.96 174.04L159 172L165.96 169.96z" />
+    <path
+        android:fillColor="@color/icon_gold"
+        android:pathData="M22 160a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM179 100a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z" />
+</vector>

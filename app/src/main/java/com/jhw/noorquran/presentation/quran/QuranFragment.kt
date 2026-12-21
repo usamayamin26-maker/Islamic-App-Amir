@@ -16,6 +16,7 @@ import com.jhw.noorquran.presentation.adapters.JuzAdapter
 import com.jhw.noorquran.presentation.adapters.SavedAyahAdapter
 import com.jhw.noorquran.presentation.adapters.SurahAdapter
 import com.jhw.noorquran.presentation.base.BaseFragment
+import com.jhw.noorquran.presentation.components.SkyTab
 import com.jhw.noorquran.presentation.components.showEmpty
 import com.jhw.noorquran.presentation.components.showError
 import com.jhw.noorquran.presentation.components.showHeaderIcon
@@ -28,7 +29,10 @@ import com.jhw.noorquran.utils.visibleIf
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /** The 114 surahs, the 30 juz and the saved ayahs. */
-class QuranFragment : BaseFragment<FragmentQuranBinding>() {
+class QuranFragment : BaseFragment<FragmentQuranBinding>(), SkyTab {
+
+    /** The header is dark and stays. */
+    override val isSkyGone: Boolean = false
 
     override val bindingInflater: (LayoutInflater, ViewGroup?, Boolean) -> FragmentQuranBinding = FragmentQuranBinding::inflate
 

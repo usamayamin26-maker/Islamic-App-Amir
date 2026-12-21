@@ -42,7 +42,7 @@ class SkyScrim(
     }
 }
 
-/** A tab that begins with a sky. MainActivity asks it, because all tabs share one status bar. */
+/** A tab that begins with a sky or a brand header. MainActivity asks it, because all tabs share one status bar. */
 interface SkyTab {
     /** The sky has scrolled away from behind the status bar. */
     val isSkyGone: Boolean

@@ -26,13 +26,37 @@
     <color name="brand_pressed">#09503F</color>
     <color name="compass_north">#B3371A</color>
     <color name="kaaba">#14100C</color>
-    <!-- The four tints of the tools, with what is drawn on them (amber is accent_soft, green brand_soft) -->
-    <color name="tool_blue">#D6E8F5</color>
-    <color name="on_tool_blue">#17587F</color>
-    <color name="tool_peach">#FBE3D9</color>
-    <color name="on_tool_peach">#9C3D1E</color>
-    <color name="tool_violet">#ECE3F6</color>
+    <!-- The numbers of the 99 Names -->
     <color name="on_tool_violet">#5A3A8A</color>
+    <!-- Depth: every gradient runs between two of these. White text reads 4.5:1 on each of them. -->
+    <color name="brand_bright">#10805F</color>
+    <color name="brand_deep">#063B30</color>
+    <color name="icon_gold">#FFD27A</color>
+    <color name="badge_line">#B9D9CC</color>
+    <color name="card_stroke">#E3EBE5</color>
+    <color name="card_peach">#FDEFE8</color>
+    <color name="card_mint">#E6F4EE</color>
+    <color name="card_sand">#FFF4DF</color>
+    <color name="wood">#A8693A</color>
+    <color name="on_brand_track">#26FFFFFF</color>
+    <!-- PatternFrame: the star lattice on a brand ground -->
+    <color name="pattern_on_brand">#24FFFFFF</color>
+    <color name="pattern_behind_text">#14FFFFFF</color>
+    <!-- The grounds of the tools (green is brand_bright to brand) -->
+    <color name="tool_blue_start">#1D74B3</color>
+    <color name="tool_blue_end">#0F4C81</color>
+    <color name="tool_coral_start">#C0452A</color>
+    <color name="tool_coral_end">#8E2A1A</color>
+    <color name="tool_amber_start">#A66300</color>
+    <color name="tool_amber_end">#744700</color>
+    <color name="tool_violet_start">#7A4FC0</color>
+    <color name="tool_violet_end">#4A2A86</color>
+    <color name="tool_teal_start">#0E7A84</color>
+    <color name="tool_teal_end">#0A4F59</color>
+    <color name="tool_indigo_start">#4458C2</color>
+    <color name="tool_indigo_end">#2A3784</color>
+    <color name="tool_rose_start">#B83A6B</color>
+    <color name="tool_rose_end">#7E1F47</color>
     <color name="card_shadow">#66062820</color>
     <color name="switch_off">#C9D3CD</color>
     <color name="segment_track">#E6ECE7</color>

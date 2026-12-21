@@ -12,12 +12,12 @@
 
     <ImageView
         android:id="@+id/state_icon"
-        android:layout_width="@dimen/_90sdp"
-        android:layout_height="@dimen/_90sdp"
-        android:background="@drawable/shape_tile_state"
+        android:layout_width="@dimen/_110sdp"
+        android:layout_height="@dimen/_110sdp"
+        android:background="@drawable/img_state"
         android:importantForAccessibility="no"
-        android:padding="@dimen/_22sdp"
-        app:tint="@color/brand"
+        android:padding="@dimen/_40sdp"
+        app:tint="@color/on_brand"
         tools:src="@drawable/ic_wifi" />
 
     <TextView

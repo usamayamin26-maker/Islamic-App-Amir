@@ -6,4 +6,10 @@
     <path
         android:fillColor="@color/brand_soft"
         android:pathData="M20 2.5 25 7.5h7.5V15l5 5-5 5v7.5H25l-5 5-5-5H7.5V25l-5-5 5-5V7.5H15z" />
+    <path
+        android:pathData="M20 2.5 25 7.5h7.5V15l5 5-5 5v7.5H25l-5 5-5-5H7.5V25l-5-5 5-5V7.5H15z"
+        android:strokeWidth="1"
+        android:strokeColor="@color/badge_line"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>

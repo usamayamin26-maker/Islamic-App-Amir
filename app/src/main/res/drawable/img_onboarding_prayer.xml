@@ -1,0 +1,44 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="@color/on_brand"
+        android:pathData="M100 10L127.52 37.56L166.47 37.53L166.44 76.48L194 104L166.44 131.52L166.47 170.47L127.52 170.44L100 198L72.48 170.44L33.53 170.47L33.56 131.52L6 104L33.56 76.48L33.53 37.53L72.48 37.56z" />
+    <path
+        android:strokeAlpha="0.7"
+        android:pathData="M100 20L124.59 44.63L159.4 44.6L159.37 79.41L184 104L159.37 128.59L159.4 163.4L124.59 163.37L100 188L75.41 163.37L40.6 163.4L40.63 128.59L16 104L40.63 79.41L40.6 44.6L75.41 44.63z"
+        android:strokeWidth="1.6"
+        android:strokeColor="@color/icon_gold"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/icon_gold"
+        android:pathData="M28 104a72 72 0 1 0 144 0a72 72 0 1 0 -144 0z" />
+    <path
+        android:fillColor="@color/on_brand"
+        android:pathData="M35 104a65 65 0 1 0 130 0a65 65 0 1 0 -130 0z" />
+    <path
+        android:pathData="M156 104L162 104M148.5 132L153.69 135M128 152.5L131 157.69M100 160L100 166M72 152.5L69 157.69M51.5 132L46.31 135M44 104L38 104M51.5 76L46.31 73M72 55.5L69 50.31M100 48L100 42M128 55.5L131 50.31M148.5 76L153.69 73"
+        android:strokeWidth="3.6"
+        android:strokeColor="@color/brand"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M100 104V62M100 104l27 17"
+        android:strokeWidth="7"
+        android:strokeColor="@color/brand_deep"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M93.5 104a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z" />
+    <path
+        android:fillColor="@color/icon_gold"
+        android:pathData="M104.3 6.35a15 15 0 1 0 7.5 22.5a12.9 12.9 0 0 1 -7.5 -22.5z" />
+    <path
+        android:fillColor="@color/on_brand"
+        android:pathData="M26 31L28.04 37.96L35 40L28.04 42.04L26 49L23.96 42.04L17 40L23.96 37.96zM176 40L177.81 46.19L184 48L177.81 49.81L176 56L174.19 49.81L168 48L174.19 46.19zM178 159L179.58 164.42L185 166L179.58 167.58L178 173L176.42 167.58L171 166L176.42 164.42z" />
+</vector>

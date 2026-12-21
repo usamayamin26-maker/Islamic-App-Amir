@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.DimenRes
@@ -34,6 +35,7 @@ import com.jhw.noorquran.presentation.base.BaseFragment
 import com.jhw.noorquran.presentation.components.SkyScrim
 import com.jhw.noorquran.presentation.components.SkyTab
 import com.jhw.noorquran.presentation.components.ayahReference
+import com.jhw.noorquran.presentation.components.enter
 import com.jhw.noorquran.presentation.components.hadithReference
 import com.jhw.noorquran.presentation.components.shareTextOf
 import com.jhw.noorquran.presentation.components.isArabicScript
@@ -105,7 +107,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), SkyTab {
         sky.keepClearOf(hero)
         setupSky()
         setupClicks()
-        prayerCells.values.map { it.getChildAt(0) as TextView }.fitTogether()
+        prayerCells.values.map { it.getChildAt(1) as TextView }.fitTogether()
         listOf(search, settings, ayahPlay, ayahShare, ayahSave, duaShare, hadithShare).forEach { it.expandTouchTarget() }
     }
 
@@ -267,12 +269,14 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), SkyTab {
         val context = requireContext()
         prayerCells.forEach { (prayer, cell) ->
             val isCurrent = prayer == moment.current
-            val name = cell.getChildAt(0) as TextView
-            val time = cell.getChildAt(1) as TextView
+            val icon = cell.getChildAt(0) as ImageView
+            val name = cell.getChildAt(1) as TextView
+            val time = cell.getChildAt(2) as TextView
             time.text = context.prayerTime(state.times, prayer)
             cell.isSelected = isCurrent
             cell.setBackgroundResource(if (isCurrent) R.drawable.shape_prayer_on else 0)
-            name.setTextColor(ContextCompat.getColor(context, if (isCurrent) R.color.on_brand_caption else R.color.text_secondary))
+            icon.imageTintList = ContextCompat.getColorStateList(context, if (isCurrent) R.color.icon_gold else R.color.ayah_mark)
+            name.setTextColor(ContextCompat.getColor(context, if (isCurrent) R.color.on_brand else R.color.text_secondary))
             time.setTextColor(ContextCompat.getColor(context, if (isCurrent) R.color.on_brand else R.color.text_primary))
         }
     }
@@ -376,13 +380,24 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(), SkyTab {
         if (needed > room) setTextSize(TypedValue.COMPLEX_UNIT_PX, full * room / needed * 0.97f)
     }
 
+    /** Once per screen: what is under the sky comes in from below. */
+    private fun enterOnce() {
+        val content = binding.prayersCard.parent as ViewGroup
+        for (index in 1 until content.childCount) content.getChildAt(index).enter(index - 1)
+    }
+
     private fun holdFirstFrame(view: View) {
         if (viewModel.state.value.isReady) return
         val deadline = SystemClock.uptimeMillis() + FIRST_FRAME_LIMIT_MS
         view.viewTreeObserver.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
             override fun onPreDraw(): Boolean {
                 val canDraw = viewModel.state.value.isReady || SystemClock.uptimeMillis() >= deadline
-                if (canDraw) view.viewTreeObserver.removeOnPreDrawListener(this) else view.postInvalidateOnAnimation()
+                if (canDraw) {
+                    view.viewTreeObserver.removeOnPreDrawListener(this)
+                    enterOnce()
+                } else {
+                    view.postInvalidateOnAnimation()
+                }
                 return canDraw
             }
         })

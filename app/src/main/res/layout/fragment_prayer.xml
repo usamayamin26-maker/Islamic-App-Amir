@@ -294,29 +294,30 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:background="@drawable/shape_row_single"
+                        android:background="@drawable/shape_row_green"
                         android:clickable="true"
                         android:focusable="true"
                         android:orientation="vertical"
                         android:padding="@dimen/_11sdp">
 
                         <ImageView
-                            android:layout_width="@dimen/_21sdp"
-                            android:layout_height="@dimen/_21sdp"
-                            android:layout_marginBottom="@dimen/_4sdp"
+                            android:layout_width="@dimen/_34sdp"
+                            android:layout_height="@dimen/_34sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_qibla"
-                            app:tint="@color/on_tool_blue" />
+                            android:src="@drawable/ic_tool_qibla" />
 
                         <TextView
                             android:id="@+id/qibla_title"
                             style="@style/Text.Noor.RowTitle"
+                            android:textColor="@color/on_brand"
                             android:layout_width="match_parent"
                             tools:text="Qibla" />
 
                         <TextView
                             android:id="@+id/qibla_hint"
                             style="@style/Text.Noor.Secondary"
+                            android:textColor="@color/on_brand"
                             android:layout_width="match_parent"
                             tools:text="262° W" />
                     </LinearLayout>
@@ -330,29 +331,30 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:background="@drawable/shape_row_single"
+                        android:background="@drawable/shape_row_indigo"
                         android:clickable="true"
                         android:focusable="true"
                         android:orientation="vertical"
                         android:padding="@dimen/_11sdp">
 
                         <ImageView
-                            android:layout_width="@dimen/_21sdp"
-                            android:layout_height="@dimen/_21sdp"
-                            android:layout_marginBottom="@dimen/_4sdp"
+                            android:layout_width="@dimen/_34sdp"
+                            android:layout_height="@dimen/_34sdp"
+                            android:layout_marginBottom="@dimen/_5sdp"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_moon"
-                            app:tint="@color/on_accent_soft" />
+                            android:src="@drawable/ic_tool_ramadan" />
 
                         <TextView
                             android:id="@+id/ramadan_title"
                             style="@style/Text.Noor.RowTitle"
+                            android:textColor="@color/on_brand"
                             android:layout_width="match_parent"
                             tools:text="Qibla" />
 
                         <TextView
                             android:id="@+id/ramadan_hint"
                             style="@style/Text.Noor.Secondary"
+                            android:textColor="@color/on_brand"
                             android:layout_width="match_parent"
                             tools:text="262° W" />
                     </LinearLayout>

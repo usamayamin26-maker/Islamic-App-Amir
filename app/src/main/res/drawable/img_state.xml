@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/_110sdp"
+    android:height="@dimen/_110sdp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="@color/brand_soft"
+        android:pathData="M2 60a58 58 0 1 0 116 0a58 58 0 1 0 -116 0z" />
+    <path
+        android:fillColor="@color/brand_selected"
+        android:pathData="M60 8L75.22 23.25L96.77 23.23L96.75 44.78L112 60L96.75 75.22L96.77 96.77L75.22 96.75L60 112L44.78 96.75L23.23 96.77L23.25 75.22L8 60L23.25 44.78L23.23 23.23L44.78 23.25z" />
+    <path
+        android:fillColor="@color/brand"
+        android:pathData="M60 19L72 31.02L88.99 31.01L88.98 48L101 60L88.98 72L88.99 88.99L72 88.98L60 101L48 88.98L31.01 88.99L31.02 72L19 60L31.02 48L31.01 31.01L48 31.02z" />
+    <path
+        android:strokeAlpha="0.8"
+        android:pathData="M60 24L70.54 34.56L85.46 34.54L85.44 49.46L96 60L85.44 70.54L85.46 85.46L70.54 85.44L60 96L49.46 85.44L34.54 85.46L34.56 70.54L24 60L34.56 49.46L34.54 34.54L49.46 34.56z"
+        android:strokeWidth="1"
+        android:strokeColor="@color/icon_gold"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M14 15L15.58 20.42L21 22L15.58 23.58L14 29L12.42 23.58L7 22L12.42 20.42zM106 84L107.81 90.19L114 92L107.81 93.81L106 100L104.19 93.81L98 92L104.19 90.19z" />
+    <path
+        android:fillAlpha="0.6"
+        android:fillColor="@color/brand_bright"
+        android:pathData="M98.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM15 98a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z" />
+</vector>

@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/_13sdp"
+    android:height="@dimen/_13sdp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M12 0.5L15.37 3.87L20.13 3.87L20.13 8.63L23.5 12L20.13 15.37L20.13 20.13L15.37 20.13L12 23.5L8.63 20.13L3.87 20.13L3.87 15.37L0.5 12L3.87 8.63L3.87 3.87L8.63 3.87z" />
+    <path
+        android:fillColor="@color/card_surface"
+        android:pathData="M12 6L13.76 7.76L16.24 7.76L16.24 10.24L18 12L16.24 13.76L16.24 16.24L13.76 16.24L12 18L10.24 16.24L7.76 16.24L7.76 13.76L6 12L7.76 10.24L7.76 7.76L10.24 7.76z" />
+    <path
+        android:fillColor="@color/brand"
+        android:pathData="M9.8 12a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0z" />
+</vector>

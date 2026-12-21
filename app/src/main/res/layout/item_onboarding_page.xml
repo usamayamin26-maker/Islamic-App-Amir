@@ -6,16 +6,33 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <com.jhw.noorquran.presentation.components.SkyView
-        android:id="@+id/page_sky"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1">
+
+        <com.jhw.noorquran.presentation.components.SkyView
+            android:id="@+id/page_sky"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageView
+            android:id="@+id/page_picture"
+            android:layout_width="@dimen/_170sdp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_40sdp"
+            android:layout_marginBottom="@dimen/_90sdp"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/img_onboarding_read" />
+    </FrameLayout>
 
     <!-- Every page has the same text height, so the sky does not change its size while swiping. -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_190sdp"
+        android:layout_height="@dimen/_206sdp"
+        android:layout_marginTop="@dimen/_minus18sdp"
+        android:background="@drawable/shape_onboarding_sheet"
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/_21sdp"
         android:paddingTop="@dimen/_22sdp">

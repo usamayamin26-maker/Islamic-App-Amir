@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillAlpha="0.3"
+        android:fillColor="@color/on_brand"
+        android:pathData="M24 3L30.15 9.16L38.85 9.15L38.84 17.85L45 24L38.84 30.15L38.85 38.85L30.15 38.84L24 45L17.85 38.84L9.15 38.85L9.16 30.15L3 24L9.16 17.85L9.15 9.15L17.85 9.16z" />
+    <path
+        android:fillColor="@color/on_brand"
+        android:pathData="M24 7L28.98 11.98L36.02 11.98L36.02 19.02L41 24L36.02 28.98L36.02 36.02L28.98 36.02L24 41L19.02 36.02L11.98 36.02L11.98 28.98L7 24L11.98 19.02L11.98 11.98L19.02 11.98z" />
+    <path
+        android:fillColor="@color/tool_violet_end"
+        android:pathData="M24 13.5L27.07 16.58L31.42 16.58L31.42 20.93L34.5 24L31.42 27.07L31.42 31.42L27.07 31.42L24 34.5L20.93 31.42L16.58 31.42L16.58 27.07L13.5 24L16.58 20.93L16.58 16.58L20.93 16.58z" />
+    <path
+        android:fillColor="@color/icon_gold"
+        android:pathData="M24 18.5L25.61 20.11L27.89 20.11L27.89 22.39L29.5 24L27.89 25.61L27.89 27.89L25.61 27.89L24 29.5L22.39 27.89L20.11 27.89L20.11 25.61L18.5 24L20.11 22.39L20.11 20.11L22.39 20.11z" />
+</vector>

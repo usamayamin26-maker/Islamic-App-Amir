@@ -14,4 +14,15 @@
         <attr name="skySunX" format="float" />
         <attr name="skySunY" format="float" />
     </declare-styleable>
+
+    <!-- components/PatternFrame -->
+    <declare-styleable name="PatternFrame">
+        <attr name="patternColor" format="color" />
+        <attr name="patternCell" format="dimension" />
+    </declare-styleable>
+
+    <!-- components/SegmentedControl: on a brand ground the track is a light veil and the labels are white. -->
+    <declare-styleable name="SegmentedControl">
+        <attr name="segmentOnBrand" format="boolean" />
+    </declare-styleable>
 </resources>

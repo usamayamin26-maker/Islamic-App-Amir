@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:strokeAlpha="0.45"
+        android:pathData="M9.5 19.5a14.5 14.5 0 1 0 29 0a14.5 14.5 0 1 0 -29 0z"
+        android:strokeWidth="1.6"
+        android:strokeColor="@color/on_brand"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/on_brand"
+        android:pathData="M20.7 5a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM27.95 6.94a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM33.26 12.25a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM35.2 19.5a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM33.26 26.75a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM27.95 32.06a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM13.45 32.06a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM8.14 26.75a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM6.2 19.5a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM8.14 12.25a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM13.45 6.94a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0z" />
+    <path
+        android:fillColor="@color/icon_gold"
+        android:pathData="M19.8 34a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0z" />
+    <path
+        android:fillColor="@color/icon_gold"
+        android:pathData="M22.300 38h3.400l2 8h-7.400z" />
+</vector>

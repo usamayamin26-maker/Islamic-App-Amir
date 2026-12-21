@@ -19,6 +19,7 @@ import com.jhw.noorquran.presentation.Screens
 import com.jhw.noorquran.presentation.adapters.AudioSurahAdapter
 import com.jhw.noorquran.presentation.adapters.AudioSurahRow
 import com.jhw.noorquran.presentation.base.BaseFragment
+import com.jhw.noorquran.presentation.components.SkyTab
 import com.jhw.noorquran.presentation.components.AppDialog
 import com.jhw.noorquran.presentation.components.formatSize
 import com.jhw.noorquran.presentation.components.reciterName
@@ -43,7 +44,10 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /** Whole surahs by the chosen reciter. */
-class ListenFragment : BaseFragment<FragmentListenBinding>() {
+class ListenFragment : BaseFragment<FragmentListenBinding>(), SkyTab {
+
+    /** The header is dark and stays. */
+    override val isSkyGone: Boolean = false
 
     override val bindingInflater: (LayoutInflater, ViewGroup?, Boolean) -> FragmentListenBinding = FragmentListenBinding::inflate
 

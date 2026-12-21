@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/on_brand"
+        android:pathData="M14 4h20a5 5 0 0 1 5 5v35L24 36.500 9 44V9a5 5 0 0 1 5-5z" />
+    <path
+        android:fillColor="@color/icon_gold"
+        android:pathData="M24 11L26.63 13.64L30.36 13.64L30.36 17.37L33 20L30.36 22.63L30.36 26.36L26.63 26.36L24 29L21.37 26.36L17.64 26.36L17.64 22.63L15 20L17.64 17.37L17.64 13.64L21.37 13.64z" />
+</vector>

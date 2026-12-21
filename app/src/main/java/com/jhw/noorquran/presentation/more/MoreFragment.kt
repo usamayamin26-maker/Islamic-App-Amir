@@ -10,6 +10,7 @@ import com.jhw.noorquran.presentation.Screens
 import com.jhw.noorquran.presentation.adapters.Tool
 import com.jhw.noorquran.presentation.adapters.ToolAdapter
 import com.jhw.noorquran.presentation.base.BaseFragment
+import com.jhw.noorquran.presentation.components.SkyTab
 import com.jhw.noorquran.utils.applyStatusBarTopMargin
 import com.jhw.noorquran.utils.expandTouchTarget
 import com.jhw.noorquran.utils.formatNumber
@@ -18,7 +19,10 @@ import com.jhw.noorquran.utils.visible
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /** Everything that is not used every hour, in one place. */
-class MoreFragment : BaseFragment<FragmentMoreBinding>() {
+class MoreFragment : BaseFragment<FragmentMoreBinding>(), SkyTab {
+
+    /** The header is dark and stays. */
+    override val isSkyGone: Boolean = false
 
     override val bindingInflater: (LayoutInflater, ViewGroup?, Boolean) -> FragmentMoreBinding =
         FragmentMoreBinding::inflate
@@ -26,16 +30,16 @@ class MoreFragment : BaseFragment<FragmentMoreBinding>() {
     private val viewModel: MoreViewModel by viewModel()
 
     private val tools = listOf(
-        Tool(R.drawable.ic_qibla, R.string.tool_qibla, R.string.tool_qibla_hint, R.color.tool_blue, R.color.on_tool_blue, Screens::qibla),
-        Tool(R.drawable.ic_dua, R.string.tool_duas, R.string.tool_duas_hint, R.color.tool_peach, R.color.on_tool_peach, Screens::duas),
-        Tool(R.drawable.ic_hadith, R.string.tool_hadith, R.string.tool_hadith_hint, R.color.brand_soft, R.color.brand, Screens::hadithCollections),
-        Tool(R.drawable.ic_names, R.string.tool_names, R.string.tool_names_hint, R.color.tool_violet, R.color.on_tool_violet, Screens::names),
-        Tool(R.drawable.ic_tasbeeh, R.string.tool_tasbeeh, R.string.tool_tasbeeh_hint, R.color.accent_soft, R.color.on_accent_soft, Screens::tasbeeh),
-        Tool(R.drawable.ic_calendar, R.string.tool_calendar, R.string.tool_calendar_hint, R.color.tool_blue, R.color.on_tool_blue, Screens::calendar),
-        Tool(R.drawable.ic_moon, R.string.tool_ramadan, R.string.tool_ramadan_hint, R.color.tool_violet, R.color.on_tool_violet, Screens::ramadan),
-        Tool(R.drawable.ic_zakat, R.string.tool_zakat, R.string.tool_zakat_hint, R.color.brand_soft, R.color.brand, Screens::zakat),
-        Tool(R.drawable.ic_bookmark_filled, R.string.tool_saved, R.string.tool_saved_hint, R.color.tool_peach, R.color.on_tool_peach, Screens::saved),
-        Tool(R.drawable.ic_check, R.string.tool_goal, R.string.tool_goal, R.color.accent_soft, R.color.on_accent_soft, Screens::goal),
+        Tool(R.drawable.ic_tool_qibla, R.string.tool_qibla, R.string.tool_qibla_hint, R.drawable.shape_tool_green, Screens::qibla),
+        Tool(R.drawable.ic_tool_duas, R.string.tool_duas, R.string.tool_duas_hint, R.drawable.shape_tool_coral, Screens::duas),
+        Tool(R.drawable.ic_tool_hadith, R.string.tool_hadith, R.string.tool_hadith_hint, R.drawable.shape_tool_teal, Screens::hadithCollections),
+        Tool(R.drawable.ic_tool_names, R.string.tool_names, R.string.tool_names_hint, R.drawable.shape_tool_violet, Screens::names),
+        Tool(R.drawable.ic_tool_tasbeeh, R.string.tool_tasbeeh, R.string.tool_tasbeeh_hint, R.drawable.shape_tool_amber, Screens::tasbeeh),
+        Tool(R.drawable.ic_tool_calendar, R.string.tool_calendar, R.string.tool_calendar_hint, R.drawable.shape_tool_blue, Screens::calendar),
+        Tool(R.drawable.ic_tool_ramadan, R.string.tool_ramadan, R.string.tool_ramadan_hint, R.drawable.shape_tool_indigo, Screens::ramadan),
+        Tool(R.drawable.ic_tool_zakat, R.string.tool_zakat, R.string.tool_zakat_hint, R.drawable.shape_tool_rose, Screens::zakat),
+        Tool(R.drawable.ic_tool_saved, R.string.tool_saved, R.string.tool_saved_hint, R.drawable.shape_tool_coral, Screens::saved),
+        Tool(R.drawable.ic_tool_goal, R.string.tool_goal, R.string.tool_goal, R.drawable.shape_tool_green, Screens::goal),
     )
     private val adapter = ToolAdapter(tools) { Screens.open(requireContext(), it.screen(requireContext())) }
 

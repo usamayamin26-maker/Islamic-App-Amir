@@ -1,5 +1,6 @@
 package com.jhw.noorquran.presentation.components
 
+import androidx.annotation.DrawableRes
 import android.content.Context
 import androidx.annotation.StringRes
 import com.jhw.noorquran.R
@@ -105,3 +106,13 @@ fun Context.bearingText(bearing: Double): String {
     val point = (bearing / 360 * points.size).roundToInt() % points.size
     return getString(R.string.qibla_bearing, formatNumber(bearing.roundToInt() % 360), points[point])
 }
+
+@get:DrawableRes
+val Prayer.icon: Int
+    get() = when (this) {
+        Prayer.FAJR -> R.drawable.ic_prayer_fajr
+        Prayer.DHUHR -> R.drawable.ic_prayer_dhuhr
+        Prayer.ASR -> R.drawable.ic_prayer_asr
+        Prayer.MAGHRIB -> R.drawable.ic_prayer_maghrib
+        Prayer.ISHA -> R.drawable.ic_prayer_isha
+    }

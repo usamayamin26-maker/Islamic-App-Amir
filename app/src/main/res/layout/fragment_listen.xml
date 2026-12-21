@@ -11,9 +11,15 @@
     android:orientation="vertical"
     tools:targetApi="o">
 
-    <include
-        android:id="@+id/header"
-        layout="@layout/view_tab_header" />
+    <com.jhw.noorquran.presentation.components.PatternFrame
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_tab_header">
+
+        <include
+            android:id="@+id/header"
+            layout="@layout/view_tab_header" />
+    </com.jhw.noorquran.presentation.components.PatternFrame>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
@@ -34,8 +40,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:layout_marginBottom="@dimen/_10sdp"
-                android:background="@drawable/shape_row_brand"
+                android:background="@drawable/shape_row_teal"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
@@ -69,11 +76,12 @@
                         style="@style/Text.Noor.Secondary"
                         android:layout_width="match_parent"
                         android:text="@string/reciter_label"
-                        android:textColor="@color/on_brand_soft" />
+                        android:textColor="@color/on_brand" />
 
                     <TextView
                         android:id="@+id/reciter_name"
-                        style="@style/Text.Noor.Section"
+                        style="@style/Text.Noor.RowTitle"
+                        android:textSize="@dimen/_13ssp"
                         android:layout_width="match_parent"
                         android:textColor="@color/on_brand"
                         tools:text="Mishary Rashid Alafasy" />

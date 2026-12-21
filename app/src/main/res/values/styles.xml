@@ -32,7 +32,11 @@
         <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
     </style>
 
+    <!-- With the star ornament. The plain title of a card is Text.Noor.RowTitle. -->
     <style name="Text.Noor.Section">
+        <item name="android:drawableStart">@drawable/ic_section</item>
+        <item name="android:drawablePadding">@dimen/_6sdp</item>
+        <item name="android:gravity">center_vertical</item>
         <item name="android:fontFamily">@font/ui_bold</item>
         <item name="android:textSize">@dimen/_13ssp</item>
         <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
@@ -72,9 +76,28 @@
     <style name="Widget.NoorQuran.Card" parent="Widget.Material3.CardView.Filled">
         <item name="cardBackgroundColor">@color/card_surface</item>
         <item name="cardCornerRadius">@dimen/_16sdp</item>
-        <item name="cardElevation">0dp</item>
-        <item name="strokeWidth">0dp</item>
+        <item name="cardElevation">@dimen/_2sdp</item>
+        <item name="android:outlineSpotShadowColor" tools:targetApi="28">@color/card_shadow</item>
+        <item name="strokeWidth">@dimen/_1sdp</item>
+        <item name="strokeColor">@color/card_stroke</item>
         <item name="rippleColor">@color/ripple_on_light</item>
+    </style>
+
+    <!-- A card with a gradient of its own (its content's background): no line around it. -->
+    <style name="Widget.NoorQuran.Card.Colored">
+        <item name="cardElevation">@dimen/_3sdp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- A big coloured tile with a white and gold icon. -->
+    <style name="Widget.NoorQuran.ToolTile" parent="">
+        <item name="android:layout_width">@dimen/_54sdp</item>
+        <item name="android:layout_height">@dimen/_54sdp</item>
+        <item name="android:layout_marginTop">@dimen/_2sdp</item>
+        <item name="android:elevation">@dimen/_2sdp</item>
+        <item name="android:outlineSpotShadowColor" tools:targetApi="28">@color/card_shadow</item>
+        <item name="android:padding">@dimen/_11sdp</item>
+        <item name="android:importantForAccessibility">no</item>
     </style>
 
     <style name="Widget.NoorQuran.Button" parent="Widget.Material3.Button">
@@ -93,7 +116,7 @@
         <item name="android:paddingEnd">@dimen/_16sdp</item>
         <item name="backgroundTint">@color/brand</item>
         <item name="rippleColor">@color/ripple_on_dark</item>
-        <item name="cornerRadius">@dimen/_13sdp</item>
+        <item name="cornerRadius">@dimen/_16sdp</item>
     </style>
 
     <style name="Widget.NoorQuran.Button.Small">
@@ -209,14 +232,14 @@
     </style>
 
     <style name="Widget.NoorQuran.NavIcon" parent="">
-        <item name="android:layout_width">@dimen/_42sdp</item>
-        <item name="android:layout_height">@dimen/_24sdp</item>
+        <item name="android:layout_width">@dimen/_46sdp</item>
+        <item name="android:layout_height">@dimen/_26sdp</item>
         <item name="android:background">@drawable/selector_nav_pill</item>
         <item name="android:duplicateParentState">true</item>
         <item name="android:importantForAccessibility">no</item>
-        <item name="android:paddingTop">@dimen/_3sdp</item>
-        <item name="android:paddingBottom">@dimen/_3sdp</item>
-        <item name="tint">@color/selector_nav_item</item>
+        <item name="android:paddingTop">@dimen/_4sdp</item>
+        <item name="android:paddingBottom">@dimen/_4sdp</item>
+        <item name="tint">@color/selector_nav_icon</item>
     </style>
 
     <style name="Widget.NoorQuran.NavLabel" parent="">

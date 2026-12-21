@@ -14,6 +14,17 @@
     android:paddingStart="@dimen/_12sdp"
     android:paddingEnd="@dimen/_12sdp">
 
+    <ImageView
+        android:id="@+id/prayer_icon"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:background="@drawable/shape_round_amber_soft"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/_6sdp"
+        app:tint="@color/on_accent_soft"
+        tools:src="@drawable/ic_prayer_asr" />
+
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"

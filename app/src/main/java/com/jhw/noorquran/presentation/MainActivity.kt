@@ -19,6 +19,7 @@ import com.jhw.noorquran.presentation.base.BaseActivity
 import com.jhw.noorquran.presentation.components.MiniPlayer
 import com.jhw.noorquran.presentation.components.SkyTab
 import com.jhw.noorquran.presentation.components.exitBottomSheet
+import com.jhw.noorquran.presentation.components.pop
 import com.jhw.noorquran.presentation.home.HomeFragment
 import com.jhw.noorquran.presentation.listen.ListenFragment
 import com.jhw.noorquran.presentation.more.MoreFragment
@@ -51,6 +52,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     private val player: PlayerConnection by inject()
     private val miniPlayer by lazy { MiniPlayer(binding.mini, player) }
     private var currentTab = MainTab.HOME
+    private var shownTab: MainTab? = null
     private var exitSheet: BottomSheetDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -156,12 +158,15 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
             }
         }
         updateStatusBarIcons()
+        val isChange = shownTab != null && shownTab != tab
+        shownTab = tab
         with(binding.bottomNav) {
             navHome.isSelected = tab == MainTab.HOME
             navQuran.isSelected = tab == MainTab.QURAN
             navPrayer.isSelected = tab == MainTab.PRAYER
             navListen.isSelected = tab == MainTab.LISTEN
             navMore.isSelected = tab == MainTab.MORE
+            if (isChange) listOf(navHome, navQuran, navPrayer, navListen, navMore)[tab.ordinal].getChildAt(0).pop()
         }
     }
 

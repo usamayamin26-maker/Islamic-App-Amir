@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <path
+        android:fillAlpha="0.35"
+        android:fillColor="@color/icon_gold"
+        android:pathData="M100 118L-5.23 93.71L0.59 75.8zM100 118L7.43 62.38L18.49 47.15zM100 118L29.15 36.49L44.38 25.43zM100 118L57.8 18.59L75.71 12.77zM100 118L90.59 10.41L109.41 10.41zM100 118L124.29 12.77L142.2 18.59zM100 118L155.62 25.43L170.85 36.49zM100 118L181.51 47.15L192.57 62.38zM100 118L199.41 75.8L205.23 93.71z" />
+    <path
+        android:fillColor="@color/wood"
+        android:pathData="M58 190L122 128l10 9-62 58zM142 190L78 128l-10 9 62 58z" />
+    <path
+        android:fillColor="@color/brand_bright"
+        android:pathData="M22 76c30-7 58-3 78 10 20-13 48-17 78-10v68c-30-7-58-3-78 10-20-13-48-17-78-10z" />
+    <path
+        android:fillColor="@color/on_brand"
+        android:pathData="M30 68c27-7 52-4 70 9v66c-18-12-43-15-70-9z" />
+    <path
+        android:fillColor="@color/on_brand"
+        android:pathData="M170 68c-27-7-52-4-70 9v66c18-12 43-15 70-9z" />
+    <path
+        android:fillColor="@color/brand_selected"
+        android:pathData="M100 77c18-13 43-16 70-9v66c-27-6-52-3-70 9z" />
+    <path
+        android:strokeAlpha="0.45"
+        android:pathData="M42 82c17-3 32-1 46 6M42 95c17-3 32-1 46 6M42 108c17-3 32-1 46 6M42 121c17-3 32-1 46 6M112 88c14-7 29-9 46-6M112 101c14-7 29-9 46-6M112 114c14-7 29-9 46-6M112 127c14-7 29-9 46-6"
+        android:strokeWidth="3"
+        android:strokeColor="@color/brand"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/icon_gold"
+        android:pathData="M143 62h14v36l-7-6-7 6z" />
+    <path
+        android:fillColor="@color/on_brand"
+        android:pathData="M40 25L42.04 31.96L49 34L42.04 36.04L40 43L37.96 36.04L31 34L37.96 31.96zM164 23L165.58 28.42L171 30L165.58 31.58L164 37L162.42 31.58L157 30L162.42 28.42zM100 8L102.26 15.74L110 18L102.26 20.26L100 28L97.74 20.26L90 18L97.74 15.74z" />
+</vector>

@@ -2,6 +2,7 @@ package com.jhw.noorquran.presentation.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.recyclerview.widget.RecyclerView
 import com.jhw.noorquran.R
@@ -13,12 +14,13 @@ enum class OnboardingPage(
     val sky: Prayer,
     val sunX: Float,
     val sunY: Float,
+    @param:DrawableRes val picture: Int,
     @param:StringRes val title: Int,
     @param:StringRes val text: Int,
 ) {
-    READ(Prayer.DHUHR, 0.55f, 0.2f, R.string.onboarding_read_title, R.string.onboarding_read_text),
-    PRAYER(Prayer.MAGHRIB, 0.83f, 0.47f, R.string.onboarding_prayer_title, R.string.onboarding_prayer_text),
-    GOAL(Prayer.ISHA, 0.8f, 0.36f, R.string.onboarding_goal_title, R.string.onboarding_goal_text),
+    READ(Prayer.DHUHR, 0.55f, 0.2f, R.drawable.img_onboarding_read, R.string.onboarding_read_title, R.string.onboarding_read_text),
+    PRAYER(Prayer.MAGHRIB, 0.83f, 0.47f, R.drawable.img_onboarding_prayer, R.string.onboarding_prayer_title, R.string.onboarding_prayer_text),
+    GOAL(Prayer.ISHA, 0.8f, 0.36f, R.drawable.img_onboarding_goal, R.string.onboarding_goal_title, R.string.onboarding_goal_text),
 }
 
 class OnboardingAdapter : RecyclerView.Adapter<OnboardingAdapter.Holder>() {
@@ -34,6 +36,7 @@ class OnboardingAdapter : RecyclerView.Adapter<OnboardingAdapter.Holder>() {
         fun bind(page: OnboardingPage) = with(binding) {
             pageSky.setSunPlace(page.sunX, page.sunY)
             pageSky.show(page.sky)
+            pagePicture.setImageResource(page.picture)
             pageTitle.setText(page.title)
             pageText.setText(page.text)
         }

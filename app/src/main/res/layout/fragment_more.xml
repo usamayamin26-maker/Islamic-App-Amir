@@ -6,9 +6,15 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <include
-        android:id="@+id/header"
-        layout="@layout/view_tab_header" />
+    <com.jhw.noorquran.presentation.components.PatternFrame
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_tab_header">
+
+        <include
+            android:id="@+id/header"
+            layout="@layout/view_tab_header" />
+    </com.jhw.noorquran.presentation.components.PatternFrame>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/tools"
@@ -17,6 +23,7 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingHorizontal="@dimen/_10sdp"
+        android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
         app:spanCount="2"

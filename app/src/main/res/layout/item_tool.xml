@@ -1,42 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A tile of More: a gradient, the star lattice, a big icon. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    style="@style/Widget.NoorQuran.Card"
+    style="@style/Widget.NoorQuran.Card.Colored"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/_4sdp"
     android:clickable="true"
     android:focusable="true"
-    android:minHeight="@dimen/_91sdp"
-    tools:cardBackgroundColor="@color/tool_blue">
+    app:rippleColor="@color/ripple_on_dark">
 
-    <LinearLayout
+    <com.jhw.noorquran.presentation.components.PatternFrame
+        android:id="@+id/tool_ground"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/_11sdp">
+        android:layout_height="match_parent"
+        android:minHeight="@dimen/_100sdp"
+        tools:background="@drawable/shape_tool_blue">
 
-        <ImageView
-            android:id="@+id/tool_icon"
-            android:layout_width="@dimen/_24sdp"
-            android:layout_height="@dimen/_24sdp"
-            android:importantForAccessibility="no"
-            tools:src="@drawable/ic_qibla" />
-
-        <TextView
-            android:id="@+id/tool_title"
-            style="@style/Text.Noor.RowTitle"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_marginTop="@dimen/_9sdp"
-            android:textSize="@dimen/_13ssp"
-            tools:text="Qibla" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/_11sdp">
 
-        <TextView
-            android:id="@+id/tool_hint"
-            style="@style/Text.Noor.Secondary"
-            android:layout_width="match_parent"
-            android:textColor="@color/text_body"
-            tools:text="Find the direction" />
-    </LinearLayout>
+            <ImageView
+                android:id="@+id/tool_icon"
+                android:layout_width="@dimen/_38sdp"
+                android:layout_height="@dimen/_38sdp"
+                android:importantForAccessibility="no"
+                tools:src="@drawable/ic_tool_qibla" />
+
+            <TextView
+                android:id="@+id/tool_title"
+                style="@style/Text.Noor.RowTitle"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/_7sdp"
+                android:textColor="@color/on_brand"
+                android:textSize="@dimen/_13ssp"
+                tools:text="Qibla" />
+
+            <TextView
+                android:id="@+id/tool_hint"
+                style="@style/Text.Noor.Secondary"
+                android:layout_width="match_parent"
+                android:textColor="@color/on_brand"
+                tools:text="Find the direction" />
+        </LinearLayout>
+    </com.jhw.noorquran.presentation.components.PatternFrame>
 </com.google.android.material.card.MaterialCardView>

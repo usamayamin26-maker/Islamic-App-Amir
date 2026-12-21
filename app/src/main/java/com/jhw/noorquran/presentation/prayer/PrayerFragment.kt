@@ -32,6 +32,7 @@ import com.jhw.noorquran.presentation.components.SkyTab
 import com.jhw.noorquran.presentation.components.bearingText
 import com.jhw.noorquran.presentation.components.exactAlarmDialog
 import com.jhw.noorquran.presentation.components.hijriText
+import com.jhw.noorquran.presentation.components.icon
 import com.jhw.noorquran.presentation.components.label
 import com.jhw.noorquran.presentation.components.madhabLabel
 import com.jhw.noorquran.presentation.components.methodLabel
@@ -125,6 +126,7 @@ class PrayerFragment : BaseFragment<FragmentPrayerBinding>(), SkyTab {
         savedNotice.root.onClick { viewModel.refresh() }
         rows.forEach { (prayer, row) ->
             row.prayerName.setText(prayer.label)
+            row.prayerIcon.setImageResource(prayer.icon)
             row.prayerSwitch.contentDescription = getString(R.string.prayer_alert_for, getString(prayer.label))
             row.root.onClick(0) { onBellClicked(prayer, !row.prayerSwitch.isChecked) }
         }

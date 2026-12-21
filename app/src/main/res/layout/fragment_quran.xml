@@ -11,24 +11,37 @@
     android:orientation="vertical"
     tools:targetApi="o">
 
-    <include
-        android:id="@+id/header"
-        layout="@layout/view_tab_header" />
-
-    <com.jhw.noorquran.presentation.components.SegmentedControl
-        android:id="@+id/segments"
+    <com.jhw.noorquran.presentation.components.PatternFrame
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/_14sdp"
-        android:layout_marginBottom="@dimen/_8sdp" />
+        android:background="@drawable/shape_tab_header">
 
-    <include
-        android:id="@+id/search_field"
-        layout="@layout/view_search_field"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/_14sdp"
-        android:layout_marginBottom="@dimen/_8sdp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/header"
+                layout="@layout/view_tab_header" />
+
+            <com.jhw.noorquran.presentation.components.SegmentedControl
+                android:id="@+id/segments"
+                app:segmentOnBrand="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginBottom="@dimen/_8sdp" />
+
+            <include
+                android:id="@+id/search_field"
+                layout="@layout/view_search_field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginBottom="@dimen/_12sdp" />
+        </LinearLayout>
+    </com.jhw.noorquran.presentation.components.PatternFrame>
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -41,6 +54,7 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingTop="@dimen/_10sdp"
             android:paddingBottom="@dimen/_14sdp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_surah" />
@@ -51,6 +65,7 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingTop="@dimen/_10sdp"
             android:paddingBottom="@dimen/_14sdp"
             android:visibility="gone"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
@@ -62,6 +77,7 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingTop="@dimen/_10sdp"
             android:paddingBottom="@dimen/_14sdp"
             android:visibility="gone"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"

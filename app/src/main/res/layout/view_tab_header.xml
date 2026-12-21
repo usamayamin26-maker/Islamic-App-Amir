@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The title of a tab, with one optional icon button. -->
+<!-- The title of a tab, with one optional icon button. It stands on a PatternFrame with shape_tab_header. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -16,13 +16,14 @@
         style="@style/Text.Noor.TabTitle"
         android:layout_width="0dp"
         android:layout_weight="1"
+        android:textColor="@color/on_brand"
         tools:text="More" />
 
     <ImageView
         android:id="@+id/tab_action"
         style="@style/Widget.NoorQuran.IconButton"
         android:visibility="gone"
-        app:tint="@color/text_primary"
+        app:tint="@color/on_brand"
         tools:ignore="ContentDescription"
         tools:src="@drawable/ic_settings"
         tools:visibility="visible" />

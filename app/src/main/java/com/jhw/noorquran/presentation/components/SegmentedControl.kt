@@ -3,6 +3,8 @@ package com.jhw.noorquran.presentation.components
 import android.content.Context
 import android.util.AttributeSet
 import android.view.ContextThemeWrapper
+import androidx.core.content.ContextCompat
+import androidx.core.content.withStyledAttributes
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.StringRes
@@ -18,6 +20,7 @@ class SegmentedControl @JvmOverloads constructor(
 
     private val cells = mutableListOf<TextView>()
     private var onSelected: (Int) -> Unit = {}
+    private var isOnBrand = false
 
     var selected: Int = -1
         set(value) {
@@ -27,9 +30,12 @@ class SegmentedControl @JvmOverloads constructor(
         }
 
     init {
+        context.withStyledAttributes(attrs, R.styleable.SegmentedControl) {
+            isOnBrand = getBoolean(R.styleable.SegmentedControl_segmentOnBrand, false)
+        }
         orientation = HORIZONTAL
         isBaselineAligned = false
-        setBackgroundResource(R.drawable.shape_segment_track)
+        setBackgroundResource(if (isOnBrand) R.drawable.shape_segment_track_brand else R.drawable.shape_segment_track)
         val room = resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._3sdp)
         setPadding(room, room, room, room)
         // Each choice is a touch target of 48 dp at least, also where sdp makes the design smaller (narrow phones).
@@ -46,6 +52,7 @@ class SegmentedControl @JvmOverloads constructor(
         labels.forEachIndexed { index, label ->
             val cell = TextView(ContextThemeWrapper(context, R.style.Widget_NoorQuran_Segment), null, 0, R.style.Widget_NoorQuran_Segment)
             cell.text = label
+            if (isOnBrand) cell.setTextColor(ContextCompat.getColorStateList(context, R.color.selector_segment_text_brand))
             cell.isSelected = index == selected
             cell.onClick(0) {
                 if (index != selected) {
