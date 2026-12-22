@@ -115,7 +115,7 @@ class PrayerSettingsActivity : BaseActivity<ActivityPrayerSettingsBinding>() {
             row.choiceSubtitle.text = subtitle
             row.choiceSubtitle.visibleIf(subtitle != null)
             row.showChoice(choice == selected, index, choices.size)
-            row.root.onClick(0) { onSelected(choice) }
+            row.root.onClick(0, button = "choice_item") { onSelected(choice) }
         }
     }
 
@@ -141,7 +141,7 @@ class PrayerSettingsActivity : BaseActivity<ActivityPrayerSettingsBinding>() {
         settingTitle.setText(title)
         settingHint.setText(hint)
         settingIcon.setImageResource(icon)
-        root.onClick { onClick() }
+        root.onClick(button = resources.getResourceEntryName(title)) { onClick() }
     }
 
     private fun sendTest() {

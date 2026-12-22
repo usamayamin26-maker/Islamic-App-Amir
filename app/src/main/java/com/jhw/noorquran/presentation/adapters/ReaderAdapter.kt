@@ -151,7 +151,7 @@ class ReaderAdapter(
             }
             bindSaved(ayah)
             bindPlaying(item)
-            root.onClick { onAyahClick(ayah, item.surah) }
+            root.onClick(button = "ayah_item") { onAyahClick(ayah, item.surah) }
         }
 
         fun bindSaved(ayah: Ayah) = binding.ayahSaved.visibleIf(ayah.verseKey in savedKeys)
@@ -188,7 +188,7 @@ class ReaderAdapter(
                 if (event.action == MotionEvent.ACTION_UP) touched = (view as TextView).getOffsetForPosition(event.x, event.y)
                 false
             }
-            onClick {
+            onClick(button = "ayah_item") {
                 val at = item.flow.spans.indexOfFirst { span -> (touched ?: 0) <= span.end }.coerceAtLeast(0)
                 touched = null
                 onAyahClick(item.ayahs[at], item.surah)

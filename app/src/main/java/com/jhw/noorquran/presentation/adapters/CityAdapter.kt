@@ -54,7 +54,7 @@ class CityAdapter(
         RecyclerView.ViewHolder(binding.root) {
         fun bind(row: CityRow.UseLocation) {
             binding.useLocationLoading.root.visibleIf(row.isFinding)
-            binding.root.onClick { onUseLocation() }
+            binding.root.onClick(button = "use_location") { onUseLocation() }
         }
     }
 
@@ -70,7 +70,7 @@ class CityAdapter(
             choiceTitle.text = if (locale.language == "ur") row.city.nameUrdu else row.city.name
             choiceSubtitle.text = Locale.Builder().setRegion(row.city.country).build().getDisplayCountry(locale)
             showChoice(row.isSelected, row.index, row.count)
-            root.onClick { onCity(row.city) }
+            root.onClick(button = "city_item") { onCity(row.city) }
         }
     }
 

@@ -24,6 +24,6 @@ class JuzAdapter(private val onClick: (JuzRow) -> Unit) :
             context.ayahCount(item.ayahs),
         )
         surahArabic.gone()
-        root.onClick { onClick(item) }
+        root.onClick(button = "juz_item") { onClick(item) }
     }
 }

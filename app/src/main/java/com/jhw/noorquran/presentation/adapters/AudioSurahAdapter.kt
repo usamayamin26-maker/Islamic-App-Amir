@@ -43,7 +43,7 @@ class AudioSurahAdapter(
         audioPlay.imageTintList =
             ColorStateList.valueOf(ContextCompat.getColor(context, if (item.isCurrent) R.color.on_brand else R.color.brand))
         audioPlay.setImageResource(if (item.isPlaying) R.drawable.ic_pause else R.drawable.ic_play)
-        root.onClick(0) { onPlay(item.surah) }
+        root.onClick(0, button = "surah_item") { onPlay(item.surah) }
         bindDownload(item)
     }
 

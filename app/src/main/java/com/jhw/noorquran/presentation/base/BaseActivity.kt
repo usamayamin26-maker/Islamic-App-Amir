@@ -8,19 +8,18 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.annotation.ColorInt
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
-import com.jhw.noorquran.R
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewbinding.ViewBinding
+import com.jhw.noorquran.R
 import com.jhw.noorquran.ads.AdsController
 import com.jhw.noorquran.analytics.AnalyticsScreen
-import com.jhw.noorquran.analytics.AnalyticsTool
-import com.jhw.noorquran.analytics.AppAnalytics
+import com.jhw.noorquran.analytics.AppEvents
 import com.jhw.noorquran.utils.applySystemBarInsets
 import com.jhw.noorquran.utils.toast
 import com.jhw.noorquran.utils.withFixedFontScale
@@ -77,15 +76,14 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
         if (applyDefaultInsets) binding.root.applySystemBarInsets()
         setupViews()
         observeState()
-        if (savedInstanceState == null) AnalyticsTool.of(javaClass)?.let(AppAnalytics::toolOpened)
     }
 
     /** The name this screen is counted under (`screen_view`) and shown with in a crash report. */
-    protected open val analyticsScreen: AnalyticsScreen? get() = AnalyticsScreen.of(javaClass)
+    protected open val screenName: String? get() = AnalyticsScreen.of(javaClass)?.id
 
     override fun onResume() {
         super.onResume()
-        analyticsScreen?.let(AppAnalytics::screen)
+        screenName?.let(AppEvents::screen)
     }
 
     /** Sent to another app (share, rate, the phone's settings): the way back shows no app open ad. */

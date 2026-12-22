@@ -153,7 +153,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>() {
         row.settingLead.visibleIf(lead != null)
         lead?.let(row.settingLead::setImageResource)
         if (onClick != null) {
-            row.root.onClick { onClick() }
+            row.root.onClick(button = resources.getResourceEntryName(title)) { onClick() }
         } else {
             row.root.isClickable = false
             row.root.isFocusable = false
@@ -179,6 +179,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>() {
         dialog?.dismiss()
         dialog = AppDialog.show(
             this,
+            popup = "clear_data",
             title = getString(R.string.settings_clear_title),
             message = getString(R.string.settings_clear_message),
             primaryLabel = getString(R.string.action_clear),

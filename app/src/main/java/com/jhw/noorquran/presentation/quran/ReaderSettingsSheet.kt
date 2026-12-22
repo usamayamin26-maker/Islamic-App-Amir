@@ -14,6 +14,7 @@ import com.jhw.noorquran.domain.view_models.QuranDownloadUiState
 import com.jhw.noorquran.domain.view_models.ReaderSettings
 import com.jhw.noorquran.domain.view_models.ReaderViewModel
 import com.jhw.noorquran.presentation.components.reciterName
+import com.jhw.noorquran.utils.asPopup
 import com.jhw.noorquran.utils.formatNumber
 import com.jhw.noorquran.utils.onClick
 import com.jhw.noorquran.utils.visibleIf
@@ -27,7 +28,7 @@ class ReaderSettingsSheet(
     onTranslations: () -> Unit,
 ) {
     private val binding = DialogReaderSettingsBinding.inflate(LayoutInflater.from(context))
-    val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet)
+    val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet).asPopup("reader_settings")
 
     init {
         dialog.setContentView(binding.root)

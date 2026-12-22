@@ -48,10 +48,12 @@ import com.jhw.noorquran.utils.formatDate
 import com.jhw.noorquran.utils.formatNumber
 import com.jhw.noorquran.utils.formatTime
 import com.jhw.noorquran.utils.onClick
+import com.jhw.noorquran.utils.reportTap
 import com.jhw.noorquran.utils.sitCloseUnder
 import com.jhw.noorquran.utils.visibleIf
 import java.time.Instant
 import java.time.LocalDate
+import java.util.Locale
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
@@ -128,7 +130,11 @@ class PrayerFragment : BaseFragment<FragmentPrayerBinding>(), SkyTab {
             row.prayerName.setText(prayer.label)
             row.prayerIcon.setImageResource(prayer.icon)
             row.prayerSwitch.contentDescription = getString(R.string.prayer_alert_for, getString(prayer.label))
-            row.root.onClick(0) { onBellClicked(prayer, !row.prayerSwitch.isChecked) }
+            row.root.onClick(0, report = false) {
+                val isOn = !row.prayerSwitch.isChecked
+                it.reportTap("prayer_bell", "prayer" to prayer.name.lowercase(Locale.ROOT), "state" to if (isOn) "on" else "off")
+                onBellClicked(prayer, isOn)
+            }
         }
     }
 

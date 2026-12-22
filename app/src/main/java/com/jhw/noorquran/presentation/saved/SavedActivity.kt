@@ -134,7 +134,7 @@ class SavedActivity : BaseActivity<ActivitySavedBinding>() {
             savedText.visibleIf(item.text.isNotBlank())
             savedText.text = item.text
             savedText.setLanguage(languageOf(item.text, context.resources.configuration.locales[0].language))
-            root.onClick { onOpen(item) }
+            root.onClick(button = "saved_item") { onOpen(item) }
             savedRemove.onClick(0) { onRemove(item) }
         }
     }

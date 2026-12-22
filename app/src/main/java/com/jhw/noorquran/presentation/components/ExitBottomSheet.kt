@@ -6,6 +6,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.jhw.noorquran.R
 import com.jhw.noorquran.ads.AdSlotView
 import com.jhw.noorquran.databinding.DialogExitBottomSheetBinding
+import com.jhw.noorquran.utils.asPopup
 import com.jhw.noorquran.utils.onClick
 
 /**
@@ -20,8 +21,9 @@ fun exitBottomSheet(
     val binding = DialogExitBottomSheetBinding.inflate(LayoutInflater.from(context))
     val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet)
     dialog.setContentView(binding.root)
-    binding.buttonExitStay.onClick { dialog.dismiss() }
-    binding.buttonExitConfirm.onClick {
+    dialog.asPopup("exit")
+    binding.buttonExitStay.onClick(button = "stay") { dialog.dismiss() }
+    binding.buttonExitConfirm.onClick(button = "exit_app") {
         dialog.dismiss()
         onExit()
     }

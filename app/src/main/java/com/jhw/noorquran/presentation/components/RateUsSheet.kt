@@ -41,17 +41,17 @@ fun rateUsSheet(context: Context, onDeclined: () -> Unit, onRated: (stars: Int) 
         star.contentDescription = context.getString(
             R.string.rate_stars, context.formatNumber(index + 1), context.formatNumber(stars.size),
         )
-        star.onClick(0) {
+        star.onClick(0, report = false) {
             show(index + 1)
             star.pop()
         }
     }
     show(FIRST_STARS)
-    binding.buttonRate.onClick {
+    binding.buttonRate.onClick(report = false) {
         isRated = true
         dialog.dismiss()
     }
-    binding.buttonRateLater.onClick { dialog.dismiss() }
+    binding.buttonRateLater.onClick(report = false) { dialog.dismiss() }
     dialog.setOnDismissListener { if (isRated) onRated(chosen) else onDeclined() }
     return dialog
 }

@@ -8,6 +8,7 @@ import com.jhw.noorquran.R
 import com.jhw.noorquran.databinding.DialogAyahSheetBinding
 import com.jhw.noorquran.databinding.ViewSheetActionBinding
 import com.jhw.noorquran.presentation.adapters.showAsCardRow
+import com.jhw.noorquran.utils.asPopup
 import com.jhw.noorquran.utils.onClick
 import com.jhw.noorquran.utils.visibleIf
 
@@ -22,7 +23,7 @@ fun ayahSheet(
     onAction: (AyahAction) -> Unit,
 ): BottomSheetDialog {
     val binding = DialogAyahSheetBinding.inflate(LayoutInflater.from(context))
-    val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet)
+    val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet).asPopup("ayah_actions")
     dialog.setContentView(binding.root)
     dialog.behavior.skipCollapsed = true
     dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -31,7 +32,7 @@ fun ayahSheet(
         root.showAsCardRow(action.ordinal, AyahAction.entries.size)
         actionIcon.setImageResource(icon)
         actionText.setText(text)
-        root.onClick {
+        root.onClick(button = action.name.lowercase(java.util.Locale.ROOT)) {
             dialog.dismiss()
             onAction(action)
         }

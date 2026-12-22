@@ -21,6 +21,6 @@ class SurahAdapter(private val onClick: (Surah) -> Unit) :
         surahArabic.text = item.nameArabic
         // There the title already is the Arabic name.
         surahArabic.visibleIf(!context.isArabicScript())
-        root.onClick { onClick(item) }
+        root.onClick(button = "surah_item") { onClick(item) }
     }
 }

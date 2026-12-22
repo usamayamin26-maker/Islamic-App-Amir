@@ -30,7 +30,7 @@ class SavedAyahAdapter(private val onClick: (AyahId) -> Unit) :
         verseTitle.text = names[id.surah]?.let { root.context.ayahReference(it, id.ayah) } ?: item.title
         verseArabic.text = item.arabic
         verseText.gone()
-        root.onClick { onClick(id) }
+        root.onClick(button = "verse_item") { onClick(id) }
     }
 }
 
@@ -56,7 +56,7 @@ class QuranResultAdapter(private val onClick: (AyahId) -> Unit) :
         verseText.visibleIf(text.isNotEmpty())
         verseText.setLanguage(if (isSound) "en" else translationLanguage)
         verseText.text = context.highlightSnippet(text, query)
-        root.onClick { onClick(AyahId(item.surah, item.ayah)) }
+        root.onClick(button = "verse_item") { onClick(AyahId(item.surah, item.ayah)) }
     }
 }
 
@@ -72,6 +72,6 @@ class HadithResultAdapter(private val onClick: (Hadith) -> Unit) :
         verseArabic.gone()
         verseText.setLanguage("en")
         verseText.text = root.context.highlightSnippet(item.english, query)
-        root.onClick { onClick(item) }
+        root.onClick(button = "hadith_item") { onClick(item) }
     }
 }

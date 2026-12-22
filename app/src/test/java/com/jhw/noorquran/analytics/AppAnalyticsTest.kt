@@ -1,9 +1,9 @@
 package com.jhw.noorquran.analytics
 
+import com.jhw.noorquran.BuildConfig
 import com.jhw.noorquran.domain.entities.AppLanguage
 import com.jhw.noorquran.domain.entities.ShareFormat
 import com.jhw.noorquran.domain.entities.ShareKind
-import com.jhw.noorquran.utils.RateUsPrompt
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.After
@@ -40,47 +40,36 @@ class AppAnalyticsTest {
         "user", "user_id", "email", "phone", "device",
     )
 
-    /** Every value a parameter can ever have, except numbers. */
+    /** Every value a parameter can ever have, except numbers and the app's version. */
     private val fixedValues = setOf(AppAnalytics.ON, AppAnalytics.OFF) +
         AppLanguage.entries.map { it.tag } +
         ShareKind.entries.map { it.name.lowercase() } +
-        ShareFormat.entries.map { it.name.lowercase() } +
-        AnalyticsTool.entries.map { it.id } +
-        RateUsPrompt.Trigger.entries.map { it.name.lowercase() } +
-        AnalyticsScreen.entries.map { it.id }
+        ShareFormat.entries.map { it.name.lowercase() }
 
     @Before fun record() { AppAnalytics.sink = sent }
     @After fun stop() { AppAnalytics.sink = null }
 
-    /** Every event with every value it can carry. */
+    /** Every app event with every value it can carry. */
     private fun sendEverything() {
         AppAnalytics.onboardingDone()
-        AppLanguage.entries.forEach(AppAnalytics::languageChanged)
         (1..114).forEach(AppAnalytics::surahOpened)
         listOf(1, 7, 12, 13, 400).forEach(AppAnalytics::audioStarted)
         AppAnalytics.downloadDone()
-        AppAnalytics.prayerAlertsChanged(true)
-        AppAnalytics.prayerAlertsChanged(false)
         ShareKind.entries.forEach { kind -> ShareFormat.entries.forEach { AppAnalytics.sharePicture(kind, it) } }
-        AnalyticsTool.entries.forEach(AppAnalytics::toolOpened)
-        RateUsPrompt.Trigger.entries.forEach(AppAnalytics::rateUsShown)
-        (1..5).forEach(AppAnalytics::rateUsSubmitted)
-        AnalyticsScreen.entries.forEach(AppAnalytics::screen)
     }
 
     @Test
-    fun `every event is sent with its own parameters only, and every value is a number or from a fixed list`() {
+    fun `every app event is sent with its own parameters and the version only, every value a number or from a fixed list`() {
         sendEverything()
         val byId = AnalyticsEvent.entries.associateBy { it.id }
-        assertEquals(AnalyticsEvent.entries.map { it.id }.toSet() + "screen_view", sent.events.map { it.first }.toSet())
+        assertEquals(AnalyticsEvent.entries.map { it.id }.toSet(), sent.events.map { it.first }.toSet())
         sent.events.forEach { (name, params) ->
-            val allowed = byId[name]?.params?.map { it.id }?.toSet() ?: setOf(AppAnalytics.PARAM_SCREEN_NAME)
-            assertEquals(name, allowed, params.keys)
-            params.values.forEach { value -> assertTrue("$name $value", value is Long || value in fixedValues) }
+            assertEquals(name, byId.getValue(name).params.map { it.id }.toSet() + "app_version", params.keys)
+            params.filterKeys { it != "app_version" }.values
+                .forEach { value -> assertTrue("$name $value", value is Long || value in fixedValues) }
         }
-        val keys = sent.events.flatMap { it.second.keys }.toSet() + AppAnalytics.KEY_SCREEN
+        val keys = sent.events.flatMap { it.second.keys }.toSet() + AppAnalytics.KEY_SCREEN + eventKeys
         keys.forEach { key -> assertFalse(key, key in banned) }
-        assertTrue(sent.crashScreens.all { it in AnalyticsScreen.entries.map(AnalyticsScreen::id) })
     }
 
     @Test
@@ -94,25 +83,80 @@ class AppAnalyticsTest {
     @Test
     fun `the events and their names`() {
         assertEquals(
-            listOf(
-                "onboarding_done", "language_changed", "surah_opened", "audio_started", "download_done",
-                "prayer_alerts_changed", "share_picture", "tool_opened", "rate_us_shown", "rate_us_submit",
-            ),
+            listOf("onboarding_done", "surah_opened", "audio_started", "download_done", "share_picture"),
             AnalyticsEvent.entries.map { it.id },
         )
         val names = AnalyticsEvent.entries.map { it.id } + AnalyticsScreen.entries.map { it.id } +
-            AnalyticsParam.entries.map { it.id } + AnalyticsTool.entries.map { it.id } + AnalyticsProblem.entries.map { it.id }
+            AnalyticsParam.entries.map { it.id } + AnalyticsProblem.entries.map { it.id } +
+            listOf("screen_view", "button_click", "popup_shown")
         assertTrue(names.all { Regex("[a-z][a-z_]{0,39}").matches(it) })
         assertEquals(AnalyticsScreen.entries.size, AnalyticsScreen.entries.map { it.id }.toSet().size)
     }
 
     @Test
+    fun `screens, buttons and popups go as in the other JH apps, each with the version`() {
+        AppEvents.screen("settings")
+        AppEvents.tap("share_app")
+        AppEvents.click("bottom_nav", "home")
+        AppEvents.popup("exit")
+        assertEquals(listOf("screen_view", "button_click", "button_click", "popup_shown"), sent.events.map { it.first }.takeLast(4))
+        val (screen, tap, nav, popup) = sent.events.takeLast(4).map { it.second }
+        assertEquals("settings", screen["screen_name"])
+        assertEquals(mapOf("screen" to "settings", "button" to "share_app"), tap - "app_version")
+        assertEquals(mapOf("screen" to "bottom_nav", "button" to "home"), nav - "app_version")
+        assertEquals(mapOf("popup" to "exit", "screen" to "settings"), popup - "app_version")
+        assertTrue(sent.events.takeLast(4).all { it.second["app_version"] == BuildConfig.VERSION_NAME })
+        assertEquals("settings", sent.crashScreens.last())
+    }
+
+    @Test
     fun `the same screen twice in a row counts once`() {
-        AppAnalytics.screen(AnalyticsScreen.SETTINGS)
-        AppAnalytics.screen(AnalyticsScreen.HOME)
-        AppAnalytics.screen(AnalyticsScreen.HOME)
+        AppEvents.screen("settings")
+        AppEvents.screen("home")
+        AppEvents.screen("home")
         assertEquals(listOf("settings", "home"), sent.crashScreens.takeLast(2))
-        assertEquals(1, sent.events.count { it.second.values.single() == "home" })
+        assertEquals(1, sent.events.count { it.second["screen_name"] == "home" })
+    }
+
+    @Test
+    fun `log keeps to Firebase's limits and types`() {
+        AppAnalytics.log("e".repeat(50), mapOf("k".repeat(45) to "v".repeat(150), "n" to 3, "d" to 1.5, "b" to true, "x" to null))
+        val (name, params) = sent.events.last()
+        assertEquals(40, name.length)
+        assertEquals(mapOf("k".repeat(40) to "v".repeat(100), "n" to 3L, "d" to 1.5, "b" to 1L), params)
+    }
+
+    /** Parameter names the screen, button and popup events may carry; their values are fixed names too. */
+    private val eventKeys = setOf("app_version", "screen_name", "screen", "button", "popup", "language", "prayer", "state", "trigger", "stars")
+
+    /** What a call's name may be besides a fixed "snake_case" text: names from fixed lists, never what the user typed. */
+    private val fixedExpressions = setOf(
+        "screenName", "name", "popup", "button", "tab.name.lowercase(Locale.ROOT)", "resources.getResourceEntryName(title)", "resources.getResourceEntryName(label)",
+        "root.resources.getResourceEntryName(tool.title)", "action.name.lowercase(java.util.Locale.ROOT)",
+        "currentScreen ?: \"unknown\"", "screen",
+    )
+
+    @Test
+    fun `every screen, button and popup name in the code is a fixed name, and its extra values come from fixed lists`() {
+        val calls = Regex("""(AppEvents\.(?:screen|tap|click|popup)\(|reportTap\(|asPopup\(|(?<!val )button = |(?<!val )popup = )((?:[^,()\n]|\([^()]*\))+)""")
+        var found = 0
+        File(main, "java").walkTopDown().filter { it.extension == "kt" }.forEach { file ->
+            file.readLines().filterNot { it.trimStart().startsWith("*") || it.trimStart().startsWith("fun ") }.forEach { line ->
+                calls.findAll(line).forEach { match ->
+                    val first = match.groupValues[2].trim()
+                    found++
+                    val choice = Regex("if \\(.*\\) \"[a-z][a-z0-9_]*\" else \"[a-z][a-z0-9_]*\"")
+                    assertTrue(
+                        "${file.name}: $line",
+                        Regex("\"[a-z][a-z0-9_]*\"").matches(first) || first in fixedExpressions || choice.matches(first),
+                    )
+                }
+                if (calls.containsMatchIn(line)) {
+                    Regex("\"(\\w+)\" to ").findAll(line).forEach { assertTrue("${file.name}: $line", it.groupValues[1] in eventKeys) }
+                }
+            }
+        }
+        assertTrue(found > 60)
     }
 
     @Test

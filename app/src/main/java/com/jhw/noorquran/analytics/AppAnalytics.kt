@@ -6,21 +6,19 @@ import androidx.core.os.bundleOf
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.jhw.noorquran.BuildConfig
-import com.jhw.noorquran.domain.entities.AppLanguage
 import com.jhw.noorquran.domain.entities.ShareFormat
 import com.jhw.noorquran.domain.entities.ShareKind
-import com.jhw.noorquran.utils.RateUsPrompt
 
 /**
  * The one door to Firebase Analytics and Crashlytics (as in the other JH apps), which never throws. Only the
- * fixed names of [AnalyticsEvent], [AnalyticsScreen] and [AnalyticsProblem] go through it, and parameter values
+ * fixed names of [AppEvents], [AnalyticsEvent], [AnalyticsScreen] and [AnalyticsProblem] go through it, and parameter values
  * that are numbers or come from enums: no free text, no user id, no user property, no location, no search, no
  * zakat figure, no own dhikr, nothing about what is saved. Debug builds send nothing (the manifest switches
  * collection off too) and write to Logcat instead.
  */
 object AppAnalytics {
 
-    /** Where events go; the tests put their own here. Parameter values are String or Long. */
+    /** Where events go; the tests put their own here. Parameter values are String, Long or Double. */
     internal interface Sink {
         fun event(name: String, params: Map<String, Any>)
         fun crashScreen(name: String)
@@ -32,11 +30,13 @@ object AppAnalytics {
     const val ON = "on"
     const val OFF = "off"
     private const val TAG = "AppAnalytics"
+    private const val APP_VERSION = "app_version"
+    private const val MAX_NAME_LENGTH = 40
+    private const val MAX_STRING_VALUE_LENGTH = 100
+    private const val MAX_PARAMS = 25
 
     @Volatile
     internal var sink: Sink? = null
-
-    private var lastScreen: AnalyticsScreen? = null
 
     /** Once, from `Application.onCreate`. */
     fun init(context: Context) {
@@ -56,8 +56,6 @@ object AppAnalytics {
 
     fun onboardingDone() = send(AnalyticsEvent.ONBOARDING_DONE)
 
-    fun languageChanged(language: AppLanguage) = send(AnalyticsEvent.LANGUAGE_CHANGED, AnalyticsParam.LANGUAGE to language.tag)
-
     fun surahOpened(number: Int) {
         if (number in 1..SURAHS) send(AnalyticsEvent.SURAH_OPENED, AnalyticsParam.SURAH to number.toLong())
     }
@@ -68,36 +66,38 @@ object AppAnalytics {
 
     fun downloadDone() = send(AnalyticsEvent.DOWNLOAD_DONE)
 
-    fun prayerAlertsChanged(isOn: Boolean) = send(AnalyticsEvent.PRAYER_ALERTS_CHANGED, AnalyticsParam.STATE to if (isOn) ON else OFF)
-
     fun sharePicture(kind: ShareKind, format: ShareFormat) = send(
         AnalyticsEvent.SHARE_PICTURE,
         AnalyticsParam.KIND to kind.name.lowercase(),
         AnalyticsParam.FORMAT to format.name.lowercase(),
     )
 
-    fun toolOpened(tool: AnalyticsTool) = send(AnalyticsEvent.TOOL_OPENED, AnalyticsParam.TOOL to tool.id)
-
-    fun rateUsShown(trigger: RateUsPrompt.Trigger) =
-        send(AnalyticsEvent.RATE_US_SHOWN, AnalyticsParam.TRIGGER to trigger.name.lowercase())
-
-    fun rateUsSubmitted(stars: Int) = send(AnalyticsEvent.RATE_US_SUBMIT, AnalyticsParam.STARS to stars.toLong())
-
-    /** The screen in front; the same one again (back from the recents list) counts once. */
-    fun screen(screen: AnalyticsScreen) = safely {
-        if (screen == lastScreen) return@safely
-        lastScreen = screen
-        sink?.crashScreen(screen.id)
-        sink?.event(FirebaseAnalytics.Event.SCREEN_VIEW, mapOf(PARAM_SCREEN_NAME to screen.id))
-    }
-
     /** A handled error that matters ([AnalyticsProblem]); only its types and stack traces are sent. */
     fun handledError(problem: AnalyticsProblem, error: Throwable) = safely {
         sink?.nonFatal(HandledError(problem.id, withoutMessages(error)))
     }
 
-    private fun send(event: AnalyticsEvent, vararg params: Pair<AnalyticsParam, Any>) = safely {
-        sink?.event(event.id, params.associate { (param, value) -> param.id to value })
+    private fun send(event: AnalyticsEvent, vararg params: Pair<AnalyticsParam, Any>) =
+        log(event.id, mapOf(APP_VERSION to BuildConfig.VERSION_NAME) + params.associate { (param, value) -> param.id to value })
+
+    /**
+     * Logs [event] with [params], as in the other JH apps. Firebase's limits are applied here: names cut to
+     * [MAX_NAME_LENGTH], strings to [MAX_STRING_VALUE_LENGTH], at most [MAX_PARAMS], nulls left out. Whole numbers go as
+     * Long, decimals as Double, Boolean as 1/0, anything else as its string. A `screen_view` also names the screen for
+     * a crash report.
+     */
+    fun log(event: String, params: Map<String, Any?> = emptyMap()) = safely {
+        val name = event.take(MAX_NAME_LENGTH)
+        val values = params.entries.filter { it.value != null }.take(MAX_PARAMS).associate { (rawKey, value) ->
+            rawKey.take(MAX_NAME_LENGTH) to when (value) {
+                is Int, is Long, is Short, is Byte -> (value as Number).toLong()
+                is Number -> value.toDouble()
+                is Boolean -> if (value) 1L else 0L
+                else -> value.toString().take(MAX_STRING_VALUE_LENGTH)
+            }
+        }
+        if (name == FirebaseAnalytics.Event.SCREEN_VIEW) (values[PARAM_SCREEN_NAME] as? String)?.let { sink?.crashScreen(it) }
+        sink?.event(name, values)
     }
 
     private inline fun safely(block: () -> Unit) {

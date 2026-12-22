@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import androidx.core.graphics.drawable.toDrawable
 import com.jhw.noorquran.databinding.ViewAppDialogBinding
+import com.jhw.noorquran.utils.asPopup
 import com.jhw.noorquran.utils.onClick
 import com.jhw.noorquran.utils.visibleIf
 
@@ -22,6 +23,7 @@ object AppDialog {
      */
     fun show(
         context: Context,
+        popup: String,
         title: CharSequence,
         message: CharSequence,
         primaryLabel: CharSequence,
@@ -31,7 +33,7 @@ object AppDialog {
         onCancel: () -> Unit = {},
     ): Dialog {
         val binding = ViewAppDialogBinding.inflate(LayoutInflater.from(context))
-        val dialog = Dialog(context)
+        val dialog = Dialog(context).asPopup(popup)
         dialog.setContentView(binding.root)
         with(binding) {
             dialogTitle.text = title
@@ -39,11 +41,11 @@ object AppDialog {
             dialogPrimary.text = primaryLabel
             dialogSecondary.text = secondaryLabel
             dialogSecondary.visibleIf(secondaryLabel != null)
-            dialogPrimary.onClick {
+            dialogPrimary.onClick(button = "confirm") {
                 dialog.dismiss()
                 onPrimary()
             }
-            dialogSecondary.onClick {
+            dialogSecondary.onClick(button = "cancel") {
                 dialog.dismiss()
                 onSecondary()
             }

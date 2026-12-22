@@ -8,6 +8,7 @@ import com.jhw.noorquran.R
 import com.jhw.noorquran.databinding.ItemChoiceBinding
 import com.jhw.noorquran.domain.entities.AppLanguage
 import com.jhw.noorquran.utils.onClick
+import com.jhw.noorquran.utils.reportTap
 
 /** The app's languages, each by its own name and its English one. */
 class AppLanguageAdapter(private val onClick: (AppLanguage) -> Unit) :
@@ -40,7 +41,10 @@ class AppLanguageAdapter(private val onClick: (AppLanguage) -> Unit) :
             choiceSubtitle.setText(language.englishName)
             choiceSubtitle.typeface = ResourcesCompat.getFont(root.context, R.font.manrope_regular)
             showChoice(language == selected, position, itemCount)
-            root.onClick(0) { onClick(language) }
+            root.onClick(0, report = false) {
+                it.reportTap("language_item", "language" to language.tag)
+                onClick(language)
+            }
         }
     }
 }

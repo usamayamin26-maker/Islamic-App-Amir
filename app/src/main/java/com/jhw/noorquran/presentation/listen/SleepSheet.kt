@@ -11,6 +11,7 @@ import com.jhw.noorquran.databinding.ItemChoiceBinding
 import com.jhw.noorquran.domain.repository.AudioPlayer
 import com.jhw.noorquran.domain.repository.Sleep
 import com.jhw.noorquran.presentation.adapters.showChoice
+import com.jhw.noorquran.utils.asPopup
 import com.jhw.noorquran.utils.formatNumber
 import com.jhw.noorquran.utils.gone
 import com.jhw.noorquran.utils.onClick
@@ -19,7 +20,7 @@ import com.jhw.noorquran.utils.onClick
 fun sleepSheet(context: Context, player: AudioPlayer): BottomSheetDialog {
     val inflater = LayoutInflater.from(context)
     val binding = DialogSleepBinding.inflate(inflater)
-    val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet)
+    val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet).asPopup("sleep_timer")
     dialog.setContentView(binding.root)
     dialog.behavior.skipCollapsed = true
     dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -40,7 +41,7 @@ fun sleepSheet(context: Context, player: AudioPlayer): BottomSheetDialog {
             is Sleep.After -> choice == current.minutes
         }
         row.showChoice(isSelected, index, choices.size)
-        row.root.onClick {
+        row.root.onClick(button = "sleep_item") {
             player.setSleep(
                 when (choice) {
                     null -> Sleep.Off

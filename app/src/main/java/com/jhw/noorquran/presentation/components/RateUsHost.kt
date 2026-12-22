@@ -8,10 +8,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.jhw.noorquran.ads.AdsController
-import com.jhw.noorquran.analytics.AppAnalytics
+import com.jhw.noorquran.analytics.AppEvents
 import com.jhw.noorquran.utils.RateUs
 import com.jhw.noorquran.utils.RateUsPrompt
 import com.jhw.noorquran.utils.RateUsPrompt.Trigger
+import java.util.Locale
 
 /**
  * Shows the Rate Us sheet over MainActivity, only at a safe moment: the screen is resumed, no full-screen ad is
@@ -91,16 +92,17 @@ class RateUsHost(
     private fun show(trigger: Trigger, onDeclined: () -> Unit = {}, onRated: () -> Unit = {}) {
         if (sheet?.isShowing == true) return
         prompt.onShown(trigger)
-        AppAnalytics.rateUsShown(trigger)
+        AppEvents.popup("rate_us", "trigger" to trigger.name.lowercase(Locale.ROOT))
         sheet = rateUsSheet(
             activity,
             onDeclined = {
+                AppEvents.click("rate_us", "later")
                 prompt.onDeclined(trigger)
                 onDeclined()
             },
             onRated = { stars ->
                 prompt.onRated()
-                AppAnalytics.rateUsSubmitted(stars)
+                AppEvents.click("rate_us", "rate", "stars" to stars)
                 onRated()
                 if (stars >= RateUsPrompt.PLAY_STORE_MIN_STARS) activity.openPlayStore() else activity.sendFeedback()
             },

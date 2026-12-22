@@ -60,7 +60,7 @@ class MoreFragment : BaseFragment<FragmentMoreBinding>(), SkyTab {
             contentDescription = getString(R.string.action_settings)
             visible()
             expandTouchTarget()
-            onClick { afterAd { Screens.open(requireContext(), Screens.settings(requireContext())) } }
+            onClick(button = "settings") { afterAd { Screens.open(requireContext(), Screens.settings(requireContext())) } }
         }
         tools.setHasFixedSize(true)
         tools.itemAnimator = null

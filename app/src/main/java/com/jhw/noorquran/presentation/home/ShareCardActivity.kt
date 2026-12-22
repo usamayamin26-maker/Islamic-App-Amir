@@ -160,6 +160,7 @@ class ShareCardActivity : BaseActivity<ActivityShareCardBinding>() {
         val count = formatNumber(done.files.size)
         AppDialog.show(
             this,
+            popup = "share_many",
             title = getString(R.string.share_many_title),
             message = getString(R.string.share_many_message, count),
             primaryLabel = getString(R.string.action_share_text),

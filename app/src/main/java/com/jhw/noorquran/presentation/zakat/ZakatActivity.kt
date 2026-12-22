@@ -80,6 +80,7 @@ class ZakatActivity : BaseActivity<ActivityZakatBinding>() {
         clearAll.onClick {
             AppDialog.show(
                 this@ZakatActivity,
+                popup = "zakat_clear",
                 getString(R.string.zakat_clear_title),
                 getString(R.string.zakat_clear_message),
                 getString(R.string.zakat_clear),

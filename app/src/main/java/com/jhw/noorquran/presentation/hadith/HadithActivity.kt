@@ -64,7 +64,7 @@ class HadithActivity : BaseActivity<ActivityListBinding>() {
             collectionDetails.text = root.context.collectionDetails(item)
             collectionArabic.text = item.nameArabic
             collectionArabic.visibleIf(item.nameArabic.isNotBlank())
-            root.onClick { onClick(item) }
+            root.onClick(button = "collection_item") { onClick(item) }
         }
     }
 }

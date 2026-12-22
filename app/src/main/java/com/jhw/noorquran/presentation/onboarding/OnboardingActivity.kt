@@ -7,6 +7,8 @@ import androidx.activity.addCallback
 import androidx.viewpager2.widget.ViewPager2
 import com.intuit.sdp.R as SdpR
 import com.jhw.noorquran.R
+import com.jhw.noorquran.analytics.AnalyticsScreen
+import com.jhw.noorquran.analytics.AppEvents
 import com.jhw.noorquran.ads.AdsController
 import com.jhw.noorquran.databinding.ActivityOnboardingBinding
 import com.jhw.noorquran.presentation.adapters.OnboardingAdapter
@@ -17,6 +19,7 @@ import com.jhw.noorquran.utils.applyNavigationBarBottomMargin
 import com.jhw.noorquran.utils.applyStatusBarTopMargin
 import com.jhw.noorquran.utils.expandTouchTarget
 import com.jhw.noorquran.utils.onClick
+import com.jhw.noorquran.utils.reportTap
 import org.koin.android.ext.android.inject
 
 /** Three pages, each under the sky of another prayer. */
@@ -27,6 +30,9 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>() {
     override val darkStatusBarContent: Boolean = true
 
     private val sharedPref: SharedPref by inject()
+
+    /** Each page is its own screen, as in the other JH apps: onboarding_1, onboarding_2, onboarding_3. */
+    override val screenName: String get() = "${AnalyticsScreen.ONBOARDING.id}_${shownPage + 1}"
 
     private val onPage = object : ViewPager2.OnPageChangeCallback() {
         override fun onPageSelected(position: Int) {
@@ -55,8 +61,9 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>() {
                 unitKey = GET_STARTED_UNIT,
             ) { leave() }
         }
-        next.onClick(0) {
+        next.onClick(0, report = false) {
             val page = pages.currentItem
+            it.reportTap(if (page == OnboardingPage.entries.lastIndex) "get_started" else "next")
             when {
                 page == OnboardingPage.entries.lastIndex -> AdsController.launchInterstitial(
                     this@OnboardingActivity,
@@ -98,6 +105,7 @@ class OnboardingActivity : BaseActivity<ActivityOnboardingBinding>() {
     private fun showPage(position: Int) = with(binding) {
         val isSwipedToLast = shownPage == FULL_SCREEN_NATIVE_AFTER && position == FULL_SCREEN_NATIVE_AFTER + 1
         shownPage = position
+        AppEvents.screen(screenName)
         if (isSwipedToLast) showFullScreenNative {}
         // Not on the last page: there Start does the same.
         val hasSkip = position != OnboardingPage.entries.lastIndex &&

@@ -3,6 +3,7 @@ package com.jhw.noorquran.presentation.components
 import android.content.Context
 import androidx.core.widget.doAfterTextChanged
 import com.jhw.noorquran.R
+import com.jhw.noorquran.analytics.AppEvents
 import com.jhw.noorquran.databinding.ViewMiniPlayerBinding
 import com.jhw.noorquran.domain.repository.AudioPlayer
 import com.jhw.noorquran.domain.repository.PlayerState
@@ -32,9 +33,9 @@ class MiniPlayer(private val binding: ViewMiniPlayerBinding, player: AudioPlayer
             miniCard.clipToRoundRect(context.resources.getDimension(com.intuit.sdp.R.dimen._15sdp))
             listOf(miniToggle, miniStop).forEach { it.expandTouchTarget() }
             listOf(miniTitle, miniSubtitle).forEach { text -> text.doAfterTextChanged { miniSubtitle.sitCloseUnder(miniTitle) } }
-            miniToggle.onClick(0) { player.toggle() }
-            miniStop.onClick { player.stop() }
-            miniOpen.onClick { Screens.open(context, Screens.player(context)) }
+            miniToggle.onClick(0, report = false) { AppEvents.click("mini_player", "play_pause"); player.toggle() }
+            miniStop.onClick(report = false) { AppEvents.click("mini_player", "close"); player.stop() }
+            miniOpen.onClick(report = false) { AppEvents.click("mini_player", "open"); Screens.open(context, Screens.player(context)) }
         }
     }
 

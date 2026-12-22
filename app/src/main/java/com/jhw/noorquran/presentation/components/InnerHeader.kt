@@ -59,5 +59,5 @@ fun ImageView.showHeaderIcon(@DrawableRes icon: Int, @StringRes label: Int, onCl
     contentDescription = context.getString(label)
     visibleIf(true)
     expandTouchTarget()
-    onClick { onClick() }
+    onClick(button = resources.getResourceEntryName(label)) { onClick() }
 }

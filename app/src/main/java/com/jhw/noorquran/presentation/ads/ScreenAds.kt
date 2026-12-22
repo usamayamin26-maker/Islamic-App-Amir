@@ -46,19 +46,20 @@ import kotlinx.coroutines.launch
 /**
  * The only screens that may carry an ad. [key] is the `<screen>` of the console's keys. As in the other JH apps only
  * the launch screens have ad units of their own ([units]); every other screen shares `admob_app_*_id`.
- * [hasPip]: the picture-in-picture ad, `<screen>_pip` (0 off, 1-4 the corner). AdMob allows it only on screens of little
- * interaction, where nobody has to tap or finish a task: the calendar and the monthly timetable.
+ * [hasPip]: the picture-in-picture ad, `<screen>_pip` (0 off, 1-4 the corner, all 0 by default). By the owner's
+ * decision it is on every main screen that has slots; never on the launch screens, the language screens, the exit
+ * sheet or a screen of [ScreenAds.NO_ADS_OVER]. What lies under each corner: docs/release-checklist.md 9c.
  */
 enum class AdPlace(val key: String, val units: String? = null, val hasPip: Boolean = false) {
     LANGUAGE("language", units = "language"),
     SETTINGS_LANGUAGE("settings_language"),
-    HOME("home"),
-    MORE("more"),
-    SETTINGS("settings"),
+    HOME("home", hasPip = true),
+    MORE("more", hasPip = true),
+    SETTINGS("settings", hasPip = true),
     CALENDAR("calendar", hasPip = true),
-    ZAKAT("zakat"),
-    SAVED("saved"),
-    DOWNLOADS("downloads"),
+    ZAKAT("zakat", hasPip = true),
+    SAVED("saved", hasPip = true),
+    DOWNLOADS("downloads", hasPip = true),
     MONTH_TIMES("month_times", hasPip = true),
     EXIT("exit");
 

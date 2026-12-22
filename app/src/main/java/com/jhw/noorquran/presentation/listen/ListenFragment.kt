@@ -169,6 +169,7 @@ class ListenFragment : BaseFragment<FragmentListenBinding>(), SkyTab {
         dialog?.dismiss()
         dialog = AppDialog.show(
             context = context,
+            popup = "download_ask",
             title = getString(R.string.downloads_ask_title, context.surahName(event.surah)),
             message = if (event.waitsForWifi) "$details\n\n${getString(R.string.downloads_ask_wifi)}" else details,
             primaryLabel = getString(R.string.action_download),

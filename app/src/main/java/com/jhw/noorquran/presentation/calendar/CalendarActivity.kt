@@ -64,7 +64,7 @@ class CalendarActivity : BaseActivity<ActivityCalendarBinding>() {
         header.setUp(R.string.tool_calendar, screenAds.back(this@CalendarActivity, AdPlace.CALENDAR))
         screenAds.slots(this@CalendarActivity, this@CalendarActivity, AdPlace.CALENDAR, adSlotTop, adSlotMid, adSlotBottom)
         header.headerAction.setText(R.string.prayer_today)
-        header.headerAction.onClick { viewModel.onTodayClicked() }
+        header.headerAction.onClick(button = "today") { viewModel.onTodayClicked() }
         scroll.applyNavigationBarBottomPadding()
         addGrid()
         previousMonth.onClick(0) { viewModel.onMonthChanged(-1) }
@@ -185,7 +185,7 @@ class CalendarActivity : BaseActivity<ActivityCalendarBinding>() {
             getString(R.string.prayer_today).takeIf { isToday },
             day.event?.let { getString(it.label) },
         ).joinToString(", ")
-        root.onClick(0) { viewModel.onDaySelected(day.date) }
+        root.onClick(0, button = "day_item") { viewModel.onDaySelected(day.date) }
     }
 
     private fun showDay(day: DayDates) = with(binding) {
@@ -213,7 +213,7 @@ class CalendarActivity : BaseActivity<ActivityCalendarBinding>() {
             row.eventLeft.text = if (event.daysLeft == 0) getString(R.string.prayer_today) else formatDays(event.daysLeft.coerceAtLeast(0))
             row.eventName.setTextColor(getColor(if (isPast) R.color.text_secondary else R.color.text_primary))
             row.root.showAsCardRow(index, state.events.size)
-            row.root.onClick {
+            row.root.onClick(button = "event_item") {
                 viewModel.onDateOpened(event.date)
                 scroll.smoothScrollTo(0, 0)
             }

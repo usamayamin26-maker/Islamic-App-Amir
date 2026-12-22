@@ -11,6 +11,7 @@ import androidx.activity.addCallback
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import com.jhw.noorquran.R
+import com.jhw.noorquran.analytics.AnalyticsScreen
 import com.jhw.noorquran.ads.AdsController
 import com.jhw.noorquran.databinding.ActivityLanguageBinding
 import com.jhw.noorquran.domain.view_models.LanguageViewModel
@@ -23,6 +24,7 @@ import com.jhw.noorquran.utils.SharedPref
 import com.jhw.noorquran.utils.applyNavigationBarBottomPadding
 import com.jhw.noorquran.utils.expandTouchTarget
 import com.jhw.noorquran.utils.onClick
+import com.jhw.noorquran.utils.reportTap
 import com.jhw.noorquran.utils.visible
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -46,6 +48,9 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
     private val screenAds: ScreenAds by inject()
     private val adapter = AppLanguageAdapter { viewModel.onLanguageSelected(it) }
 
+    override val screenName: String
+        get() = (if (isFromSettings) AnalyticsScreen.SETTINGS_LANGUAGE else AnalyticsScreen.LANGUAGE).id
+
     private val isFromSettings: Boolean
         get() = intent.getBooleanExtra(EXTRA_FROM_SETTINGS, false)
 
@@ -66,7 +71,8 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
         header.headerAction.visible()
         header.headerAction.setText(R.string.action_done)
         header.headerAction.expandTouchTarget()
-        header.headerAction.onClick {
+        header.headerAction.onClick(report = false) {
+            it.reportTap("done", "language" to viewModel.selected.value?.tag)
             // Before the language is applied: applying it recreates this screen.
             if (isFromSettings) apply(viewModel.store()) else {
                 AdsController.launchInterstitial(

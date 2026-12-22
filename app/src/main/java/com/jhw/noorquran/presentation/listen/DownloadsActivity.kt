@@ -79,6 +79,7 @@ class DownloadsActivity : BaseActivity<ActivityDownloadsBinding>() {
         dialog?.dismiss()
         dialog = AppDialog.show(
             context = this,
+            popup = "download_delete",
             title = getString(R.string.downloads_delete_title, surahName(row.surah)),
             message = getString(R.string.downloads_delete_message),
             primaryLabel = getString(R.string.action_delete),
@@ -128,7 +129,7 @@ class DownloadsActivity : BaseActivity<ActivityDownloadsBinding>() {
                 context.getString(if (download.isActive) R.string.action_cancel else R.string.action_delete)
             downloadRemove.expandTouchTarget()
             downloadRemove.onClick { onRemove(item) }
-            root.onClick { if (hasFailed) onTryAgain(item) }
+            root.onClick(button = "download_item") { if (hasFailed) onTryAgain(item) }
             root.isClickable = hasFailed
         }
     }

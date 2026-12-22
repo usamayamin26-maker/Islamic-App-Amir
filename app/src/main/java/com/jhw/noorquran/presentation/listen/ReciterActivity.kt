@@ -70,7 +70,7 @@ class ReciterActivity : BaseActivity<ActivityReciterBinding>() {
             reciterName.text = root.context.reciterName(reciter)
             reciterStyle.text = root.context.reciterDetails(reciter)
             reciterCheck.visibility = if (isSelected) View.VISIBLE else View.INVISIBLE
-            root.onClick(0) { onChoose(reciter) }
+            root.onClick(0, button = "reciter_item") { onChoose(reciter) }
         }
     }
 

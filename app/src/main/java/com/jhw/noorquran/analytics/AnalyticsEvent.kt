@@ -40,21 +40,14 @@ import com.jhw.noorquran.presentation.zakat.ZakatActivity
  */
 enum class AnalyticsEvent(val id: String, val params: Set<AnalyticsParam> = emptySet()) {
     ONBOARDING_DONE("onboarding_done"),
-    LANGUAGE_CHANGED("language_changed", setOf(AnalyticsParam.LANGUAGE)),
     SURAH_OPENED("surah_opened", setOf(AnalyticsParam.SURAH)),
     AUDIO_STARTED("audio_started", setOf(AnalyticsParam.RECITER)),
     DOWNLOAD_DONE("download_done"),
-    PRAYER_ALERTS_CHANGED("prayer_alerts_changed", setOf(AnalyticsParam.STATE)),
     SHARE_PICTURE("share_picture", setOf(AnalyticsParam.KIND, AnalyticsParam.FORMAT)),
-    TOOL_OPENED("tool_opened", setOf(AnalyticsParam.TOOL)),
-    RATE_US_SHOWN("rate_us_shown", setOf(AnalyticsParam.TRIGGER)),
-    RATE_US_SUBMIT("rate_us_submit", setOf(AnalyticsParam.STARS)),
 }
 
 /** Parameter names. Their values: [AppAnalytics] builds them from enums and numbers only. */
 enum class AnalyticsParam(val id: String) {
-    /** An app language tag, one of the eleven (AppLanguage). */
-    LANGUAGE("language"),
 
     /** 1 to 114. */
     SURAH("surah"),
@@ -62,40 +55,11 @@ enum class AnalyticsParam(val id: String) {
     /** The API's reciter number. */
     RECITER("reciter"),
 
-    /** "on" or "off". */
-    STATE("state"),
-
     /** ShareKind: ayah, dua, hadith, name. */
     KIND("kind"),
 
     /** ShareFormat: square, status. */
     FORMAT("format"),
-
-    /** [AnalyticsTool]. */
-    TOOL("tool"),
-
-    /** RateUsPrompt.Trigger: auto, exit. */
-    TRIGGER("trigger"),
-
-    /** 1 to 5. */
-    STARS("stars"),
-}
-
-/** The tools counted by `tool_opened`, each by its screen. */
-enum class AnalyticsTool(val id: String, val activity: Class<*>) {
-    QIBLA("qibla", QiblaActivity::class.java),
-    TASBEEH("tasbeeh", TasbeehActivity::class.java),
-    CALENDAR("calendar", CalendarActivity::class.java),
-    RAMADAN("ramadan", RamadanActivity::class.java),
-    ZAKAT("zakat", ZakatActivity::class.java),
-    DUAS("duas", DuasActivity::class.java),
-    HADITH("hadith", HadithActivity::class.java),
-    NAMES("names", NamesActivity::class.java),
-    ;
-
-    companion object {
-        fun of(activity: Class<*>): AnalyticsTool? = entries.firstOrNull { it.activity == activity }
-    }
 }
 
 /** The handled errors worth a Crashlytics report. A lost connection is never one of them. */
@@ -109,6 +73,9 @@ enum class AnalyticsProblem(val id: String) {
 enum class AnalyticsScreen(val id: String, val activity: Class<*>? = null) {
     SPLASH("splash", SplashActivity::class.java),
     LANGUAGE("language", LanguageActivity::class.java),
+    // The same activity opened from Settings.
+    SETTINGS_LANGUAGE("settings_language"),
+    // Each page is its own screen: onboarding_1, onboarding_2, onboarding_3.
     ONBOARDING("onboarding", OnboardingActivity::class.java),
     SETUP("setup", SetupActivity::class.java),
     HOME("home"),

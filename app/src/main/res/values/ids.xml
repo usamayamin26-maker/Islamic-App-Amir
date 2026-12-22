@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A dialog's or sheet's name for the analytics, on its window (AppEvents.click). -->
+    <item name="tag_popup" type="id" />
+</resources>

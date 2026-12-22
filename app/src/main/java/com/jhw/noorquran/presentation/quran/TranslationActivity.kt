@@ -60,7 +60,7 @@ class TranslationActivity : BaseActivity<ActivityTranslationBinding>() {
             choiceSubtitle.typeface =
                 ResourcesCompat.getFont(root.context, if (translation == null) R.font.ui_regular else R.font.manrope_regular)
             showChoice(isSelected, index, itemCount)
-            root.onClick(0) { onChoose(translation) }
+            root.onClick(0, button = "translation_item") { onChoose(translation) }
         }
     }
 }

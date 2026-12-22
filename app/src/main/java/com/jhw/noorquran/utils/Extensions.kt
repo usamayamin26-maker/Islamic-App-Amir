@@ -1,6 +1,7 @@
 package com.jhw.noorquran.utils
 
 import android.app.Activity
+import android.app.Dialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -45,6 +46,7 @@ import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.widget.TextViewCompat
 import com.jhw.noorquran.R
+import com.jhw.noorquran.analytics.AppEvents
 import com.jhw.noorquran.presentation.components.CompositeTouchDelegate
 import java.text.BreakIterator
 import java.text.DateFormatSymbols
@@ -88,15 +90,35 @@ fun View.visibleIf(condition: Boolean) {
 }
 
 /** Debounced click listener - stops a double tap from opening a screen twice. */
-fun View.onClick(intervalMs: Long = 500L, action: (View) -> Unit) {
+fun View.onClick(intervalMs: Long = 500L, button: String? = null, report: Boolean = true, action: (View) -> Unit) {
     var lastClick = 0L
     setOnClickListener {
         val now = System.currentTimeMillis()
         if (now - lastClick >= intervalMs) {
             lastClick = now
+            if (report) reportTap(button)
             action(it)
         }
     }
+}
+
+/**
+ * `button_click` for every tap, as in the other JH apps: [button], else the view's id name (`month_button`), never its
+ * text. Inside a dialog or sheet ([asPopup]) the tap belongs to the popup, else to the current screen.
+ */
+fun View.reportTap(button: String? = null, vararg params: Pair<String, Any?>) {
+    val name = button ?: idName() ?: return
+    val popup = rootView?.getTag(R.id.tag_popup) as? String
+    if (popup != null) AppEvents.click(popup, name, *params) else AppEvents.tap(name, *params)
+}
+
+private fun View.idName(): String? =
+    if (id == View.NO_ID) null else runCatching { resources.getResourceEntryName(id) }.getOrNull()
+
+/** Names the dialog for the analytics: `popup_shown` when it shows, and its taps go to it. */
+fun <T : Dialog> T.asPopup(name: String, report: Boolean = true): T = apply {
+    window?.decorView?.setTag(R.id.tag_popup, name)
+    if (report) setOnShowListener { AppEvents.popup(name) }
 }
 
 /** Pads a root view by the system bars so edge-to-edge content is not drawn under them. */

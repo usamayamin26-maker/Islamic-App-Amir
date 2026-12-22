@@ -15,6 +15,7 @@ import com.jhw.noorquran.presentation.adapters.RowAdapter
 import com.jhw.noorquran.presentation.adapters.showChoice
 import com.jhw.noorquran.utils.SearchText
 import com.jhw.noorquran.utils.appLocale
+import com.jhw.noorquran.utils.asPopup
 import com.jhw.noorquran.utils.onClick
 import java.util.Currency
 
@@ -27,7 +28,7 @@ fun Context.currencyName(code: String): String {
 /** The currencies the API has gold and silver prices in. */
 fun currencySheet(context: Context, selected: String, onChoose: (String) -> Unit): BottomSheetDialog {
     val binding = DialogCurrencyBinding.inflate(LayoutInflater.from(context))
-    val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet)
+    val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet).asPopup("currency")
     dialog.setContentView(binding.root)
     dialog.behavior.skipCollapsed = true
     dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -39,7 +40,7 @@ fun currencySheet(context: Context, selected: String, onChoose: (String) -> Unit
             choiceTitle.text = item.second
             choiceSubtitle.visibility = View.GONE
             showChoice(item.first == selected, index, itemCount)
-            root.onClick {
+            root.onClick(button = "currency_item") {
                 dialog.dismiss()
                 onChoose(item.first)
             }

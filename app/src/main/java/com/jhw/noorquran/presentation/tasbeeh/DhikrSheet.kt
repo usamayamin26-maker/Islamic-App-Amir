@@ -15,6 +15,7 @@ import com.jhw.noorquran.R
 import com.jhw.noorquran.databinding.DialogDhikrBinding
 import com.jhw.noorquran.domain.entities.Dhikr
 import com.jhw.noorquran.presentation.components.name
+import com.jhw.noorquran.utils.asPopup
 import com.jhw.noorquran.utils.formatNumber
 import com.jhw.noorquran.utils.onClick
 import com.jhw.noorquran.utils.visibleIf
@@ -27,7 +28,7 @@ fun dhikrSheet(
     onDelete: () -> Unit,
 ): BottomSheetDialog {
     val binding = DialogDhikrBinding.inflate(LayoutInflater.from(context))
-    val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet)
+    val dialog = BottomSheetDialog(context, R.style.Theme_NoorQuran_BottomSheet).asPopup("dhikr")
     dialog.setContentView(binding.root)
     dialog.behavior.skipCollapsed = true
     dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -47,7 +48,7 @@ fun dhikrSheet(
                 val params = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, resources.getDimensionPixelSize(SdpR.dimen._38sdp))
                 params.marginEnd = resources.getDimensionPixelSize(SdpR.dimen._6sdp)
                 targetChips.addView(this, params)
-                onClick(0) { targetField.setText(usual.toString()) }
+                onClick(0, button = "usual_target") { targetField.setText(usual.toString()) }
             } to usual
         }
         fun check() {

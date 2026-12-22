@@ -18,6 +18,7 @@ private const val BATTERY_PAGE = "android.settings.VIEW_ADVANCED_POWER_USAGE_DET
 /** Why Android is going to ask, then its page. Only for Android 12 and newer (PrayerAlarmScheduler.canBeExact). */
 fun exactAlarmDialog(context: Context, @StringRes message: Int = R.string.exact_message): Dialog = AppDialog.show(
     context = context,
+    popup = "exact_alarm",
     title = context.getString(R.string.exact_title),
     message = context.getString(message),
     primaryLabel = context.getString(R.string.permission_open_settings),

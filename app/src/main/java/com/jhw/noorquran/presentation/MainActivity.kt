@@ -16,6 +16,7 @@ import com.jhw.noorquran.R
 import com.jhw.noorquran.ads.AdsController
 import com.jhw.noorquran.analytics.AnalyticsScreen
 import com.jhw.noorquran.analytics.AppAnalytics
+import com.jhw.noorquran.analytics.AppEvents
 import com.jhw.noorquran.databinding.ActivityMainBinding
 import com.jhw.noorquran.presentation.ads.AdPlace
 import com.jhw.noorquran.presentation.ads.ScreenAds
@@ -39,6 +40,7 @@ import com.jhw.noorquran.utils.fitTogether
 import com.jhw.noorquran.utils.onClick
 import com.jhw.noorquran.utils.onKeyboardChanged
 import com.jhw.noorquran.utils.visibleIf
+import java.util.Locale
 import org.koin.android.ext.android.inject
 
 enum class MainTab(val tag: String) {
@@ -99,11 +101,11 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         }
         with(bottomNav) {
             listOf(navHomeLabel, navQuranLabel, navPrayerLabel, navListenLabel, navMoreLabel).fitTogether()
-            navHome.onClick(0) { onTabClicked(MainTab.HOME) }
-            navQuran.onClick(0) { onTabClicked(MainTab.QURAN) }
-            navPrayer.onClick(0) { onTabClicked(MainTab.PRAYER) }
-            navListen.onClick(0) { onTabClicked(MainTab.LISTEN) }
-            navMore.onClick(0) { onTabClicked(MainTab.MORE) }
+            navHome.onClick(0, report = false) { onTabClicked(MainTab.HOME) }
+            navQuran.onClick(0, report = false) { onTabClicked(MainTab.QURAN) }
+            navPrayer.onClick(0, report = false) { onTabClicked(MainTab.PRAYER) }
+            navListen.onClick(0, report = false) { onTabClicked(MainTab.LISTEN) }
+            navMore.onClick(0, report = false) { onTabClicked(MainTab.MORE) }
         }
         onBackPressedDispatcher.addCallback(this@MainActivity) {
             if (currentTab != MainTab.HOME) selectTab(MainTab.HOME) else rateUsHost?.beforeExit(::showExitSheet)
@@ -114,6 +116,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
 
     /** The tab interstitial (counter_bottom_nav), but never on the way to the Quran or to a recitation. */
     private fun onTabClicked(tab: MainTab) {
+        AppEvents.click("bottom_nav", tab.name.lowercase(Locale.ROOT))
         if (tab == currentTab) return
         if (tab == MainTab.QURAN || tab == MainTab.LISTEN) return selectTab(tab)
         screenAds.forward(this, AdPlace.HOME, AdsController.Counter.BOTTOM_NAV) {
@@ -167,18 +170,18 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     }
 
     /** The tab in front, not the activity. */
-    override val analyticsScreen: AnalyticsScreen
+    override val screenName: String
         get() = when (currentTab) {
             MainTab.HOME -> AnalyticsScreen.HOME
             MainTab.QURAN -> AnalyticsScreen.QURAN
             MainTab.PRAYER -> AnalyticsScreen.PRAYER
             MainTab.LISTEN -> AnalyticsScreen.LISTEN
             MainTab.MORE -> AnalyticsScreen.MORE
-        }
+        }.id
 
     private fun showTab(tab: MainTab) {
         currentTab = tab
-        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) AppAnalytics.screen(analyticsScreen)
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) AppEvents.screen(screenName)
         supportFragmentManager.commitNow {
             MainTab.entries.forEach { each ->
                 val fragment = supportFragmentManager.findFragmentByTag(each.tag) ?: return@forEach

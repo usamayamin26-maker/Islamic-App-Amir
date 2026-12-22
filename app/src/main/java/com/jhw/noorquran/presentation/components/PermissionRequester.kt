@@ -69,6 +69,7 @@ class PermissionRequester(
         dialog?.dismiss()
         dialog = AppDialog.show(
             context = activity,
+            popup = "permission_settings",
             title = activity.getString(settingsTitle),
             message = activity.getString(settingsMessage),
             primaryLabel = activity.getString(R.string.permission_open_settings),

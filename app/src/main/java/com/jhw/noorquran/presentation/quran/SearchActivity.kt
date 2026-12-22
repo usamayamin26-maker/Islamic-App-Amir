@@ -160,7 +160,7 @@ class SearchActivity : BaseActivity<ActivitySearchBinding>() {
         override fun ItemRecentBinding.bind(item: String, index: Int) {
             root.showAsCardRow(index, itemCount)
             recentText.text = item
-            root.onClick { onClick(item) }
+            root.onClick(button = "recent_search") { onClick(item) }
             recentDelete.onClick(0) { onDelete(item) }
         }
     }

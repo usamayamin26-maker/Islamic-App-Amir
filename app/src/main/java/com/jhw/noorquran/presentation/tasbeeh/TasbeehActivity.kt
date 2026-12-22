@@ -69,7 +69,7 @@ class TasbeehActivity : BaseActivity<ActivityTasbeehBinding>() {
         switchHint.setText(hint)
         rowSwitch.contentDescription = getString(title)
         root.showAsCardRow(index, 2)
-        root.onClick(0) { onClick() }
+        root.onClick(0, button = resources.getResourceEntryName(title)) { onClick() }
     }
 
     override fun observeState() {
@@ -172,6 +172,7 @@ class TasbeehActivity : BaseActivity<ActivityTasbeehBinding>() {
     private fun askForReset() = showDialog(
         AppDialog.show(
             context = this,
+            popup = "tasbeeh_reset",
             title = getString(R.string.tasbeeh_reset_title),
             message = getString(R.string.tasbeeh_reset_message),
             primaryLabel = getString(R.string.tasbeeh_reset),
@@ -194,6 +195,7 @@ class TasbeehActivity : BaseActivity<ActivityTasbeehBinding>() {
     private fun askForDelete(dhikr: Dhikr) = showDialog(
         AppDialog.show(
             context = this,
+            popup = "dhikr_delete",
             title = getString(R.string.dhikr_delete_title),
             message = getString(R.string.dhikr_delete_message),
             primaryLabel = getString(R.string.action_delete),

@@ -56,7 +56,7 @@ class ToolAdapter(private val tools: List<Tool>, private val onClick: (Tool) -> 
             toolIcon.setImageResource(tool.icon)
             toolTitle.setText(tool.title)
             toolHint.text = hints[tool.title] ?: root.context.getString(tool.hint)
-            root.onClick { onClick(tool) }
+            root.onClick(button = root.resources.getResourceEntryName(tool.title)) { onClick(tool) }
         }
     }
 }

@@ -36,7 +36,7 @@ class HadithAdapter(private val onClick: (Hadith) -> Unit) : ListAdapter<Hadith,
             hadithText.textDirection = if (hadith.english.isBlank()) android.view.View.TEXT_DIRECTION_RTL else android.view.View.TEXT_DIRECTION_LTR
             hadithGrade.visibleIf(hadith.grade != null)
             hadithGrade.text = hadith.grade?.let { context.getString(R.string.hadith_grade, it) }
-            root.onClick { onClick(hadith) }
+            root.onClick(button = "hadith_item") { onClick(hadith) }
         }
     }
 

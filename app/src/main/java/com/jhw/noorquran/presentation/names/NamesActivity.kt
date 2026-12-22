@@ -80,7 +80,7 @@ class NamesActivity : BaseActivity<ActivityNamesBinding>() {
             nameArabic.text = item.arabic
             nameLatin.text = item.transliteration
             nameMeaning.text = item.english
-            root.onClick { onClick(item) }
+            root.onClick(button = "name_item") { onClick(item) }
         }
     }
 }

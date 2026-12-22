@@ -29,7 +29,7 @@ class DuaAdapter(private val onClick: (Dua) -> Unit) : RowAdapter<Dua, ItemDuaBi
         root.contentDescription = listOfNotNull(
             item.title, item.translation, if (hasNote) context.getString(R.string.dua_note_mark) else null,
         ).joinToString(". ")
-        root.onClick { onClick(item) }
+        root.onClick(button = "dua_item") { onClick(item) }
     }
 }
 
@@ -40,6 +40,6 @@ class TopicAdapter(private val onClick: (DuaCategory) -> Unit) :
         val context = root.context
         topicName.text = context.topicName(item)
         topicCount.text = context.resources.getQuantityString(R.plurals.dua_count, item.count, context.formatNumber(item.count))
-        root.onClick { onClick(item) }
+        root.onClick(button = "topic_item") { onClick(item) }
     }
 }
