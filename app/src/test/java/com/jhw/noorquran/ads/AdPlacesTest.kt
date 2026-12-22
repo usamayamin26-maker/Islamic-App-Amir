@@ -29,7 +29,8 @@ class AdPlacesTest {
     @Test
     fun `every id is ours and used once`() {
         val ids = defaults.filterKeys { it.endsWith("_id") }.mapValues { it.value.jsonPrimitive.content }
-        val units = ids - "app_id"
+        // The picture-in-picture beta has no unit yet: blank means no such ad.
+        val units = ids - "app_id" - listOfNotNull("admob_app_pip_id".takeIf { ids[it] == "" }).toSet()
         units.forEach { (key, id) -> assertTrue(key, Regex("ca-app-pub-7110216306365136/\\d{10}").matches(id)) }
         assertEquals(units.size, units.values.toSet().size)
         // The manifest's app id is the same one.
@@ -82,6 +83,13 @@ class AdPlacesTest {
         val own = defaults.keys.filter { it.endsWith("_banner_id") }.map { it.removePrefix("admob_").removeSuffix("_banner_id") }
         assertEquals(listOf("app", "splash", "language", "onboarding_1", "onboarding_2", "onboarding_3"), own)
         assertEquals(listOf(AdPlace.LANGUAGE), AdPlace.entries.filter { it.units != null })
+    }
+
+    @Test
+    fun `picture-in-picture has a corner key for each of its screens, off until the console says so`() {
+        val keys = defaults.filterKeys { it.endsWith("_pip") }
+        assertEquals(AdPlace.entries.filter { it.hasPip }.map { it.pipKey }.toSet(), keys.keys)
+        keys.forEach { (key, value) -> assertEquals(key, "0", value.jsonPrimitive.content) }
     }
 
     private companion object {

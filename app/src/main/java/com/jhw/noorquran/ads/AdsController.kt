@@ -174,6 +174,19 @@ object AdsController {
     /** Drops the in-flight requests of every slot of [screen]; call where its views die. */
     fun forgetSlots(vararg screens: String) = screens.forEach(AdSlots::forget)
 
+    // ------------------------------------------------------------------ picture-in-picture
+
+    /** Google's floating card over [screen], in the corner [key] names. Pair it with [hidePip] when the screen leaves. */
+    fun pip(activity: Activity, screen: String, key: String) = PipAds.show(activity, screen, pipCorner(key))
+
+    /** [key]'s corner: [PipAds.OFF], [PipAds.TOP_RIGHT], [PipAds.TOP_LEFT], [PipAds.BOTTOM_RIGHT] or [PipAds.BOTTOM_LEFT]. */
+    fun pipCorner(key: String): Int {
+        if (adsDisabled || AdUnitIds.pip(config().appPipId).isBlank()) return PipAds.OFF
+        return config().int(key).takeIf { it in PipAds.TOP_RIGHT..PipAds.BOTTOM_LEFT } ?: PipAds.OFF
+    }
+
+    fun hidePip(screen: String) = PipAds.hide(screen)
+
     // ------------------------------------------------------------------ full-screen
 
     /**

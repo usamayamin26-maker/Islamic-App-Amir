@@ -1,13 +1,11 @@
 package com.jhw.noorquran.ads
 
 import android.content.Context
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.appopen.AppOpenAd
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
-import com.google.android.gms.ads.rewarded.RewardedAd
-import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
+import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAd
+import com.google.android.libraries.ads.mobile.sdk.rewarded.RewardedAd
 
 /**
  * Full-screen ads that were loaded but not shown yet, so they are shown later instead of wasted.
@@ -64,18 +62,14 @@ internal object FullScreenAdCache {
         if (unitId.isBlank() || hasInterstitial(unitId) || unitId in loadingInterstitials) return
         loadingInterstitials += unitId
         AdLogger.request(AdLogger.INTERSTITIAL, "$placement(preload)", unitId)
-        InterstitialAd.load(
-            context.applicationContext,
-            unitId,
-            AdRequest.Builder().build(),
-            object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) {
+        InterstitialAd.load(AdRequest.Builder(unitId).build(), object : MainLoadCallback<InterstitialAd>() {
+                override fun onLoaded(ad: InterstitialAd) {
                     loadingInterstitials -= unitId
                     AdLogger.loaded(AdLogger.INTERSTITIAL, "$placement(preload)")
                     interstitials[unitId] = Entry(ad)
                 }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
+                override fun onFailed(error: LoadAdError) {
                     loadingInterstitials -= unitId
                     AdLogger.failed(AdLogger.INTERSTITIAL, "$placement(preload)", error)
                 }
@@ -100,18 +94,14 @@ internal object FullScreenAdCache {
         if (unitId.isBlank() || rewardeds.containsKey(unitId) || unitId in loadingRewardeds) return
         loadingRewardeds += unitId
         AdLogger.request(AdLogger.REWARDED, "$placement(preload)", unitId)
-        RewardedAd.load(
-            context.applicationContext,
-            unitId,
-            AdRequest.Builder().build(),
-            object : RewardedAdLoadCallback() {
-                override fun onAdLoaded(ad: RewardedAd) {
+        RewardedAd.load(AdRequest.Builder(unitId).build(), object : MainLoadCallback<RewardedAd>() {
+                override fun onLoaded(ad: RewardedAd) {
                     loadingRewardeds -= unitId
                     AdLogger.loaded(AdLogger.REWARDED, "$placement(preload)")
                     rewardeds[unitId] = Entry(ad)
                 }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
+                override fun onFailed(error: LoadAdError) {
                     loadingRewardeds -= unitId
                     AdLogger.failed(AdLogger.REWARDED, "$placement(preload)", error)
                 }

@@ -6,11 +6,10 @@ import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
-import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.FullScreenContentCallback
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.appopen.AppOpenAd
+import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
+import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
+import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.jhw.noorquran.R
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -58,12 +57,8 @@ object AppOpenAdManager {
         }
 
         AdLogger.request(AdLogger.APP_OPEN, placement, adUnitId)
-        AppOpenAd.load(
-            activity,
-            adUnitId,
-            AdRequest.Builder().build(),
-            object : AppOpenAd.AppOpenAdLoadCallback() {
-                override fun onAdLoaded(ad: AppOpenAd) {
+        AppOpenAd.load(AdRequest.Builder(adUnitId).build(), object : MainLoadCallback<AppOpenAd>() {
+                override fun onLoaded(ad: AppOpenAd) {
                     AdLogger.loaded(AdLogger.APP_OPEN, placement)
                     if (completed.get() || activity.isFinishing) {
                         // Too late - the next return from background shows it instead.
@@ -77,8 +72,8 @@ object AppOpenAdManager {
                     mainHandler.removeCallbacks(timeoutRunnable)
 
                     var backdrop: View? = null
-                    ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-                        override fun onAdShowedFullScreenContent() {
+                    ad.adEventCallback = object : FullScreenEvents() {
+                        override fun onShown() {
                             // Starts the minimum gap before the next full-screen ad of any kind.
                             AdLogger.shown(AdLogger.APP_OPEN, placement)
                             // Only now: added before show() it covered the screen until AdActivity
@@ -86,20 +81,20 @@ object AppOpenAdManager {
                             backdrop = addBackdrop(activity)
                         }
 
-                        override fun onAdImpression() = AdLogger.impression(AdLogger.APP_OPEN, placement)
+                        override fun onImpression() = AdLogger.impression(AdLogger.APP_OPEN, placement)
 
-                        override fun onAdClicked() {
+                        override fun onClicked() {
                             AdLogger.clicked(AdLogger.APP_OPEN, placement)
                             ResumeAppOpenManager.skipNextResume()
                         }
 
-                        override fun onAdDismissedFullScreenContent() {
+                        override fun onDismissed() {
                             AdLogger.dismissed(AdLogger.APP_OPEN, placement)
                             finishOnce(true)
                             removeBackdrop(activity, backdrop)
                         }
 
-                        override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                        override fun onShowFailed(error: FullScreenContentError) {
                             AdLogger.showFailed(AdLogger.APP_OPEN, placement, error)
                             finishOnce(false)
                             removeBackdrop(activity, backdrop)
@@ -108,7 +103,7 @@ object AppOpenAdManager {
                     ad.show(activity)
                 }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
+                override fun onFailed(error: LoadAdError) {
                     AdLogger.failed(AdLogger.APP_OPEN, placement, error)
                     finishOnce(false)
                 }
@@ -159,19 +154,15 @@ object AppOpenAdManager {
 
         AdLogger.request(AdLogger.APP_OPEN, placement, adUnitId)
         // Application context, so the SDK's pending callback doesn't keep the activity alive.
-        AppOpenAd.load(
-            activity.applicationContext,
-            adUnitId,
-            AdRequest.Builder().build(),
-            object : AppOpenAd.AppOpenAdLoadCallback() {
-                override fun onAdLoaded(ad: AppOpenAd) {
+        AppOpenAd.load(AdRequest.Builder(adUnitId).build(), object : MainLoadCallback<AppOpenAd>() {
+                override fun onLoaded(ad: AppOpenAd) {
                     AdLogger.loaded(AdLogger.APP_OPEN, placement)
                     mainHandler.removeCallbacks(timeoutRunnable)
                     // Arrived after the timeout, or the screen went: the next resume shows it.
                     if (!finishOnce(ad)) FullScreenAdCache.putAppOpen(ad)
                 }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
+                override fun onFailed(error: LoadAdError) {
                     AdLogger.failed(AdLogger.APP_OPEN, placement, error)
                     mainHandler.removeCallbacks(timeoutRunnable)
                     finishOnce(null)
@@ -210,8 +201,8 @@ object AppOpenAdManager {
             }
         }
 
-        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-            override fun onAdShowedFullScreenContent() {
+        ad.adEventCallback = object : FullScreenEvents() {
+            override fun onShown() {
                 // Starts the minimum gap before the next full-screen ad of any kind.
                 AdLogger.shown(AdLogger.APP_OPEN, placement)
                 // Added once the ad is up, never before show(): see loadAndShow.
@@ -219,20 +210,20 @@ object AppOpenAdManager {
                 onShown()
             }
 
-            override fun onAdImpression() = AdLogger.impression(AdLogger.APP_OPEN, placement)
+            override fun onImpression() = AdLogger.impression(AdLogger.APP_OPEN, placement)
 
-            override fun onAdClicked() {
+            override fun onClicked() {
                 AdLogger.clicked(AdLogger.APP_OPEN, placement)
                 ResumeAppOpenManager.skipNextResume()
             }
 
-            override fun onAdDismissedFullScreenContent() {
+            override fun onDismissed() {
                 AdLogger.dismissed(AdLogger.APP_OPEN, placement)
                 finishOnce(true)
                 if (!keepBackdrop) removeBackdrop(activity, backdrop)
             }
 
-            override fun onAdFailedToShowFullScreenContent(error: AdError) {
+            override fun onShowFailed(error: FullScreenContentError) {
                 AdLogger.showFailed(AdLogger.APP_OPEN, placement, error)
                 finishOnce(false)
                 removeBackdrop(activity, backdrop)

@@ -6,7 +6,7 @@
     layout_native_ad_skeleton_medium_left_media_bottom_cta.xml exactly.
     Colors are applied at runtime by NativeAdStyler; the ones set here are the same defaults.
 -->
-<com.google.android.gms.ads.nativead.NativeAdView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -19,7 +19,7 @@
         android:layout_height="200dp">
 
         <!-- 200x140dp (AdMob minimum is 120x120) -->
-        <com.google.android.gms.ads.nativead.MediaView
+        <com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
             android:id="@+id/ad_media_view"
             android:layout_width="200dp"
             android:layout_height="140dp"
@@ -108,4 +108,4 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-</com.google.android.gms.ads.nativead.NativeAdView>
+</com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView>

@@ -30,6 +30,8 @@ data class AdsConfig(
     @SerialName("admob_app_banner_id") val appBannerId: String = "",
     @SerialName("admob_app_native_id") val appNativeId: String = "",
     @SerialName("admob_app_inter_id") val appInterId: String = "",
+    /** Picture-in-picture (beta). Blank: no such ad anywhere. */
+    @SerialName("admob_app_pip_id") val appPipId: String = "",
     @SerialName("admob_app_rewarded_id") val appRewardedId: String = "",
     /** Battery Emoji port: shown in place of a rewarded ad that failed to load. */
     @SerialName("admob_app_rewarded_inter_id") val appRewardedInterId: String = "",

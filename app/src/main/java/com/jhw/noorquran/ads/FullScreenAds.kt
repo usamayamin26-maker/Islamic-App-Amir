@@ -5,14 +5,11 @@ import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
-import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.FullScreenContentCallback
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.rewarded.RewardedAd
-import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
-import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd
-import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback
+import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
+import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+import com.google.android.libraries.ads.mobile.sdk.rewarded.RewardedAd
+import com.google.android.libraries.ads.mobile.sdk.rewardedinterstitial.RewardedInterstitialAd
 
 /**
  * Full-screen ads on a user action: interstitial, rewarded and full-screen native. Reached through
@@ -180,11 +177,11 @@ internal object FullScreenAds {
                 FullScreenAdState.end()
                 if (!activity.isFinishing && !activity.isDestroyed) onDone()
             }
-            cached.fullScreenContentCallback = object : FullScreenContentCallback() {
-                override fun onAdShowedFullScreenContent() = AdLogger.shown(AdLogger.REWARDED, placement)
-                override fun onAdImpression() = AdLogger.impression(AdLogger.REWARDED, placement)
-                override fun onAdDismissedFullScreenContent() = finishCached()
-                override fun onAdFailedToShowFullScreenContent(error: AdError) {
+            cached.adEventCallback = object : FullScreenEvents() {
+                override fun onShown() = AdLogger.shown(AdLogger.REWARDED, placement)
+                override fun onImpression() = AdLogger.impression(AdLogger.REWARDED, placement)
+                override fun onDismissed() = finishCached()
+                override fun onShowFailed(error: FullScreenContentError) {
                     AdLogger.showFailed(AdLogger.REWARDED, placement, error)
                     finishCached()
                 }
@@ -233,8 +230,8 @@ internal object FullScreenAds {
             }
             FullScreenAdState.begin(activity)
             AdLogger.request(AdLogger.REWARDED, placement, unitId)
-            RewardedAd.load(activity.applicationContext, unitId, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
-                override fun onAdLoaded(ad: RewardedAd) {
+            RewardedAd.load(AdRequest.Builder(unitId).build(), object : MainLoadCallback<RewardedAd>() {
+                override fun onLoaded(ad: RewardedAd) {
                     // Timed out (or the activity went) while it loaded: the user has moved on, so keep
                     // it for the next download instead of wasting it.
                     if (finished || activity.isFinishing || activity.isDestroyed) {
@@ -246,10 +243,10 @@ internal object FullScreenAds {
                     AdLogger.loaded(AdLogger.REWARDED, placement)
                     mainHandler.removeCallbacksAndMessages(null)
                     dialog.dismissSafely()
-                    ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-                        override fun onAdShowedFullScreenContent() = AdLogger.shown(AdLogger.REWARDED, placement)
-                        override fun onAdDismissedFullScreenContent() = finish()
-                        override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                    ad.adEventCallback = object : FullScreenEvents() {
+                        override fun onShown() = AdLogger.shown(AdLogger.REWARDED, placement)
+                        override fun onDismissed() = finish()
+                        override fun onShowFailed(error: FullScreenContentError) {
                             AdLogger.showFailed(AdLogger.REWARDED, placement, error)
                             finish()
                         }
@@ -257,7 +254,7 @@ internal object FullScreenAds {
                     ad.show(activity) { /* reward earned — the action itself is the reward */ }
                 }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
+                override fun onFailed(error: LoadAdError) {
                     if (finished) return
                     AdLogger.failed(AdLogger.REWARDED, placement, error)
                     val fallbackId = AdUnitIds.rewardedInterstitial(config.appRewardedInterId)
@@ -266,10 +263,8 @@ internal object FullScreenAds {
                         return
                     }
                     AdLogger.request(AdLogger.REWARDED_INTER, placement, fallbackId)
-                    RewardedInterstitialAd.load(
-                        activity.applicationContext, fallbackId, AdRequest.Builder().build(),
-                        object : RewardedInterstitialAdLoadCallback() {
-                            override fun onAdLoaded(ad: RewardedInterstitialAd) {
+                    RewardedInterstitialAd.load(AdRequest.Builder(fallbackId).build(), object : MainLoadCallback<RewardedInterstitialAd>() {
+                            override fun onLoaded(ad: RewardedInterstitialAd) {
                                 if (finished || activity.isFinishing || activity.isDestroyed) {
                                     AdLogger.skipped(AdLogger.REWARDED_INTER, placement, "arrived after the timeout or the activity went")
                                     finish()
@@ -278,10 +273,10 @@ internal object FullScreenAds {
                                 AdLogger.loaded(AdLogger.REWARDED_INTER, placement)
                                 mainHandler.removeCallbacksAndMessages(null)
                                 dialog.dismissSafely()
-                                ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-                                    override fun onAdShowedFullScreenContent() = AdLogger.shown(AdLogger.REWARDED_INTER, placement)
-                                    override fun onAdDismissedFullScreenContent() = finish()
-                                    override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                                ad.adEventCallback = object : FullScreenEvents() {
+                                    override fun onShown() = AdLogger.shown(AdLogger.REWARDED_INTER, placement)
+                                    override fun onDismissed() = finish()
+                                    override fun onShowFailed(error: FullScreenContentError) {
                                         AdLogger.showFailed(AdLogger.REWARDED_INTER, placement, error)
                                         finish()
                                     }
@@ -289,7 +284,7 @@ internal object FullScreenAds {
                                 ad.show(activity) { /* reward earned — the action itself is the reward */ }
                             }
 
-                            override fun onAdFailedToLoad(error: LoadAdError) {
+                            override fun onFailed(error: LoadAdError) {
                                 if (!finished) AdLogger.failed(AdLogger.REWARDED_INTER, placement, error)
                                 finish()
                             }

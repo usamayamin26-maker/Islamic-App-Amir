@@ -3,7 +3,8 @@ package com.jhw.noorquran.ads
 import android.app.Activity
 import android.os.Handler
 import android.os.Looper
-import com.google.android.gms.ads.AdActivity
+import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
+import com.google.android.libraries.ads.mobile.sdk.common.AdActivity
 
 /**
  * App open ad shown when the app comes back from background, gated by
@@ -109,7 +110,7 @@ object ResumeAppOpenManager {
 
     private fun show(
         activity: Activity,
-        ad: com.google.android.gms.ads.appopen.AppOpenAd,
+        ad: AppOpenAd,
         onShown: () -> Unit = {},
         onFailed: () -> Unit = {}
     ) {

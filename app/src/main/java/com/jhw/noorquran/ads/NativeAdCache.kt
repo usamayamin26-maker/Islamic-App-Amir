@@ -6,11 +6,11 @@ import android.content.res.Configuration
 import android.util.Log
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
-import com.google.android.gms.ads.nativead.NativeAd
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 
 /**
  * Caches a loaded [NativeAd] per screen key so a screen bound again re-renders the same ad —
- * rebinding its assets into a freshly inflated [com.google.android.gms.ads.nativead.NativeAdView] —
+ * rebinding its assets into a freshly inflated [com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView] —
  * instead of firing a new ad request.
  *
  * Unlike [BannerAdCache] this cache is process-wide, and deliberately so. A [NativeAd] is data plus

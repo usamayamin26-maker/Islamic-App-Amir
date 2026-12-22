@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import androidx.annotation.MainThread
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
-import com.google.android.gms.ads.AdView
+import com.google.android.libraries.ads.mobile.sdk.banner.AdView
 import java.lang.ref.WeakReference
 import java.util.WeakHashMap
 
@@ -85,6 +85,10 @@ object BannerAdCache {
         cache[screenKey] = Entry(adView, activity, mode, AdClock.now())
         watch(activity)
     }
+
+    /** Whether [adView] is still the banner kept for [screenKey]: a refresh must not bring a destroyed one back. */
+    @MainThread
+    fun holds(screenKey: String, adView: AdView): Boolean = cache[screenKey]?.adView === adView
 
     /**
      * Destroys every banner [activity] owns, and every entry whose owner has already been collected.

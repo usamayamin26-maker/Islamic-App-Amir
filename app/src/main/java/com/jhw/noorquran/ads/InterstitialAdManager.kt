@@ -3,12 +3,10 @@ package com.jhw.noorquran.ads
 import android.app.Activity
 import android.os.Handler
 import android.os.Looper
-import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.FullScreenContentCallback
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
+import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAd
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -60,12 +58,8 @@ object InterstitialAdManager {
         }
 
         AdLogger.request(AdLogger.INTERSTITIAL, placement, adUnitId)
-        InterstitialAd.load(
-            activity,
-            adUnitId,
-            AdRequest.Builder().build(),
-            object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) {
+        InterstitialAd.load(AdRequest.Builder(adUnitId).build(), object : MainLoadCallback<InterstitialAd>() {
+                override fun onLoaded(ad: InterstitialAd) {
                     AdLogger.loaded(AdLogger.INTERSTITIAL, placement)
                     if (completed.get() || activity.isFinishing) {
                         // Too late for this tap - keep it for the next placement instead of wasting it.
@@ -78,25 +72,25 @@ object InterstitialAdManager {
                     // completion depends solely on the ad actually being dismissed/failing to show.
                     mainHandler.removeCallbacks(timeoutRunnable)
 
-                    ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-                        override fun onAdShowedFullScreenContent() {
+                    ad.adEventCallback = object : FullScreenEvents() {
+                        override fun onShown() {
                             // Starts the minimum gap before the next full-screen ad of any kind.
                             AdLogger.shown(AdLogger.INTERSTITIAL, placement)
                         }
 
-                        override fun onAdImpression() = AdLogger.impression(AdLogger.INTERSTITIAL, placement)
+                        override fun onImpression() = AdLogger.impression(AdLogger.INTERSTITIAL, placement)
 
-                        override fun onAdClicked() {
+                        override fun onClicked() {
                             AdLogger.clicked(AdLogger.INTERSTITIAL, placement)
                             ResumeAppOpenManager.skipNextResume()
                         }
 
-                        override fun onAdDismissedFullScreenContent() {
+                        override fun onDismissed() {
                             AdLogger.dismissed(AdLogger.INTERSTITIAL, placement)
                             finishOnce(true)
                         }
 
-                        override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                        override fun onShowFailed(error: FullScreenContentError) {
                             AdLogger.showFailed(AdLogger.INTERSTITIAL, placement, error)
                             finishOnce(false)
                         }
@@ -104,7 +98,7 @@ object InterstitialAdManager {
                     ad.show(activity)
                 }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
+                override fun onFailed(error: LoadAdError) {
                     AdLogger.failed(AdLogger.INTERSTITIAL, placement, error)
                     finishOnce(false)
                 }
@@ -155,19 +149,15 @@ object InterstitialAdManager {
 
         AdLogger.request(AdLogger.INTERSTITIAL, placement, adUnitId)
         // Application context, so the SDK's pending callback doesn't keep the activity alive.
-        InterstitialAd.load(
-            activity.applicationContext,
-            adUnitId,
-            AdRequest.Builder().build(),
-            object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) {
+        InterstitialAd.load(AdRequest.Builder(adUnitId).build(), object : MainLoadCallback<InterstitialAd>() {
+                override fun onLoaded(ad: InterstitialAd) {
                     AdLogger.loaded(AdLogger.INTERSTITIAL, placement)
                     mainHandler.removeCallbacks(timeoutRunnable)
                     // Arrived after the timeout, or the screen went: keep it instead of dropping it.
                     if (!finishOnce(ad)) FullScreenAdCache.putInterstitial(adUnitId, ad)
                 }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
+                override fun onFailed(error: LoadAdError) {
                     AdLogger.failed(AdLogger.INTERSTITIAL, placement, error)
                     mainHandler.removeCallbacks(timeoutRunnable)
                     finishOnce(null)
@@ -198,25 +188,25 @@ object InterstitialAdManager {
             }
         }
 
-        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-            override fun onAdShowedFullScreenContent() {
+        ad.adEventCallback = object : FullScreenEvents() {
+            override fun onShown() {
                 // Starts the minimum gap before the next full-screen ad of any kind.
                 AdLogger.shown(AdLogger.INTERSTITIAL, placement)
             }
 
-            override fun onAdImpression() = AdLogger.impression(AdLogger.INTERSTITIAL, placement)
+            override fun onImpression() = AdLogger.impression(AdLogger.INTERSTITIAL, placement)
 
-            override fun onAdClicked() {
+            override fun onClicked() {
                 AdLogger.clicked(AdLogger.INTERSTITIAL, placement)
                 ResumeAppOpenManager.skipNextResume()
             }
 
-            override fun onAdDismissedFullScreenContent() {
+            override fun onDismissed() {
                 AdLogger.dismissed(AdLogger.INTERSTITIAL, placement)
                 finishOnce(true)
             }
 
-            override fun onAdFailedToShowFullScreenContent(error: AdError) {
+            override fun onShowFailed(error: FullScreenContentError) {
                 AdLogger.showFailed(AdLogger.INTERSTITIAL, placement, error)
                 finishOnce(false)
             }

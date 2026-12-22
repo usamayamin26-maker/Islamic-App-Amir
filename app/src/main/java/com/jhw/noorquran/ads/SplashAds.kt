@@ -2,8 +2,8 @@ package com.jhw.noorquran.ads
 
 import android.app.Activity
 import android.util.Log
-import com.google.android.gms.ads.appopen.AppOpenAd
-import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
+import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAd
 
 /**
  * The splash screen's full-screen ad: an app open ad, an interstitial, or one with the other as its

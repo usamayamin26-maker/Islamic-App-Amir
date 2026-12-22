@@ -1,8 +1,8 @@
 package com.jhw.noorquran.ads
 
 import android.util.Log
-import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.AdRequest
+import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 
 /**
  * Logs every ad format's lifecycle under one "AdmobAd" tag, so QA can follow request / load /
@@ -22,6 +22,7 @@ object AdLogger {
     const val REWARDED = "REWARDED"
     const val REWARDED_INTER = "REWARDED_INTER"
     const val APP_OPEN = "APP_OPEN"
+    const val PIP = "PIP"
 
     /** Placement for the app open ad shown on return from background (see ResumeAppOpenManager). */
     const val RESUME_APP_OPEN_PLACEMENT = "ResumeAppOpen"
@@ -59,11 +60,11 @@ object AdLogger {
     fun timeout(format: String, placement: String, timeoutMs: Long) =
         warn(format, placement, "TIMEOUT", "after ${timeoutMs}ms")
 
-    fun failed(format: String, placement: String, error: AdError) =
-        warn(format, placement, "FAILED", describe(error, loadErrorName(error.code)))
+    fun failed(format: String, placement: String, error: LoadAdError) =
+        warn(format, placement, "FAILED", describe(error.code.value, error.code.name, error.message))
 
-    fun showFailed(format: String, placement: String, error: AdError) =
-        warn(format, placement, "SHOW_FAILED", describe(error, showErrorName(error.code)))
+    fun showFailed(format: String, placement: String, error: FullScreenContentError) =
+        warn(format, placement, "SHOW_FAILED", describe(error.code.value, error.code.name, error.message))
 
     private fun info(format: String, placement: String, status: String, details: String = "") {
         Log.i(TAG, line(format, placement, status, details))
@@ -76,28 +77,6 @@ object AdLogger {
     private fun line(format: String, placement: String, status: String, details: String): String =
         "[$format] $placement $status $details".trimEnd()
 
-    private fun describe(error: AdError, codeName: String): String =
-        "code=${error.code} $codeName msg=\"${error.message}\""
-
-    private fun loadErrorName(code: Int): String = when (code) {
-        AdRequest.ERROR_CODE_INTERNAL_ERROR -> "INTERNAL_ERROR"
-        AdRequest.ERROR_CODE_INVALID_REQUEST -> "INVALID_REQUEST"
-        AdRequest.ERROR_CODE_NETWORK_ERROR -> "NETWORK_ERROR"
-        AdRequest.ERROR_CODE_NO_FILL -> "NO_FILL"
-        AdRequest.ERROR_CODE_APP_ID_MISSING -> "APP_ID_MISSING"
-        AdRequest.ERROR_CODE_MEDIATION_NO_FILL -> "MEDIATION_NO_FILL"
-        AdRequest.ERROR_CODE_REQUEST_ID_MISMATCH -> "REQUEST_ID_MISMATCH"
-        AdRequest.ERROR_CODE_INVALID_AD_STRING -> "INVALID_AD_STRING"
-        else -> "UNKNOWN"
-    }
-
-    // Show errors use their own code space (FullScreenContentCallback), e.g. 3 is not NO_FILL here.
-    private fun showErrorName(code: Int): String = when (code) {
-        0 -> "INTERNAL_ERROR"
-        1 -> "AD_REUSED"
-        2 -> "NOT_READY"
-        3 -> "APP_NOT_FOREGROUND"
-        4 -> "MEDIATION_SHOW_ERROR"
-        else -> "UNKNOWN"
-    }
+    private fun describe(code: Int, codeName: String, message: String): String =
+        "code=$code $codeName msg=\"$message\""
 }

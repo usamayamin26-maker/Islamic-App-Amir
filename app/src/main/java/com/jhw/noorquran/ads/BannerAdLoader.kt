@@ -8,12 +8,13 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import com.facebook.shimmer.ShimmerFrameLayout
-import com.google.ads.mediation.admob.AdMobAdapter
-import com.google.android.gms.ads.AdListener
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdSize
-import com.google.android.gms.ads.AdView
-import com.google.android.gms.ads.LoadAdError
+import com.google.android.libraries.ads.mobile.sdk.banner.AdSize
+import com.google.android.libraries.ads.mobile.sdk.banner.AdView
+import com.google.android.libraries.ads.mobile.sdk.banner.BannerAd
+import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdEventCallback
+import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRefreshCallback
+import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRequest
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import kotlin.math.roundToInt
 
 /**
@@ -168,17 +169,31 @@ object BannerAdLoader {
         var settled = false
 
         val adView = AdView(activity)
-        adView.adUnitId = adUnitId
-        adView.setAdSize(adSize)
         adContainer.removeAllViews()
         adContainer.addView(adView, centeredAdParams())
 
-        adView.adListener = object : AdListener() {
-            override fun onAdLoaded() {
+        val events = object : BannerAdEventCallback {
+            override fun onAdImpression() = onMain { AdLogger.impression(AdLogger.BANNER, screenKey) }
+
+            override fun onAdClicked() = onMain {
+                AdLogger.clicked(AdLogger.BANNER, screenKey)
+                ResumeAppOpenManager.skipNextResume()
+            }
+        }
+        val callback = object : MainLoadCallback<BannerAd>() {
+            override fun onLoaded(ad: BannerAd) {
+                ad.adEventCallback = events
+                ad.bannerAdRefreshCallback = object : BannerAdRefreshCallback {
+                    // A refreshed banner is a new ad: its age starts again.
+                    override fun onAdRefreshed() = onMain {
+                        AdLogger.loaded(AdLogger.BANNER, "$screenKey(refresh)")
+                        if (BannerAdCache.holds(screenKey, adView)) BannerAdCache.put(screenKey, adView, activity, mode)
+                    }
+                }
                 AdLogger.loaded(
                     AdLogger.BANNER, screenKey,
-                    adSize = "${adView.adSize?.width}x${adView.adSize?.height}dp " +
-                        "collapsible=${adView.isCollapsible}"
+                    adSize = "${ad.getAdSize().width}x${ad.getAdSize().height}dp " +
+                        "collapsible=${ad.isCollapsible()}"
                 )
                 BannerAdCache.put(screenKey, adView, activity, mode)
                 if (settled) return
@@ -208,7 +223,7 @@ object BannerAdLoader {
                 target.onResult(true)
             }
 
-            override fun onAdFailedToLoad(error: LoadAdError) {
+            override fun onFailed(error: LoadAdError) {
                 AdLogger.failed(AdLogger.BANNER, screenKey, error)
                 if (settled) return
                 settled = true
@@ -219,28 +234,17 @@ object BannerAdLoader {
                 }
                 target.onResult(false)
             }
-
-            override fun onAdImpression() = AdLogger.impression(AdLogger.BANNER, screenKey)
-
-            override fun onAdClicked() {
-                AdLogger.clicked(AdLogger.BANNER, screenKey)
-                ResumeAppOpenManager.skipNextResume()
-            }
         }
         AdLogger.request(AdLogger.BANNER, screenKey, adUnitId, adSize = describeSize(adSize, mode))
 
-        val adRequest = AdRequest.Builder()
+        val adRequest = BannerAdRequest.Builder(adUnitId, adSize)
             .apply {
-                // Google demand only; mediated ads just come back as normal banners.
                 collapsiblePlacement(mode)?.let { placement ->
-                    addNetworkExtrasBundle(
-                        AdMobAdapter::class.java,
-                        Bundle().apply { putString("collapsible", placement) }
-                    )
+                    setGoogleExtrasBundle(Bundle().apply { putString("collapsible", placement) })
                 }
             }
             .build()
-        adView.loadAd(adRequest)
+        adView.loadAd(adRequest, callback)
     }
 
     /** Drops the views of these keys' in-flight requests (call from onDestroy); late ads are only cached. */

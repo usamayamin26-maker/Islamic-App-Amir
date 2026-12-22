@@ -9,14 +9,15 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.LayoutRes
 import com.facebook.shimmer.ShimmerFrameLayout
-import com.google.android.gms.ads.AdListener
-import com.google.android.gms.ads.AdLoader
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.nativead.MediaView
-import com.google.android.gms.ads.nativead.NativeAd
-import com.google.android.gms.ads.nativead.NativeAdOptions
-import com.google.android.gms.ads.nativead.NativeAdView
+import com.google.android.libraries.ads.mobile.sdk.common.AdChoicesPlacement
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdEventCallback
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoader as SdkNativeAdLoader
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdRequest
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
 import com.jhw.noorquran.R
 
 /**
@@ -123,58 +124,61 @@ object NativeAdLoader {
         // Application context on purpose: the loaded ad is cached process-wide, so it must not be
         // able to hold the Activity. The ad's *views* are still inflated from `context` below, which
         // is what needs the themed resources and what a click routes through.
-        val adLoader = AdLoader.Builder(context.applicationContext, adUnitId)
-            .withNativeAdOptions(
-                NativeAdOptions.Builder()
-                    .setAdChoicesPlacement(adChoicesPlacement(layoutType))
-                    .build()
-            )
-            .forNativeAd { nativeAd ->
-                AdLogger.loaded(AdLogger.NATIVE, screenKey)
-                NativeAdCache.put(screenKey, nativeAd)
-                val target = takeTarget()
-                if (target == null || !target.isCurrent()) {
-                    AdLogger.skipped(AdLogger.NATIVE, screenKey, "slide changed, ad cached")
-                    target?.onResult?.invoke(true)
-                    return@forNativeAd
-                }
-                target.shimmer.stopShimmer()
-                target.shimmer.visibility = View.GONE
+        val events = object : NativeAdEventCallback {
+            override fun onAdImpression() = onMain { AdLogger.impression(AdLogger.NATIVE, screenKey) }
 
-                // The target's own context, not the requesting one: a request adopted by a second
-                // call (a recreated screen) must inflate from the container that is on screen now,
-                // or the ad's views come off an Activity that is going away.
-                val adView = LayoutInflater.from(target.adContainer.context)
-                    .inflate(adLayoutRes(layoutType), target.adContainer, false) as NativeAdView
-                bind(adView, nativeAd)
-
-                target.adContainer.removeAllViews()
-                target.adContainer.addView(adView)
-                target.adContainer.visibility = View.VISIBLE
-                target.onResult(true)
+            override fun onAdClicked() = onMain {
+                AdLogger.clicked(AdLogger.NATIVE, screenKey)
+                ResumeAppOpenManager.skipNextResume()
             }
-            .withAdListener(object : AdListener() {
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    AdLogger.failed(AdLogger.NATIVE, screenKey, error)
-                    val target = takeTarget() ?: return
-                    if (target.isCurrent()) {
-                        target.shimmer.stopShimmer()
-                        target.slotRoot.visibility = View.GONE
-                    }
-                    target.onResult(false)
-                }
+        }
 
-                override fun onAdImpression() = AdLogger.impression(AdLogger.NATIVE, screenKey)
+        fun onLoaded(nativeAd: NativeAd) {
+            nativeAd.adEventCallback = events
+            AdLogger.loaded(AdLogger.NATIVE, screenKey)
+            NativeAdCache.put(screenKey, nativeAd)
+            val target = takeTarget()
+            if (target == null || !target.isCurrent()) {
+                AdLogger.skipped(AdLogger.NATIVE, screenKey, "slide changed, ad cached")
+                target?.onResult?.invoke(true)
+                return
+            }
+            target.shimmer.stopShimmer()
+            target.shimmer.visibility = View.GONE
 
-                override fun onAdClicked() {
-                    AdLogger.clicked(AdLogger.NATIVE, screenKey)
-                    ResumeAppOpenManager.skipNextResume()
-                }
-            })
-            .build()
+            // The target's own context, not the requesting one: a request adopted by a second
+            // call (a recreated screen) must inflate from the container that is on screen now,
+            // or the ad's views come off an Activity that is going away.
+            val adView = LayoutInflater.from(target.adContainer.context)
+                .inflate(adLayoutRes(layoutType), target.adContainer, false) as NativeAdView
+            bind(adView, nativeAd)
+
+            target.adContainer.removeAllViews()
+            target.adContainer.addView(adView)
+            target.adContainer.visibility = View.VISIBLE
+            target.onResult(true)
+        }
+
+        fun onFailed(error: LoadAdError) {
+            AdLogger.failed(AdLogger.NATIVE, screenKey, error)
+            val target = takeTarget() ?: return
+            if (target.isCurrent()) {
+                target.shimmer.stopShimmer()
+                target.slotRoot.visibility = View.GONE
+            }
+            target.onResult(false)
+        }
 
         AdLogger.request(AdLogger.NATIVE, screenKey, adUnitId, layoutType)
-        adLoader.loadAd(AdRequest.Builder().build())
+        SdkNativeAdLoader.load(
+            NativeAdRequest.Builder(adUnitId, listOf(NativeAd.NativeAdType.NATIVE))
+                .setAdChoicesPlacement(adChoicesPlacement(layoutType))
+                .build(),
+            object : NativeAdLoaderCallback {
+                override fun onNativeAdLoaded(nativeAd: NativeAd) = onMain { onLoaded(nativeAd) }
+                override fun onAdFailedToLoad(adError: LoadAdError) = onMain { onFailed(adError) }
+            }
+        )
     }
 
     /** Drops the views of these keys' in-flight requests (call from onDestroy); late ads are only cached. */
@@ -237,13 +241,11 @@ object NativeAdLoader {
         adView.callToActionView = ctaView
 
         // Only layouts 3/4/5/6 have media; FIT_CENTER letterboxes instead of cropping the creative.
-        adView.findViewById<MediaView>(R.id.ad_media_view)?.let { mediaView ->
-            mediaView.setImageScaleType(ImageView.ScaleType.FIT_CENTER)
-            adView.mediaView = mediaView
-        }
+        val mediaView = adView.findViewById<MediaView>(R.id.ad_media_view)
+        mediaView?.imageScaleType = ImageView.ScaleType.FIT_CENTER
 
         NativeAdStyler.apply(adView, RemoteConfigManager.current())
-        adView.setNativeAd(nativeAd)
+        adView.registerNativeAd(nativeAd, mediaView)
     }
 
     @LayoutRes
@@ -265,11 +267,11 @@ object NativeAdLoader {
      * right of the headline, layout 5 has the media view there and layout 8, whose icon is on the
      * right, leaves 34dp free above that icon.
      */
-    private fun adChoicesPlacement(layoutType: Int): Int =
+    private fun adChoicesPlacement(layoutType: Int): AdChoicesPlacement =
         if (adLayoutRes(layoutType) == R.layout.native_ad_medium_without_media_right_cta) {
-            NativeAdOptions.ADCHOICES_TOP_LEFT
+            AdChoicesPlacement.TOP_LEFT
         } else {
-            NativeAdOptions.ADCHOICES_TOP_RIGHT
+            AdChoicesPlacement.TOP_RIGHT
         }
 
     /** Null for layout 1: layout_native_ad_shimmer_placeholder already holds its skeleton. */

@@ -25,6 +25,12 @@ object AdUnitIds {
     private const val TEST_REWARDED = "ca-app-pub-3940256099942544/5224354917"
     private const val TEST_REWARDED_INTER = "ca-app-pub-3940256099942544/5354046379"
 
+    // Google's test unit of the picture-in-picture beta.
+    private const val TEST_PIP = "ca-app-pub-3940256099942544/9657123429"
+
+    fun pip(remoteAdUnitId: String): String =
+        if (AdsController.isDebug) TEST_PIP else remoteAdUnitId
+
     /**
      * [mode] is the slot's <screen>_<position>_banner value: the collapsible modes need Google's own
      * collapsible test unit in debug, since the plain banner test unit never serves one.

@@ -104,6 +104,12 @@ tasks.withType<com.google.firebase.crashlytics.buildtools.gradle.tasks.UploadMap
     }
 }
 
+// The mediation adapters still ask for the old ads SDK; the Next-Gen SDK brings the classes they need.
+configurations.configureEach {
+    exclude(group = "com.google.android.gms", module = "play-services-ads")
+    exclude(group = "com.google.android.gms", module = "play-services-ads-lite")
+}
+
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.core.ktx)
@@ -156,8 +162,8 @@ dependencies {
     implementation(libs.play.app.update)
 
     // Ads (ads/): Remote Config holds the ads JSON, UMP asks for consent. As in the other JH apps.
+    implementation(libs.ads.mobile.sdk)
     implementation(libs.firebase.config)
-    implementation(libs.play.services.ads)
     implementation(libs.user.messaging.platform)
     implementation(libs.shimmer)
 

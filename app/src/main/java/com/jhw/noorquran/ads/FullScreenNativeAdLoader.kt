@@ -11,14 +11,15 @@ import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
-import com.google.android.gms.ads.AdListener
-import com.google.android.gms.ads.AdLoader
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.nativead.MediaView
-import com.google.android.gms.ads.nativead.NativeAd
-import com.google.android.gms.ads.nativead.NativeAdOptions
-import com.google.android.gms.ads.nativead.NativeAdView
+import com.google.android.libraries.ads.mobile.sdk.common.AdChoicesPlacement
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdEventCallback
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoader as SdkNativeAdLoader
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdRequest
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
 import com.jhw.noorquran.R
 import com.jhw.noorquran.databinding.DialogFullScreenNativeAdBinding
 import java.util.concurrent.atomic.AtomicBoolean
@@ -86,55 +87,57 @@ object FullScreenNativeAdLoader {
         // the interruption, which is why this is not deferred to the ad arriving.
         dialog.show()
 
-        val adLoader = AdLoader.Builder(activity, adUnitId)
-            .forNativeAd { nativeAd ->
-                AdLogger.loaded(AdLogger.FULL_SCREEN_NATIVE, placement)
-                if (completed.get() || activity.isFinishing) {
-                    nativeAd.destroy()
-                    return@forNativeAd
-                }
+        val events = object : NativeAdEventCallback {
+            override fun onAdImpression() = onMain { AdLogger.impression(AdLogger.FULL_SCREEN_NATIVE, placement) }
 
-                dialogBinding.shimmerFullScreenNative.stopShimmer()
-                dialogBinding.shimmerFullScreenNative.visibility = View.GONE
-
-                val adView = LayoutInflater.from(activity)
-                    .inflate(R.layout.native_ad_full_screen, dialogBinding.adContainerFullScreenNative, false)
-                        as NativeAdView
-                bind(adView, nativeAd)
-                shownAd = nativeAd
-
-                dialogBinding.adContainerFullScreenNative.removeAllViews()
-                dialogBinding.adContainerFullScreenNative.addView(adView)
-                dialogBinding.adContainerFullScreenNative.visibility = View.VISIBLE
-                // Same color as the ad's root, so the dialog behind it and the nav bar strip match.
-                val adColor = NativeAdStyler.fullScreenBackgroundColor(dialogBinding.root, RemoteConfigManager.current())
-                dialogBinding.root.setBackgroundColor(adColor)
-                dialog.window?.navigationBarColor = adColor
-                AdLogger.shown(AdLogger.FULL_SCREEN_NATIVE, placement)
+            override fun onAdClicked() = onMain {
+                AdLogger.clicked(AdLogger.FULL_SCREEN_NATIVE, placement)
+                ResumeAppOpenManager.skipNextResume()
             }
-            .withAdListener(object : AdListener() {
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    AdLogger.failed(AdLogger.FULL_SCREEN_NATIVE, placement, error)
-                    finishOnce()
-                }
+        }
 
-                override fun onAdImpression() = AdLogger.impression(AdLogger.FULL_SCREEN_NATIVE, placement)
+        fun onLoaded(nativeAd: NativeAd) {
+            nativeAd.adEventCallback = events
+            AdLogger.loaded(AdLogger.FULL_SCREEN_NATIVE, placement)
+            if (completed.get() || activity.isFinishing) {
+                nativeAd.destroy()
+                return
+            }
 
-                override fun onAdClicked() {
-                    AdLogger.clicked(AdLogger.FULL_SCREEN_NATIVE, placement)
-                    ResumeAppOpenManager.skipNextResume()
-                }
-            })
-            // Top-right is under the close button, which would hide the AdChoices icon.
-            .withNativeAdOptions(
-                NativeAdOptions.Builder()
-                    .setAdChoicesPlacement(NativeAdOptions.ADCHOICES_TOP_LEFT)
-                    .build()
-            )
-            .build()
+            dialogBinding.shimmerFullScreenNative.stopShimmer()
+            dialogBinding.shimmerFullScreenNative.visibility = View.GONE
+
+            val adView = LayoutInflater.from(activity)
+                .inflate(R.layout.native_ad_full_screen, dialogBinding.adContainerFullScreenNative, false)
+                    as NativeAdView
+            bind(adView, nativeAd)
+            shownAd = nativeAd
+
+            dialogBinding.adContainerFullScreenNative.removeAllViews()
+            dialogBinding.adContainerFullScreenNative.addView(adView)
+            dialogBinding.adContainerFullScreenNative.visibility = View.VISIBLE
+            // Same color as the ad's root, so the dialog behind it and the nav bar strip match.
+            val adColor = NativeAdStyler.fullScreenBackgroundColor(dialogBinding.root, RemoteConfigManager.current())
+            dialogBinding.root.setBackgroundColor(adColor)
+            dialog.window?.navigationBarColor = adColor
+            AdLogger.shown(AdLogger.FULL_SCREEN_NATIVE, placement)
+        }
+
+        fun onFailed(error: LoadAdError) {
+            AdLogger.failed(AdLogger.FULL_SCREEN_NATIVE, placement, error)
+            finishOnce()
+        }
 
         AdLogger.request(AdLogger.FULL_SCREEN_NATIVE, placement, adUnitId)
-        adLoader.loadAd(AdRequest.Builder().build())
+        SdkNativeAdLoader.load(
+            NativeAdRequest.Builder(adUnitId, listOf(NativeAd.NativeAdType.NATIVE))
+                .setAdChoicesPlacement(AdChoicesPlacement.TOP_LEFT)
+                .build(),
+            object : NativeAdLoaderCallback {
+                override fun onNativeAdLoaded(nativeAd: NativeAd) = onMain { onLoaded(nativeAd) }
+                override fun onAdFailedToLoad(adError: LoadAdError) = onMain { onFailed(adError) }
+            }
+        )
     }
 
     /**
@@ -193,10 +196,9 @@ object FullScreenNativeAdLoader {
         }
         adView.callToActionView = ctaView
 
-        mediaView.setImageScaleType(ImageView.ScaleType.FIT_CENTER)
-        adView.mediaView = mediaView
+        mediaView.imageScaleType = ImageView.ScaleType.FIT_CENTER
 
         NativeAdStyler.apply(adView, RemoteConfigManager.current(), fullScreen = true)
-        adView.setNativeAd(nativeAd)
+        adView.registerNativeAd(nativeAd, mediaView)
     }
 }
